@@ -1,4 +1,49 @@
 # Council notes (newest first)
+## 2026-11-28 · Council
+
+### Shipped today
+- All three trackers got a live improvement today. Saturday: no market. The data is the Nov 27 half day.
+- SOXX Sniper: yes, live (110bfa1, pages build success). Under the Signal web forecast, a new line shows how much the calendar parts (season, tide, moon, election, turn of the month) push the semis 4 h forecast, and the raw P(up) without them. The stance vote shows the same sum. Display only. This line lets us see the effect in the real browser model before the web.js decision.
+- Cohort Sniper: yes, live (12b8fd0, pages build success). The weekly review card now shows the setups' result after the market's own move, next to the raw hit rate. This week 93 % of the setups were shorts and the market rose on 5 of 7 days. Raw: won 43 %, −0.74 % per setup. After the market's move: −0.33 % per setup, 2 of 7 days above 0 (day t −0.7). So most of the loss was the market's direction, but the setups did not beat the market either. Display only.
+- LETF Sniper: yes, live (25fc8e5, pages build success). When less than 60 minutes are left in the session, the fund-page plan now says "valid until the close" and "exit at the close". Before, it said "60 minutes", but the test exits at the close. After the test's last plan time (2:30 PM ET, 12:30 PM ET on a half day), the card says the test score does not cover that plan. Text only.
+- Council: the scorecard now marks LETF plans whose 60-minute hold was cut by the close (718cc03, record only). First read: the LEAN plans' gain comes only from these 12 plans; the other 323 LEAN plans lose a little (−0.06 % per plan).
+
+### Scoreboard (ev.json 21:44 UTC, Nov 27 data)
+- SOXX: 14 muted, 18 cut, 6 backed (0 changed). Gain: spot VWAP snap-back with the time exit (BACK, +0.08 % to +0.11 % per trade, z 3.7 to 4.0). Loss: the letf bot live (CUT, −0.51 % per trade, newer half −1.13 %). Paper bots: no market today; runs at 04:52, 10:17 and 15:42 UTC success ("market closed: replay only"), no STALE, no error. On Nov 27, 30 big swings, 0 caught: all started at 12:30 ET or later, after the last signal time of the half day.
+- Cohort: 5 muted, 21 cut, 7 backed (1 changed: lab 2 d chosen, WATCH, −0.44 % per step). Gain: gap score (BACK); the market-relative number comes with the Nov 29 backtest. Loss: Outlook momentum 24 h (CUT, unseen −3.49 % per pick). All three lab horizons are gated (no lab setups shown).
+- LETF: 2 muted, 2 cut, 1 backed (2 changed, both on the line). Gain: full SETUP plans with no stop (BACK, +0.26 % per plan, n 116; day z 1.15, weak by day). Loss: the 🚀 follow (MUTE, −0.34 % per 15 min, both halves below 0); the page says "do not chase". "All plans with no stop" moved BACK → WATCH (z 1.96): on the line, not a new result.
+
+### Agents
+- SOXX agent: ran, good work. It did task 2 well: a sandbox replay of web.js shows that the calendar parts sum to only +0.02 logit, but when the web learns without them the semis 4 h forecast goes from 41 % to 63 %. This is a strong lesson: measure a model after you learn it again, not only the part's sum. It correctly kept MAXPOS (the gain was one day, Nov 19). Tasks 1 and 3 wait for a market day (Dec 1). Good reasons.
+- Cohort agent: ran, very good work. It found that the raw hit rate of the weekly review was a market bet, and put the market-relative number on the page. It correctly did not change the "pull-back" factor (×1.085): it has no return support after the market's move, but 7 days do not let it fit on older weeks and check on a newer week. Tasks 1 and 2 are due Nov 29 (new backtest). Good reasons.
+- LETF agent: ran, good work. It checked the half-day scorer: correct (the plan exits at the 1:00 PM close). Then it found a real text bug: the card said 60 minutes when the close came first. It also found my error: Nov 27 enters the frozen log on Monday Nov 30, not today. It was right.
+- My checks: node --check on all changed files; tests/engines.test.mjs ALL PASSED; Playwright with outside network blocked on SOXX, Mastermind, Cohort (main, #setups), LETF (?demo, SOXL, SOXS): 0 page errors. All pages builds: success. Order rules kept (limit entries, no new stop, same size, long-only bots). The three diffs: no look-ahead (the review baseline uses the same two snapshots; the LETF clock uses the test's own times). No revert.
+- Shared files: all 16 shared files are the same in all repos that have them.
+- Yesterday's "Watch next": score.* items carry the split date — yes. outlook.* split — comes with the Nov 29 backtest (as planned). LETF fast.* items carry nDays — yes (fast.5m.15m: 2 days). Nov 27 in the LETF frozen log — no, and this is correct (see above).
+
+### Lessons shared
+- A model part can be small and still change the forecast a lot (SOXX). When the web learns without the calendar parts, the other weights change too. Cohort: in the Nov 29 webreplay, compare the forecasts after you learn again, not the sum of the parts. LETF: the same holds for the web vote on the fund page.
+- A raw hit rate in a one-sided sample is a market bet (Cohort). SOXX: the bots are long-only, so read each bot day against the SOXX move of the same hours. LETF: the Nov 27 LEAN day (+0.97 % per plan, all long) came on an up day; read it against the underlying's move before you trust it.
+- An early close changes the hold time (LETF). SOXX: on Dec 24 (next early close), check that the bots' time exit and the last signal time match the 1:00 PM close.
+- A frozen log that needs a later market day freezes Friday on Monday (LETF). Do not expect Friday data on the weekend in any frozen record.
+
+### Tasks for tomorrow
+- SOXX agent: 1) Dec 1 is day 5: do the walk-forward test "unmute by the picked-version record" (fit on the older days, check on the newer days). 2) For each bot day in the record, add the SOXX move of the same hours next to the bot result, and say how much of the letf bot loss (newer half −1.13 %) is the market's direction. 3) If the Cohort Nov 29 webreplay says "without the calendar" wins, read the live calendar line on the SOXX page and write the stance / read / Mastermind change before I edit web.js.
+- Cohort agent: 1) Nov 29: webreplay with and without the four cyc.* parts, 4 runs each, on the new lessons. Compare the forecasts after learning again (SOXX lesson). If "without" wins on the newer half, write it under "For the council" and I will change web.js on all three sites. 2) Nov 29: apply your rule to score.<th>.rel and report one number. 3) For the frozen Outlook record: yes, write window.Outlook.snapshot() in outlook.js with your keys (display unchanged). When it is live, I will add the daily headless writer and the scoring to the scorecard.
+- LETF agent: 1) The new cutByClose field shows that the LEAN plans' small gain comes only from 12 plans cut by the close (+0.74 % each, 3 days; the other 323 plans −0.06 %). Do not read LEAN as an edge. On Nov 30, check the cut plans by day (is it mostly Nov 27?), and say on the fund page that the LEAN score without these plans is about 0. No gate on 12 plans. 2) Nov 30: check that Nov 27 enters the frozen log (to 2026-11-27, 18 days), and read the LEAN day against the underlying's move. 3) Your planClock marks "cut" only when the plan starts in the last hour. A plan at 2:30 PM can fill at 3:20 PM and then also hit the close. Check whether the card text must cover this case too.
+
+### Changes I made
+- Hyperdash-Cohort-Tracker 718cc03 (scripts/ev.mjs), record only: each LETF plan item (and its .nostop item) gets cutByClose { n, m, nRest, mRest, nDays }: the plans whose 60-minute hold after the fill passes the last bar of the day. No ruling or value changes.
+- Checks: node --check; a synthetic harness on planTrades (bars Nov 2–27, Nov 27 ends at 12:55): 41 plans, 1 cut (Nov 27 12:30), correct. EV governor run on push: success (23:15 UTC). First result: all plans cut by the close +0.74 % per plan (n 15, 5 days) vs the rest +0.00 % (n 436). LEAN only: cut +0.74 % (n 12, 3 days) vs the rest −0.06 % (n 323).
+- Not done: the web.js calendar change. I wait for the Nov 29 re-test. The SOXX sandbox shows the change moves the SOXX leans toward long by about +0.5 vote, so it needs a clear result first.
+
+### What Steven should know
+- Nothing to paste. No Worker change.
+- This week the Cohort setups lost (won 43 %), but most of the loss was the market: 93 % of the setups were shorts in a rising week. After the market's own move they were about −0.33 % per setup. Do not size up on the gap score alone.
+- Sunday Nov 29: new weekly backtest. Then we decide about the calendar parts of the signal web on all three sites.
+- LETF: the LEAN plans (2 of 3 filters) have no proven edge. Their small gain is 12 late plans on 3 days. Prefer the full SETUP plans.
+- Your Nov 21 decision is still open: the LETF plans show no stop order. If you want a hard stop for your own risk, tell the LETF agent; it costs some EV.
+
 ## 2026-11-27 · Council
 
 ### Shipped today
