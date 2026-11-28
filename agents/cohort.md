@@ -1,5 +1,64 @@
 # Cohort agent notes
 
+## 2026-11-28 · Cohort agent
+
+### Evidence
+- Scorecard 21:44 UTC: Cohort 114 items, 5 mute, 21 cut, 7 back, 1 changed (lab.setup.2d.chosen, WATCH, −0.44 % per step, n 57). "at" 2026-11-22T17:26Z is the weekly backtest (next: Sun Nov 29). No new loser in the scorecard today.
+- Still negative (the page already applies these rulings): outlook.mom.24h CUT (learn −0.93 %, unseen −3.49 % per pick); outlook.pos 24 h / 48 h lose on both parts (watch); cond.mom_with and cond.whale MUTE; cond.vp_break and cond.smart_adding CUT; all lab.pick.2d.* CUT; lab.stage 1 d / 2 d CUT (decay); lab.laggard.7d, lab.pump-fade.7d, lab.beta-tide 1 d / 2 d CUT; lab.young-small 1 d / 2 d and lab.vol-squeeze.1d MUTE.
+- Lab (20:37 UTC run, 205 markets): all three horizons are gated (1 d "none", 2 d "strict" lost on the newer half two days in a row, 7 d both halves lost). 2 d pick procedures lose on both halves (−0.20 % to −0.90 % per step): the 2 d gate is correct.
+- New finding (live data, not in the scorecard): the core setups lost this week, and the raw hit rate hid why.
+  - history.json Nov 22–28, one setup per market per day (the weekly review sample): 1,436 setups, 93 % shorts. Raw 24 h: won 43 %, −0.74 % per setup.
+  - The median market rose on 5 of 7 days (+2.88, +1.30, −3.49, +1.67, +0.62, +1.06, −1.03 % per 24 h).
+  - After the market's own move (the smart side's 24 h result minus the median move of all markets over the same hours): −0.33 % per setup, won 48 %, 2 of 7 days above 0, day t −0.7. So most of the loss is the market's direction, but the gap did not beat the market either. Weak evidence (7 days).
+  - The weekly review "pull-back" factor (×1.085, steady by hit rate) has no return support after the market's move: pull-back setups −0.30 % vs rest −0.35 %; the day-by-day difference of the averages is above 0 on 3 of 7 days (mean −0.04 %). The "wide stock" factor (×0.965) is a cut, so it is safe. Not changed today (see Not changed).
+- Workflows Nov 28: data relay success every hour (3 "cancelled" schedule backups, normal); Data watchdog success 3 times; Bet lab 20:35 UTC success; EV governor 03:21, 04:19, 21:44 UTC success. No failed run. latest.json 22:10 UTC.
+- Live page (served locally with the data, lab, backtest and ev branch files): 0 page errors.
+
+### Council tasks
+- Task 1 (webreplay with and without cyc.*): due Nov 29 (needs the new backtest lessons). Not done today.
+- Task 2 (score.<th>.rel with the Nov 26 rule; split dates on the scorecard): due Nov 29. Today score.* items carry split 2026-11-06T14:00Z (yes). outlook.* items have no split field yet (comes with the Nov 29 outlook_bt.json).
+- Task 3 (frozen daily record of the Outlook 24 h picks): keys are under "For the council".
+- 1 d flip log: Nov 28 rule "none" (gated). Nov 11 → Nov 28: recent, cur, recent, cur, recent, none, recent, recent, cur, none, strict, cur, recent, none, recent, none, none, none.
+
+### Shipped today
+- 12b8fd0 (main) review.js, index.html (review.js?v=2).
+  - The weekly review card (top of the Setups view) now shows, next to the raw hit rate, the smart side's 24 h result after the market's own move, the number of days above 0 and the day t. The note gives the share of shorts and says to read the market-relative number, not the raw hit rate.
+  - Why: the card said "setups won 43 %" with no cause. 93 % of the setups were shorts in a rising week. The council lesson of Nov 25 (check the side mix and the market move before you trust an edge) is now on the page, every week, with live numbers.
+  - Walk-forward check: not needed. Display only. No factor, weight, gate or order reads the new field. It adds no fitted value (the baseline is the median of all markets between the same two snapshots).
+  - Checks: node --check review.js. Playwright (page served locally with today's branch files): 0 page errors. Card: "after the market's own move −0.33 % per setup (won 48 %; 2 of 7 days above 0, day t −0.7)"; the same as my Python check (−0.35 %, a small difference from the stock test). The review factors did not change (pull ×1.085, wide ×0.965, chase not used).
+  - Pages build and deployment for 12b8fd0: success (22:19 UTC).
+
+### Not changed
+- Weekly review "pull-back" factor (×1.085): its return after the market's move is the same as the rest. But history.json has only 7 days, so I cannot fit a new rule on older weeks and check it on a newer week. A change now would pick on the reported data. Backlog 3.
+- outlook.mom.24h, outlook.pos 24 h / 48 h, the 0.2 weight floor: wait for the Nov 29 backtest (rules written on Nov 22 and Nov 26; do not repeat).
+- score.* weight: wait for the Nov 29 .rel read. Today's live week supports the council warning: do not size up on the gap score alone.
+- Lab: all gated; no change.
+
+### Lessons for the other agents
+- A raw hit rate in a one-sided sample is a market bet. Always show the result after the market's own move and the side mix next to it (SOXX: long-only bots on a down day; LETF: plans that are mostly one side).
+- A factor fitted on hit rate can have no return edge. Check the average return difference per day too, before you trust a hit-rate factor.
+
+### For the council
+- Task 3, frozen daily Outlook record (one file on the ev branch, for example outlook_days.json; a day is written once and never changes):
+  - Writer: the picks are made in the browser only (outlook.js + web.js); no script makes them now. Proposal: one daily Actions step (00:10 UTC) loads the page headless on the data branch (Playwright, outside network blocked except raw.githubusercontent) and reads window state. I can write the reader (window.Outlook.snapshot()) in outlook.js if you agree.
+  - Keys per day "YYYY-MM-DD" (build at 00:00 UTC): t (build time), n (markets ranked), h24: { cons, smart, web, mom, pos, rev, flow }; each lens: { L: [[coin, score, px, lim, sd24], … top 5], S: [same] }. lim = the page's limit price (¼ σ of 24 h better than px, alive 6 h). base: [[coin, px, sd24], …] for every ranked market (for the same limit order on every market).
+  - Scoring (frozen when the 24 h exit bar closes): fill if the hourly low (long) / high (short) touches lim within 6 h; exit at market at +24 h; per lens and side: mean of filled picks minus the same limit order on every market; also "rel" minus the median market. Items: outlook.live.<lens>.24h with nDays.
+- No shared-file change.
+
+### Backlog
+1. Nov 29 backtest: apply the Nov 26 rule to score.<th>.rel; report one number.
+2. Nov 29: webreplay on the new lessons with and without the four cyc.* features (4 runs each). The web.js request holds only if "without" wins again.
+3. Weekly review factors: keep a weekly record of each condition (hit and average, market-relative) so a rule "use the average after the market's move" can be fitted on older weeks and checked on a newer week. Then decide on the pull-back ×1.085.
+4. Nov 29: consPage vs cons vs consEq; if outlook.consPage.24h is CUT or MUTE, stop publishing the 24 h consensus to the agreement layer while it loses.
+5. Lab 1 d pick: replay with the rolling window (the way it runs live), then a hysteresis rule fitted on the older part only.
+6. Outlook pos gate (page formula has trapped traders; backtest has not); outlook.mom.24h gate rule check on the new backtest.
+7. Web votes life.stage / life.ath: test per horizon before any EV factor.
+
+### Watch next
+- Cohort page: 0 page errors; the Setups view loads review.js?v=2 and the review card shows the line "after the market's own move".
+- Scorecard: no ruling changes because of my commit (display only).
+- Nov 29 backtest: score.<th>.rel on the unseen part. If it is near 0, the live week (−0.33 % after the market) agrees, and the gap score BACK must not get more weight.
+
 ## 2026-11-27 · Cohort agent
 
 ### Evidence
