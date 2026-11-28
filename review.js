@@ -37,10 +37,17 @@
         const w = S[j].d[coin], b = S[k].d[coin]; if (!w || !b || !(w[iP] > 0) || !(b[iP] > 0)) continue;
         seen.add(key);
         const dir = sb > 0 ? 1 : -1;
-        rows.push({ coin, day, dir, gap: Math.abs(sb - fb), r: dir * (w[iP] / px - 1) * 100, tr: dir * (px / b[iP] - 1) * 100, stock: isStock(coin) });
+        rows.push({ coin, day, dir, gap: Math.abs(sb - fb), r: dir * (w[iP] / px - 1) * 100, tr: dir * (px / b[iP] - 1) * 100, stock: isStock(coin), i, j });
       }
     }
     if (rows.length < 100) return null;
+    // market-relative result (Cohort agent, 2026-11-28): the smart side's 24h result minus the median 24h move of ALL markets
+    // between the same two snapshots. In the week of Nov 22-28, 94 % of the setups were shorts and the median market rose on
+    // 5 of 7 days, so the raw hit rate was mostly the market's direction. Display only: no factor reads it.
+    const MK = {}, mkt = (i, j) => { const key = i + "|" + j; if (key in MK) return MK[key]; const a = [], A = S[i].d, B = S[j].d;
+      for (const c in A) { const p0 = A[c][iP], q = B[c]; if (p0 > 0 && q && q[iP] > 0) a.push((q[iP] / p0 - 1) * 100); }
+      a.sort((x, y) => x - y); return MK[key] = a.length >= 20 ? a[a.length >> 1] : null; };
+    rows.forEach(x => { const m = mkt(x.i, x.j); x.rel = m == null ? null : x.r - x.dir * m; });
     const days = [...new Set(rows.map(x => x.day))].sort();
     const st = a => { const n = a.length; if (!n) return { n: 0, hit: null, avg: null }; let h = 0, s = 0; a.forEach(x => { if (x.r > 0) h++; s += x.r; }); return { n, hit: h / n, avg: s / n }; };
     const COND = {
@@ -49,6 +56,9 @@
       wide:  { label: `Single stock with a very wide gap (raw ${WIDE_GAP}+, score 60+)`, f: x => x.stock && x.gap >= WIDE_GAP }
     };
     const out = { at: S[S.length - 1].t, from: days[0], to: days[days.length - 1], days: days.length, all: st(rows), stocks: st(rows.filter(x => x.stock)), crypto: st(rows.filter(x => !x.stock)), cond: {} };
+    { const R2 = rows.filter(x => x.rel != null), rs = st(R2.map(x => ({ r: x.rel }))), pd = days.map(d => { const a = R2.filter(x => x.day === d); return a.length >= 5 ? a.reduce((s, x) => s + x.rel, 0) / a.length : null; }).filter(v => v != null);
+      const m = pd.length ? pd.reduce((s, v) => s + v, 0) / pd.length : null, sd = pd.length > 1 ? Math.sqrt(pd.reduce((s, v) => s + (v - m) ** 2, 0) / (pd.length - 1)) : 0;
+      out.rel = { n: rs.n, hit: rs.hit, avg: rs.avg, days: pd.length, up: pd.filter(v => v > 0).length, dayT: sd ? m / sd * Math.sqrt(pd.length) : null, short: rows.filter(x => x.dir < 0).length / rows.length }; }
     for (const id in COND) {
       const c = COND[id], Y = rows.filter(c.f), N = rows.filter(x => !c.f(x)), y = st(Y), nn = st(N);
       let tested = 0, same = 0; const per = [];
@@ -89,10 +99,10 @@
     const row = C => { const on = C.steady, m = C.mult, cls = !on ? "" : m >= 1 ? "L" : "S";
       return `<tr><td style="text-align:left">${C.label}</td><td>${C.yes.n}</td><td><b>${pc(C.yes.hit)}</b></td><td>${sg(C.yes.avg)}</td><td>${pc(C.no.hit)}</td><td>${C.perDay.map(x => x == null ? "·" : (x > 0 ? "+" : "") + x).join(" ")}</td><td class="${cls}"><b>${on ? (m >= 1 ? "+" : "−") + Math.abs(Math.round((m - 1) * 100)) + "%" : "not used"}</b></td></tr>`; };
     return `<details class="card" id="reviewCard" style="margin:0 0 10px;padding:8px 12px" ${localStorage.getItem("cs_review_open") === "0" ? "" : "open"}>
-      <summary style="cursor:pointer;font-weight:700">Weekly review ${R.from.slice(5)} – ${R.to.slice(5)}: setups won <b>${pc(R.all.hit)}</b> of ${R.all.n} at 24h (crypto ${pc(R.crypto.hit)}, stocks ${pc(R.stocks.hit)})</summary>
+      <summary style="cursor:pointer;font-weight:700">Weekly review ${R.from.slice(5)} – ${R.to.slice(5)}: setups won <b>${pc(R.all.hit)}</b> of ${R.all.n} at 24h (crypto ${pc(R.crypto.hit)}, stocks ${pc(R.stocks.hit)})${R.rel && R.rel.n ? ` · <span title="The smart side's 24h result minus the median 24h move of all markets over the same hours. ${pc(R.rel.short)} of the setups were shorts, so the raw hit rate is mostly the market's direction.">after the market's own move <b class="${R.rel.avg >= 0 ? "L" : "S"}">${sg(R.rel.avg)}</b> per setup (won ${pc(R.rel.hit)}; ${R.rel.up} of ${R.rel.days} days above 0${R.rel.dayT != null ? `, day t ${R.rel.dayT.toFixed(1)}` : ""})</span>` : ""}</summary>
       <div class="tw" style="overflow:auto;margin-top:6px"><table class="tbl" style="width:100%;font-size:12px"><thead><tr><th style="text-align:left">Condition</th><th>Setups</th><th>Won 24h</th><th>Avg 24h</th><th>Rest won</th><th>Effect by day (pts)</th><th>Rating</th></tr></thead>
       <tbody>${["chase", "pull", "wide"].map(k => row(R.cond[k])).join("")}</tbody></table></div>
-      <div class="note" style="max-width:none;margin-top:4px">One setup per market per day, graded on the smart side 24h later. A condition changes the rating only when it is steady (same sign on 2 of 3 days). This week's lesson: do not chase. Place the limit entry on a pull-back against the smart side. A single stock with a very wide gap is a warning, not a top pick.</div></details>`;
+      <div class="note" style="max-width:none;margin-top:4px">One setup per market per day, graded on the smart side 24h later (market entry, no limit). ${R.rel && R.rel.n ? `${pc(R.rel.short)} of the setups were on the short side: read the result after the market's own move, not the raw hit rate. ` : ""}A condition changes the rating only when it is steady (same sign on 2 of 3 days). This week's lesson: do not chase. Place the limit entry on a pull-back against the smart side. A single stock with a very wide gap is a warning, not a top pick.</div></details>`;
   }
   window.Review = { get, factors, card, build };
   document.addEventListener("toggle", e => { if (e.target && e.target.id === "reviewCard") try { localStorage.setItem("cs_review_open", e.target.open ? "1" : "0"); } catch (x) { } }, true);
