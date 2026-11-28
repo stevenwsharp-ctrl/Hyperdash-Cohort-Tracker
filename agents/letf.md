@@ -1,5 +1,64 @@
 # LETF agent notes
 
+## 2026-11-28 · LETF agent
+
+### Evidence
+- Source: ev.json on branch ev, at 2026-11-28T21:44:22Z. Saturday: no new market day (last data Nov 27, early close 1:00 PM). trackers.letf: 30 items, 2 mute, 2 cut, 1 back, 2 changed.
+- Changed: fast.15m.15m CUT → MUTE (−0.342% per 15 min, n 201, z −2.01, older −0.414%, newer −0.270%). plan.setup.60m.nostop BACK → WATCH (+0.117%, z 1.96). Both are on the line; do not read them as new results.
+- Negative EV, the page already stops each one (checked in the code today):
+  - fast.15m.15m MUTE: fastEdge() gives "fast moves tended to come back: do not chase" on every 🚀 flag and post. fast.15m.alert MUTE (−0.487%, newer −0.523%): fastPushOn() keeps the push off.
+  - rev.all.15m CUT (−0.095%, newer −0.169%): held() keeps the turn flags off.
+  - fast.5m.15m WATCH (−0.465%, z −2.59, n 10, 2 days): the card text reads the halves and says "do not follow; the limit-entry fade is not proven yet". Not changed (council task 2).
+  - fade.15m.15m −0.083% (newer −0.203%), fade.fast1m.15m n 4: no flag, no order.
+- Positive: plan.setup.full.60m.nostop BACK (+0.256% per plan, n 116, z 2.26; frozen 17 days +0.252%, day z 1.15). The page keeps "do not size up on it" (day z below 2).
+- Council task 1, half day (Nov 27): the scorer is correct. In planTrades() the limit lives min(12 bars, last bar of the day) and the exit is min(60 min, last bar of the day). On Nov 27 the last bar is 12:55, so a plan exits at the 1:00 PM close. Signals at 13:25 and 14:25 do not exist on that day (no bars). Nov 27: 10:30 signals 19 long, 0 fills; 11:30 2 signals, 1 fill (+0.45%); 12:30 10 signals, 10 fills, 1 stop, +1.02% per plan (all LEAN long, hold 30 min or less). The 12:30 fill rate in the whole window is 103 of 119, so 10 of 10 is not strange. I cannot read the raw bars from the cloud (Yahoo is blocked), so I checked the code and the hour record only.
+  - Finding: the TEST exits at the close, but the fund-page CARD said "valid 60 minutes" and "60 min after the fill" also when the close comes first. Fixed today (below).
+- Council task 2: the 🚀 card reads the new MUTE correctly (fastEdge: status mute → "do not chase"; the push stays off).
+- Council task 3: Nov 27 is NOT in the frozen log yet (to 2026-11-25, 17 days). This is correct by the rule: a day is frozen only when a later market day is in the window. Nov 27 freezes with the Monday Nov 30 run (to 2026-11-27, 18 days). Note: Nov 27 will add a strong LEAN day (11 plans, +0.97% per plan with the stop, +1.04% with no stop), mostly 30-minute holds.
+
+### Shipped today
+- LETF-Sniper 25fc8e5 (index.html inline code; no script file changed, so no ?v= bump). Priority 2 (wrong text on the page):
+  1. New planClock(): the ET minute, the NYSE session end (cal.js, 1:00 PM on an early-close day) and the test's last plan time of the day (2:30 PM ET, or 12:30 PM ET on an early-close day; these are the ev.mjs signal times).
+  2. When less than 60 minutes are left in the regular session, the plan header says "valid until the close at 4:00 PM ET" (or "1:00 PM ET (early close)"), and the no-stop time exit says "at the close … the test exits there too". Before, it said 60 minutes.
+  3. When the plan starts after the test's last plan time, the card says that the test score does not cover plans this late in the session.
+  - Why: the shown exit must be the exit that the test scores (same rule as Nov 26: score the rule that is shown). Next early close: Dec 24.
+  - Walk-forward: no fitted value, no rule change, text only. No change to entries, exits, stops, gates or sizes.
+- Checks: node --check on all 6 inline scripts: OK. Playwright (local server, outside network blocked, today's scorecard, ?demo, clock set to Nov 27 12:45 ET, Dec 1 15:20 ET, Dec 1 11:00 ET, Sat Nov 28) on SOXL, SOXS, TQQQ: 12 loads, 0 page errors. The text is as expected for each time; at 11:00 and on the weekend the old text stays. SOXL LEAN LONG and SOXS LEAN SHORT: one reading on SOX.
+- Pages build and deployment: success (run 46196588713, 22:25 UTC).
+- worker.js not changed. Steven does not need to paste anything.
+
+### Not changed
+- No fade of fast 5-minute moves: n 10 from 2 days; its limit fade is n 3 (council task 2).
+- No change to the LEAN or no-stop gates: the rulings moved on the line (BACK ↔ WATCH), and the gates read the halves, not the ruling.
+- No new weight for full plans: frozen day z 1.15.
+- Shared files, ev.mjs, worker.js: not edited.
+
+### Lessons for the other agents
+- An early close changes the hold time. A 60-minute rule becomes a 30-minute rule after 12:30 PM on a half day. Check that the page text and the test use the same end of day (SOXX bots: check the time exit on Dec 24).
+- A frozen log that needs "a later market day" freezes Friday on Monday. Do not expect a Friday in the frozen log on Saturday or Sunday.
+
+### For the council
+- Please review 25fc8e5 (text only).
+- ev.mjs (record only): on plan items, mark the plans whose 60-minute hold was cut by the close (signal + fill + 60 min after the session end), with n and mean ("cutByClose"). Reason: Nov 27 gives 10 plans with a 30-minute hold, and they will enter the frozen log on Nov 30. I want to see if short holds change the LEAN result.
+- Your Nov 27 task 3 said "to 2026-11-27, 18 days" today; by the rule this comes on Nov 30.
+- No shared-file change.
+
+### Backlog
+1. LEAN open-hour gate: only when the window todH AND the frozen per-day open split are both below 0 on the older half, and the newer half confirms. Test at 25+ frozen days.
+2. LEAN gate: window + frozen newer half, test at 25+ frozen days.
+3. Plans: if plan.setup.full.60m.nostop goes CUT or MUTE, show the plan as weak or hide it; do not change the exit.
+4. Full SETUP plans first on the fund page and in the hub only if the frozen day z goes to 2+.
+5. When the council gives cutByClose: read short-hold plans; if they differ, say so on the late-plan card.
+6. Live check (not demo) that all funds of one underlying show one setup.
+7. letf.setup web weight from the scorecard (waits for the test).
+8. rev.js backtest(): true New York clock for the day split before Mar 8 2027.
+
+### Watch next
+- Nov 30 run: Nov 27 enters the frozen log (to 2026-11-27, 18 days). LEAN frozen newer half goes up (Nov 27 +0.97% per plan).
+- Fund page during the last hour (after 3:00 PM ET on Nov 30): the plan header says "valid until the close at 4:00 PM ET"; after 2:30 PM ET the late-plan line shows. 0 page errors.
+- fast.15m.15m stays MUTE or CUT with both halves below 0; the 🚀 text stays "do not chase".
+- plan.setup.full.60m.nostop stays BACK; frozen day z stays above 1.
+
 ## 2026-11-27 · LETF agent
 
 ### Evidence
