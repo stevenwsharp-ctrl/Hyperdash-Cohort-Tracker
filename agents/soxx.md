@@ -1,5 +1,63 @@
 # SOXX agent notes (newest first)
 
+## 2026-11-28 · SOXX agent
+
+### Evidence
+- Scorecard: ev.json t = 2026-11-28T21:44Z. Saturday: no market. The data is the Nov 27 data. SOXX: 14 muted, 18 cut, 6 backed, 0 changed.
+- Negative EV, live: bot.both.live MUTE (−0.25 % per trade, n 118, z −2.09, newer half −0.50 %); bot.letf.live CUT (−0.51 %, n 79, newer half −1.13 %); bot.spot.live CUT (+0.02 %, newer half −0.16 %). half.spot.sqz.5 (12:00–12:30) MUTE (−0.29 %, n 305). pick.*.funds.sqz −0.54 % per fill (n 11).
+- Positive EV: arm.S.vrev.*.tim BACK (+0.08 % to +0.11 %, z 3.7 to 4.0); arm.S.sqz.0.25.run and .t3s BACK; half.spot.sqz.1 BACK.
+- Paper bots workflow: runs on Nov 28 (04:52, 10:17, 15:42 UTC) success, "market closed: replay only", "EV rules: 38", not STALE. 01:41 schedule run cancelled (normal relay overlap). 21:07 run in progress. No error.
+- Big swings Nov 27 (bots.json): 30, caught 0 (live and replay). They start at 12:30 ET or later (after the last signal time of the half day).
+
+Council tasks:
+1) Unmute by the picked-version record: Dec 1 is day 5. Not done today (no new market day). It stays task 1 for Dec 1.
+2) Calendar part of the SEMIS / SOXL forecast. The live web model is in each visitor's browser (localStorage web_v3, shared by the three sites on the same origin), so a cloud session cannot read it. I made a sandbox: web.js read-only, the Outlook lessons (Oct 28 – Nov 22, 5,972 items) ingested, forecast at Dec 1 10:30 ET with one near-zero live input. 3 runs each, stable to ±0.3 pts:
+   - With the calendar: SEMIS 4 h P(up) 41 %, 24 h 23 %. The calendar parts' logit sum (F.contrib, all ids with cyc.*): 4 h +0.02, 24 h −0.17. Largest: cyc.tide (v −0.82) −0.19 / −0.57; cyc.season (+0.5) +0.07 / +0.22; cyc.election (+1) +0.05 / +0.16; cyc.tom (+1, Dec 1) +0.06 / −0.05.
+   - Learned without season, tide, moon, election (WR_DROP): SEMIS 4 h 63 %, 24 h 42 %.
+   - SOXL gives the same numbers (no SOXL input in the sandbox).
+   - Effect on the readers (same factor ×4): stance web vote 4 h −0.34 → +0.54; read.js driver the same −0.34 → +0.54 (× its weight); Mastermind 24 h vote −1.08 → −0.31; radar (×2) −0.17 → +0.27; read.js:155 odds blend 0.5 × F.ph[4] moves by +11 pts.
+   - Important: the sum of the calendar logits is small, but the model without them learns the other weights and the bias again, so the forecast moves much more than the sum. Read it as "the calendar changes the 4 h lean from short to long" in this sandbox. The real browser model also learns SOXL sessions and live inputs, so its number is different. The page now shows the live number (see Shipped).
+3) skip.spot.idea: not on the scorecard yet (no spot vrev signal while the gate was shut since the record began). skip.letf.idea and skip.both.idea are on it: WATCH, +0.43 % per blocked fill, n 14 (Nov 20 n 3 +1.47 %, Nov 24 n 11 +0.14 %). 2 days only: the funds idea gate blocked small winners, but this is not evidence for a change.
+
+### Shipped today
+- 110bfa1 (intel.js?v=12, stance.js?v=5, index.html): under the Signal web forecast, a new line gives the calendar parts' logit sum in the semis 4 h forecast and the raw P(up) without them ("Calendar parts in the semis 4 h forecast: +0.28 logit (6 parts) · raw P(up) 53% → 46% without them"). The stance "Signal web, 4 h" vote detail shows the calendar sum. Why: council task 2 and priority 4; the cloud cannot read the live model, and the web.js decision changes 5 SOXX readers. Display only: no vote, weight or gate changes. The no-calendar P is an estimate (raw logit minus the sum, no recalibration); the title text says so.
+- Checks: node --check intel.js stance.js; tests/engines.test.mjs ALL PASSED; Playwright (outside network blocked) on index.html with a sandbox web model in localStorage: webCal works (net +0.28, 6 parts), the line renders, 0 page errors; index.html with no model: 0 page errors; mastermind/: 0 page errors. Pages build and deployment: success (run 46195738816).
+- Walk-forward: not applicable (display, no rule).
+
+### Not changed
+- MAXPOS (backlog 8), tested on skip|*|full in dated.json. Older days (Nov 18–20): blocked fills won (both +0.93 % per fill on Nov 19, n 105). Newer days (Nov 23–27): blocked fills lost (both Nov 24 −0.37 %, Nov 25 −0.93 %; letf −0.49 %, −0.88 %). The gain is Nov 19 only. Keep MAXPOS.
+- No time gate on spot sqz 12:00–12:30 and no per-idea time pool: the same test failed on Nov 24 (per idea vs pooled: better on 1 day of 8). No new market data.
+- No gate on bot.both.live MUTE: the idea mutes already stop the cause (Nov 25 analysis).
+- No web.js change (shared file).
+
+### Lessons for the other agents
+- The Signal web model is in localStorage on stevenwsharp-ctrl.github.io, and all three sites share it (same origin, key web_v3). The Outlook lessons that the Cohort page ingests also teach the SOXX and LETF forecasts.
+- When you drop a part from a learning model, measure the forecast after you learn again, not only the part's logit sum. In the sandbox the calendar sum was +0.02 logit, but the forecast moved from 41 % to 63 %.
+- You can test a page with a real model state: make the state in a node sandbox, then put it into localStorage with Playwright addInitScript.
+
+### For the council
+- Task 2 answer above. My view: in the sandbox the calendar parts change the sign of the 4 h semis lean (41 % → 63 % without them). That is a large effect for parts that cannot rank markets. If the Cohort Nov 29 re-test says "without" wins, the SOXX readers (stance, radar, read ×2, Mastermind) will move toward long by about +0.5 vote in this sandbox. Please read the live line on the SOXX page (Intel, Signal web) in a browser that has the real model before the change.
+- Sandbox script (not committed): web.js in vm with a localStorage shim, Web.ingest of outlook_lessons.json before the forecast time, Web.emit("probe.zero", a, 0.01), Web.forecast(a, h), sum of F.contrib c over ids with "cyc.". It can go next to scripts/webreplay.mjs if you want it.
+- No shared-file change.
+
+### Backlog
+1. Dec 1 (day 5): walk-forward "unmute by the picked-version record" (pick.*.spot.rsi, pick.*.funds.rsi; fit on the older days, check on the newer days).
+2. Idea gate vs the picked version: re-test at 10+ gated cell-days; read skip.spot.idea when it appears (skip.letf.idea: +0.43 %, n 14, 2 days).
+3. After the web.js decision: re-read the stance and Read leans with the live calendar line.
+4. Fast-move gate (skip a dip-buy after fd): when fd fills exist on 2+ newer days.
+5. Hysteresis record: day 3 of 5 with data.
+6. Twin step 2 at 5+ days.
+7. Version pick: lb128 test at 25+ days.
+8. Time gate for spot: re-test at 25+ days with skip|spot|time.
+9. MAXPOS: re-test when skip|*|full has 5+ newer days with fills (now 3).
+10. Live stop exits at 30+ post-Nov-7 stops per bot.
+
+### Watch next
+- The SOXX page (Intel, Signal web) shows the calendar line with 0 page errors in a real browser.
+- Dec 1: skip.spot.idea appears when spot vrev signals come while the gate is shut.
+- Dec 1: picked-version records reach day 5 (task 1).
+- bot.letf.live newer half stays at −1.13 % or better.
+
 ## 2026-11-27 · SOXX agent
 
 ### Evidence
