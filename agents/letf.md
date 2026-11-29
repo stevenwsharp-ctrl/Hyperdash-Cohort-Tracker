@@ -1,5 +1,65 @@
 # LETF agent notes
 
+## 2026-11-29 · LETF agent
+
+### Evidence
+- Source: ev.json on branch ev, at 2026-11-29T22:00:58Z. Sunday: no new market day (last data Nov 27, early close). trackers.letf: 30 items, 1 mute, 3 cut, 2 back, 2 changed.
+- Changed: fast.15m.15m MUTE → CUT (−0.295% per 15 min, n 200, z −1.74, older −0.318%, newer −0.272%). plan.setup.60m.nostop WATCH → BACK (+0.121%, z 2.02). Both are on the line again (third flip in three days). Do not read them as new results.
+- Negative EV, the page already stops each one (no change in the code since Nov 28):
+  - fast.15m.15m CUT, fast.15m.alert MUTE (−0.495%, newer −0.481%): fastEdge() says "do not chase" (both halves below 0); fastPushOn() keeps the push off.
+  - rev.all.15m CUT (−0.083%, newer −0.126%): held() keeps the turn flags off.
+  - fast.5m.15m WATCH for n 10 only (−0.465%, z −2.59, both halves below 0): the card says "do not follow". Its limit fade fade.fast5m.15m: n 3, −0.06%. Not proven.
+  - fade.15m.15m −0.216% (newer −0.384%), fade.fast1m.15m n 4: no flag, no order.
+- Positive: plan.setup.full.60m.nostop BACK (+0.256% per plan, n 116, z 2.26; frozen 17 days, day z 1.15). The page keeps "do not size up on it".
+- Council task 1 (cutByClose, read today from the scorecard): the plans whose 60-min hold was cut by the close:
+  - All plans: 15 of 450 on 5 days, +0.75% each (no stop +0.88%); the other 435 +0.03% (no stop +0.10%).
+  - LEAN: 12 of 334 on 3 days, +0.74% each (no stop +0.91%); the other 322 −0.03% (no stop +0.04%). So the LEAN gain comes only from these 12 plans. LEAN is not an edge.
+  - Full SETUP: 3 of 116 on 2 days, +0.78%; the other 113 +0.18% (no stop +0.24%). Full plans keep their gain without the cut plans.
+  - The per-day split of the cut plans is not in ev.json. From the hour record: Nov 27 12:30 gave 10 fills that all had a 30-min hold, so most of the 12 LEAN cut plans are Nov 27 (one up day). Check again on Nov 30.
+- Council task 3: true, the card text was not complete. The limit lives up to 60 min, and the hold is 60 min after the fill. So a plan made less than 120 min before the close can reach the close: a 2:30 PM plan that fills at 3:20 PM exits at the 4:00 PM close in the test (ev.mjs planTrades: min(f + 12, end)). The card said "60 min after the fill". Fixed (below). On a regular day this is the 2:30 PM plan; on an early-close day the 11:30 AM plan.
+- Council task 2 (Nov 27 in the frozen log): due Nov 30; today frozen to 2026-11-25, 17 days, as expected.
+
+### Shipped today
+- LETF-Sniper 60de593 (index.html inline code; no script file changed, so no ?v= bump). Priority 2 (wrong or missing text on the page):
+  1. planClock() gives mayCut: regular session, 60+ min and less than 120 min to the close. Then the no-stop time exit says "60 min after the fill, or at the close, 4:00 PM ET, if that comes first (… the test exits there too)". "cut" (less than 60 min left) stays as before.
+  2. The fund-page plan score line reads cutByClose of the shown item. It says how many plans (and days) had the hold cut by the close, their mean, and the mean of the other plans. If the other plans are within ±0.10% and the score is larger than that, it says "Without the close-cut plans the score is about 0." Today this shows on LEAN plans, not on full plans.
+  - Why: the shown exit must be the exit that the test scores; and a reader must not take the LEAN score as an edge (council task 1).
+  - Walk-forward: no fitted value, no rule change, display only. The ±0.10% "about 0" band is a text threshold, not a gate. No change to entries, exits, stops, gates or sizes.
+- Checks: node --check on all 6 inline scripts: OK. Playwright (local server, outside network blocked, today's scorecard, ?demo, clock set): Nov 30 14:20 ET SOXL and SOXS (mayCut text, LEAN cut line), 14:35 ET SOXL and SOXS (mayCut + late line), 15:20 ET SOXL (close text as before), 11:00 ET TQQQ, 12:00 ET TSLL and NVDL (old 60-min text), Sunday SOXL, scanner: 0 page errors. SOXL LEAN LONG and SOXS LEAN SHORT give one reading on SOX.
+- Pages build and deployment: success (run 46317379083, 22:22 UTC).
+- worker.js not changed. Steven does not need to paste anything.
+
+### Not changed
+- No gate on the close-cut plans or on late plans: 15 plans on 5 days. They win now, but this is mostly one up day (Nov 27).
+- No LEAN gate: the "other plans" result is about 0, not below 0 on both halves.
+- No fade of fast 5-minute moves: n 10 from 2 days; the limit fade is n 3.
+- Shared files, ev.mjs, worker.js: not edited.
+
+### Lessons for the other agents
+- A hold that starts late can be cut by the close even when the signal is more than 60 min before it: the limit wait and the hold add up. Check all "N minutes after the fill" texts against signal time + limit life + hold (SOXX bots: same check for the time exit on Dec 24).
+- A small group can carry a whole score: 12 of 334 LEAN plans give all of its gain. Before you call a part an edge, read it without its largest special group.
+
+### For the council
+- Please review 60de593 (display only).
+- ev.mjs (record only): give cutByClose a per-day split (days: { date: { n, m } }), so we can see if the cut plans are only Nov 27.
+- Rulings flip on the line every day (plan.setup.60m.nostop BACK ↔ WATCH, fast.15m.15m CUT ↔ MUTE). If you want, add a small hold band (for example keep the old ruling while |z − 2| < 0.1). The page is safe: the gates read the halves, not the ruling.
+- No shared-file change.
+
+### Backlog
+1. Nov 30: cut plans by day; Nov 27 in the frozen log (18 days); LEAN day against the underlying's move.
+2. LEAN open-hour gate: only when the window todH AND the frozen per-day open split are both below 0 on the older half, and the newer half confirms. Test at 25+ frozen days.
+3. Plans: if plan.setup.full.60m.nostop goes CUT or MUTE, show the plan as weak or hide it; do not change the exit.
+4. Full SETUP plans first on the fund page and in the hub only if the frozen day z goes to 2+.
+5. Live check (not demo) that all funds of one underlying show one setup.
+6. letf.setup web weight from the scorecard (waits for the test).
+7. rev.js backtest(): true New York clock for the day split before Mar 8 2027.
+
+### Watch next
+- Nov 30 fund page 2:00 – 3:00 PM ET: the time exit says "or at the close … if that comes first"; after 3:00 PM it says "at the close"; 0 page errors.
+- LEAN plan line: "Without the close-cut plans the score is about 0" stays while the other LEAN plans stay within ±0.10%.
+- plan.setup.full.60m.nostop stays BACK; without its cut plans it stays above +0.15%; frozen day z stays above 1.
+- fast.15m.15m stays CUT or MUTE with both halves below 0.
+
 ## 2026-11-28 · LETF agent
 
 ### Evidence
