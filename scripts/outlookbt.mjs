@@ -71,7 +71,7 @@ for (const h of HZ) {
   // web and the live ledger weight (both 1 here) and the EV factors. Compare with cons (learn-part t with NO floor: what the floor
   // costs or gives) and consEq (equal weights). Record only: the page does not read it. First run (Nov 22 panel), unseen part,
   // per pick: 24 h -2.32% (cons -0.22%), 48 h +2.46% (cons +9.27%), 7 d +1.92% (cons +0.45%).
-  { const GATE_PAGE = { 24: [["rev", "mom"]], 48: [["mom"], ["flow"]], 168: [["mom"]] };   // keep in step with GATE in outlook.js
+  { const GATE_PAGE = { 24: [["rev", "mom"], ["pos"]], 48: [["mom"], ["flow"], ["pos"]], 168: [["mom"]] };   // keep in step with GATE in outlook.js
     const c2 = Math.floor(cut * 0.6), tP = {}, lostP = {};
     for (const k of SYS) { const a = EK[k].slice(0, cut).map(e => e.sp).filter(v => v != null), S = stat(a), A1 = stat(EK[k].slice(0, c2).map(e => e.sp).filter(v => v != null)), A2 = stat(EK[k].slice(c2, cut).map(e => e.sp).filter(v => v != null));
       tP[k] = S && S.sd ? S.m / S.sd * Math.sqrt(Math.max(1, S.n * Math.min(1, STEP / h))) : null; lostP[k] = !!(A1 && A2 && A1.m < 0 && A2.m < 0); }

@@ -121,7 +121,14 @@
   // parts (rule decided on the first 70%, scored on the last 30%, page weights with the floor): 48 h flow lost on all three
   // parts (-1.11%, -0.24%, -1.08%), and the 48 h blend without it made +0.25% per pick against -0.90% with it (n 25).
   // Only 48 h: at 24 h and 7 d its unseen part is positive, so the rule does not gate it there.
-  const GATE = { 24: [["rev", "mom"]], 48: [["mom"], ["flow"]], 168: [["mom"]] };
+  // Cohort agent (2026-11-29): positioning gets the same gate at 24 h and 48 h. It lost on both parts of two weekly backtests in a
+  // row (Nov 22; Nov 29: 24 h learn -1.69% / unseen -1.76% per pick, 48 h -3.25% / -2.73%), and only the 0.2 floor of btW kept it
+  // in. Walk-forward on the Nov 29 panel (outlookbt consPage: the gate decided on the learn part only, scored on the unseen part,
+  // cuts 50 / 60 / 70 %): 24 h -0.78 -> -0.15%, -0.71 -> +1.72%, (70 %: the rule does not fire, no change); 48 h +3.53 -> +5.42%,
+  // +4.57 -> +6.18%, +6.24 -> +7.28% per pick. Better at 5 of 5 cuts where it fires, never worse. Limit: the page's pos also has
+  // trapped traders (not in the panel), so the gate also mutes that untested part; its live ledger record still runs. Not 7 d
+  // (unseen part above 0 at 2 of 3 cuts). It comes back by itself when either backtest part turns positive.
+  const GATE = { 24: [["rev", "mom"], ["pos"]], 48: [["mom"], ["flow"], ["pos"]], 168: [["mom"]] };
   const lost = (h, k) => { const R = btRes(h, k); return !!(R && R.learnM != null && R.unseenM != null && R.learnM < 0 && R.unseenM < 0); };
   const gated = (h, k) => (GATE[h] || []).some(g => g.includes(k) && g.every(x => lost(h, x)));
   // ---------- build ----------
@@ -146,6 +153,18 @@
     try { if (window.Web) all[24].forEach(x => { const a = x.r.sym || parse(x.r.coin).sym; [["ol.cons", x.s.cons, "Outlook · 24 h consensus of six systems"], ["ol.smart", x.s.smart, "Outlook · smart money (cohort gap)"], ["ol.mom", x.s.mom, "Outlook · momentum (vol units)"], ["ol.rev", x.s.rev, "Outlook · reversion stretch"], ["ol.pos", x.s.pos, "Outlook · positioning (trapped, carry, crowd)"], ["ol.flow", x.s.flow, "Outlook · fresh flow (gap change)"]].forEach(([id, v, lab]) => { if (v != null && Math.abs(v) >= 0.1) Web.emit(id, a, v, lab); }); }); } catch (e) { }
     return LAST;
   }
+  // Cohort agent (2026-11-29; council task): window.Outlook.snapshot() for a frozen daily record of the 24 h picks (a headless
+  // writer can call it once a day). Read only: it uses the same build() as the page and changes no display, weight or order.
+  // Keys: t (build time), n (markets ranked), W (24 h weights, gates included), h24.<lens> = { L, S }: the top 5 per side as
+  // [coin, score, px, lim, sd24] (lim = the page's limit entry, 1/4 sigma of 24 h better than px, alive 6 h); base = every ranked
+  // market as [coin, px, sd24], for the same limit order on every market.
+  const r6 = v => v == null || !isFinite(v) ? null : +(+v).toPrecision(6);
+  window.Outlook = { async snapshot() { if (!ROWS || !ROWS.length) return null; try { await loadBT(); } catch (e) { }
+    const B = build(), A = (B && B.all[24]) || [], h24 = {};
+    for (const k of SYS.map(s => s[0]).concat(["cons"])) { const th = k === "cons" ? 0.06 : 0.1, ok = x => x.s[k] != null && (k !== "cons" || x.ag >= 2);
+      const pick = d => A.filter(x => ok(x) && x.s[k] * d > th).sort((a, b) => d * (b.s[k] - a.s[k])).slice(0, 5).map(x => [x.r.coin, r6(x.s[k]), r6(x.px), r6(limOf(x, d)), r6(x.sd)]);
+      h24[k] = { L: pick(1), S: pick(-1) }; }
+    return { t: new Date(B.at).toISOString(), n: A.length, bt: BT && BT.t || null, W: Object.fromEntries(Object.entries(A.W || {}).map(([k, v]) => [k, r6(v)])), h24, base: A.map(x => [x.r.coin, r6(x.px), r6(x.sd)]) }; } };
   // ---------- draw ----------
   const tgt = (x, s, h) => { const d = Math.sign(s) || 1, m = 0.5 + Math.min(1, Math.abs(s)); return { t: x.px * Math.exp(d * x.sH * m), w: x.px * Math.exp(-d * x.sH * 0.75), pct: Math.exp(d * x.sH * m) - 1 }; };
   const col = v => v == null ? "var(--line)" : v > 0 ? `color-mix(in srgb,var(--bull,#19d38a) ${Math.round(25 + 75 * Math.min(1, Math.abs(v)))}%,transparent)` : `color-mix(in srgb,var(--bear,#ff4d5e) ${Math.round(25 + 75 * Math.min(1, Math.abs(v)))}%,transparent)`;
