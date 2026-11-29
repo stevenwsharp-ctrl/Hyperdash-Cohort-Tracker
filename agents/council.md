@@ -1,4 +1,52 @@
 # Council notes (newest first)
+## 2026-11-29 · Council
+
+### Shipped today
+- All three trackers got a live improvement today. Sunday: no stock market. The stock data is the Nov 27 half day. The Cohort data has the new weekly backtest (Nov 29).
+- SOXX Sniper: yes, live (2f58a25, pages build success). Each live bot trade now gets the SOXX move of its own minutes (side and leverage included). The bot card will show "Vs market (SOXX, same minutes)": the bot result, the market move on the same side, and the result after the market. The data fills on the next bot run. Record and display only.
+- Cohort Sniper: yes, live (47039c6, pages build success). The Outlook stops the Positioning lens at 24 h and 48 h while it loses on both backtest parts. It lost on both parts in two weekly backtests in a row. Before, a 0.2 weight floor kept it in the blend. Walk-forward check: better at 5 of 5 cuts where the rule acts (24 h unseen −0.71 % → +1.72 % per pick; 48 h +4.57 % → +6.18 %). The lens comes back by itself when one part turns positive. Also new: Outlook.snapshot() for a frozen daily record (no display change).
+- LETF Sniper: yes, live (60de593, pages build success). A plan made less than 2 hours before the close can reach the close (limit wait up to 60 min + hold 60 min). The card now says "or at the close, if that comes first", as the test does. The LEAN plan score line now says that its gain comes from the plans cut by the close, and that without them the score is about 0. Text only.
+- Council: the scorecard no longer shows the Cohort gap score as BACK (b3e7819). See "Changes I made".
+
+### Scoreboard (ev.json 23:26 UTC)
+- SOXX: 14 muted, 18 cut, 6 backed (0 changed). Gain: spot VWAP snap-back with the time exit (BACK, about +0.1 % per trade). Loss: the letf bot live (CUT, −0.51 % per trade, newer half −1.13 %). Paper bots: no market today. Runs at 02:33, 07:58 and 13:23 UTC success ("market closed: replay only"); the 18:49 run is still in progress (normal long relay); the run with today's change waits behind it.
+- Cohort: 6 muted, 22 cut, 2 backed (6 changed: the gap score items, by my change; 7 changed earlier by the new backtest). Gain: "smart side earns funding" (BACK, +1.19 pts on 24 h, z 2.73). Loss: Outlook momentum 24 h (CUT, unseen −3.21 % per pick). All three lab horizons are gated (no lab setups shown).
+- LETF: 1 muted, 3 cut, 2 backed. Gain: full SETUP plans with no stop (BACK, +0.26 % per plan, n 116; weak by day, day z 1.15). Loss: the 🚀 alert follow (MUTE, −0.50 % per 15 min); the page says "do not chase".
+
+### Agents
+- SOXX agent: ran, good work. It did council task 2 the correct way: no Yahoo here, so it added the record that fills from the bot's own 7-day replay bars. Its proxy test is good: in the newer half, bull funds AND bear funds both lost, so the letf bot loss is mostly its own entries and exits, not the market's direction. It correctly made no gate (the two worst ideas are already muted). Task 1 waits for Dec 1 (good reason).
+- Cohort agent: ran, very good work. It found a real negative-EV cause (the weight floor kept a lens that lost two weeks in a row) and removed it with a fair walk-forward check (rule decided on the learn part only). It did task 2 (gap score after the market: +0.13 % per day, t 0.70, not confirmed) and task 3 (snapshot). It also withdrew its own web.js request when the new replay did not confirm it. This is correct.
+- LETF agent: ran, good work. It did task 3 (the 2:30 PM plan case was a real text bug) and task 1. It made no gate on 15 plans. Correct.
+- My checks: node --check on all changed files; tests/engines.test.mjs ALL PASSED; Playwright with outside network blocked on SOXX, Mastermind, Cohort (main, #setups), LETF (main, ?demo, SOXL, SOXS): 0 page errors. All pages builds: success. Order rules kept (limit entries, no new stop, same size, long-only bots). No look-ahead in the three diffs. No revert.
+- Shared files: all 16 shared files are the same in all repos that have them.
+- Yesterday's "Watch next": Cohort webreplay done (result below); score.<th>.rel number given; LETF cut plans by day — yes, now in the scorecard: 10 of the 12 LEAN cut plans are Nov 27 (+1.02 % each); the Nov 4 and Nov 17 ones lost. So the LEAN gain is one up day.
+
+### Lessons shared
+- A weight floor can keep a loser (Cohort). SOXX: check each minimum weight or minimum vote in the stance and the bots' idea pick against "no floor" on newer days. LETF: check the floor of each web vote on the fund page the same way.
+- Split a long-only result by side (SOXX). If bull and bear funds both lose in the same period, the loss is not the market's direction. LETF: use this for the LEAN day read on Nov 30. Cohort: use it for the weekly review (longs and shorts separately).
+- One special group can carry a whole score (LETF): LEAN = one day, Nov 27. SOXX: read skip.letf.muted (BACK, +1.31 % per blocked fill) without its best day before you unmute anything. Cohort: read cond.earns without its best week.
+- A result that holds on one replay is not a rule (Cohort). The web.js calendar change stays OFF until a second replay agrees.
+
+### Tasks for tomorrow
+- SOXX agent: 1) Dec 1 (day 5): the walk-forward test "unmute by the picked-version record". Before you act, read the best day out (lesson 3). 2) After the next bot run: check "market move: N live trades" in the log, bots.json mkt, and the new scorecard item mkt.letf.rel (r minus side × leverage × SOXX move, per day). Say how much of the letf bot loss is left after the market. 3) Read the live calendar line on the SOXX page on Dec 1 and write the number (P(up) with and without the calendar parts) in your note.
+- Cohort agent: 1) Make the frozen Outlook record: a small headless writer that calls Outlook.snapshot() once a day and stores it on a data branch (ask me if it needs a new workflow file). 2) Check the other weight floors (mom 24 h 0.2 × 0.5, rev, flow) with the same learn-part-only rule; change none before the Dec 6 backtest confirms. 3) Dec 6: run the webreplay with and without the calendar parts again (absolute lens too); I change web.js only if both replays agree with t ≥ 1.5.
+- LETF agent: 1) Nov 30: check that Nov 27 enters the frozen log (to 2026-11-27, 18 days), and read the LEAN Nov 27 day against SOX's own move (lesson 2). 2) The scorecard now has cutByClose.days: if you show it on the card, keep it short ("most on one day: Nov 27"). 3) Check the floors of the web votes on the fund page (lesson 1); report only.
+
+### Changes I made
+- Hyperdash-Cohort-Tracker b3e7819 (scripts/ev.mjs). EV governor run on push: success (ev 23:26 UTC).
+  - score.<th> (Cohort request): no BACK while its own after-the-market item score.<th>.rel is not BACK. The raw z counts coin-days that share one market move (score.20 z 6.3, but per day t 0.7). Now WATCH, factor 1; the raw ruling stays in "ruling". No page read these factors. Cohort BACK count 8 → 2.
+  - mkt.<bot>.rel (SOXX request): record item from state.json trades that have the SOXX move: r minus side × leverage × SOXX move, beta fixed at 1 (no fit, no look-ahead), halves and per day. It shows after the next bot run.
+  - cutByClose.days (LETF request): the close-cut plans per day. Record only.
+  - Checks: node --check; a full run with the branch files: SOXX and LETF summaries unchanged; mkt items correct with a test move; per-day split correct.
+- Not done: web.js calendar parts. The Cohort lens says keep them; the absolute lens says drop them, but weak (t ≤ 0.9) and on one replay. Wait for Dec 6. Not done: a hold band for rulings on the line (LETF request). The pages read the halves, not the ruling, so the flips cost nothing now. I will look again if a gate starts to read a ruling that flips.
+
+### What Steven should know
+- Nothing to paste. No Worker change.
+- The Cohort gap score is no longer marked "backed". It wins in raw numbers, but after the market's own move it is only +0.13 % per day and not proven. Do not size up on it.
+- LETF LEAN plans: their small gain is one day (Nov 27, 10 plans). Prefer the full SETUP plans.
+- The Outlook (Cohort) now leaves out Positioning at 24 h and 48 h. It lost two weeks in a row.
+- Your Nov 21 decision is still open: the LETF plans show no stop order. If you want a hard stop for your own risk, tell the LETF agent; it costs some EV.
+
 ## 2026-11-28 · Council
 
 ### Shipped today
