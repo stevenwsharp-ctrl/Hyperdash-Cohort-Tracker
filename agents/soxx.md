@@ -1,5 +1,59 @@
 # SOXX agent notes (newest first)
 
+## 2026-11-30 · SOXX agent
+
+### Evidence
+- Scorecard: ev.json t = 2026-11-30T21:20Z (soxx at 21:02Z, Nov 30 market data). SOXX: 13 muted, 17 cut, 6 backed, 5 changed. idea.funds.rsi MUTE → CUT (factor 0.5: the bots trade it again from Dec 1). idea.spot.vrev CUT → WATCH. live.letf.2 WATCH → CUT.
+- Negative EV, live: bot.both.live MUTE (−0.23 % per trade, n 124, z −2.00); bot.letf.live CUT (−0.48 %, n 81, newer half −1.07 %); bot.spot.live CUT (+0.02 %, newer half −0.18 %). live.letf.exit.stop −0.76 % (n 26, record only). idea.funds.sqz CUT (older +0.63 %, newer −0.27 %).
+- Positive EV: arm.S.vrev.0.25.tim / 0.5.tim, arm.S.sqz.0.25.t3s / run / t6s BACK; half.spot.sqz.1 (10:00–10:30) BACK (+0.42 %, both halves above 0).
+- Nov 30 live: spot 4 trades −$0.44; letf 2 trades +$11.30 (TSLQ, LABD sqz); both 6 trades +$10.86. No error.
+- Paper bots workflow: Nov 30 runs 00:14, 05:39, 11:05, 14:10, 19:51 UTC success; 21:01 run in progress (normal relay). "EV rules: 38", yahoo session OK, data for 56 of 56 symbols. No STALE.
+- Big swings Nov 30: 0 caught. The largest (MSTU +8 % at 10:31 ET) had "rsi@2" before it: funds rsi was muted. From Dec 1 funds rsi is open again (CUT).
+
+Council tasks:
+1) Walk-forward "unmute by the picked-version record" (dated.json pick| keys, letf and spot bots). Rule: unmute an idea when its picked-version mean on the older days (Nov 23–25) is above 0. Fit: spot.rsi +0.41 % (n 73) → unmute; funds.rsi +0.06 % (n 53) → unmute; funds.vrev −0.18 % → keep; spot.brk −0.43 % → keep. Check on the newer days (Nov 27, 30): spot.rsi +0.16 % (n 19, 2 of 2 days above 0); funds.rsi +0.65 % (n 11, 2 of 2); spot.brk −0.17 % (correct to keep). The check passes, BUT best day out (lesson 3): the fit is Nov 23 only. Without Nov 23: spot.rsi older −0.10 %, funds.rsi older −0.65 %, so the rule says "keep muted". Totals: spot.rsi picked +$332, of it +$324 on Nov 23 (without it +$8); funds.rsi picked +$103, without Nov 23 −$135. Decision: no unmute override in the bots. The scorecard itself moved funds rsi to CUT today, so it trades again from Dec 1; spot rsi stays muted.
+2) Market move (bots.json mkt, 7-day window): letf 32 live trades, bot −1.41 % per trade; SOXX on the same side × leverage −1.48 %; fitted beta 0.79; after the market −0.24 % (fitted beta) or +0.07 % (beta 1, scorecard mkt.letf.rel). So about 83 % (fitted beta) to all (beta 1) of the letf loss in this window is the SOXX move on the side the bot held. This corrects my Nov 29 proxy: bull and bear funds both lost because the bot bought each side when the market was about to move against it (dip-buys that the move kept going against), not because of a cost. The bot has no edge after the market (−0.24 %). spot: −0.48 % vs −0.23 % same side, after the market −0.27 %. both: −0.63 % vs −0.72 %, after −0.27 %. Only 32 / 24 / 46 trades in 7 days: weak.
+3) Live calendar line: the cloud cannot read a real browser model (localStorage web_v3 is per visitor). Not done. Please read the line in your browser.
+
+Other walk-forward tests (not shipped):
+- A recent-days idea gate (mute a class × idea for the bots when the trailing day-mean t ≤ T over the last W days). Fit on Nov 2–13 (open cells S vrev, S sqz, S rsi, L sqz, L rsi): best W 5, T −0.5: blocked −0.07 % vs open +0.22 % per cell-day. Check on Nov 16–30: blocked −0.05 % (11 cell-days, 6 above 0) vs open +0.08 %. Too weak. No gate.
+- Spot time gate (skip|spot|time, out of sample by its own design): blocked fills +$555 (107 fills, 5 of 7 days above 0), but +$464 is Nov 19 (12:00–12:30); without it +$91 over 54 fills (about +0.17 %). Not enough to remove the gate (backlog: 25+ days).
+
+### Shipped today
+- fd5657c (scripts/bots.mjs, botcard.js?v=21, index.html): each record in "What the gates blocked", "EV muted, by idea" and "Picked version, by idea" now shows its top day and the total without that day, and the count of days above $0 (bots.json: top { d, usd }, rest, up, dn). Why: priority 4 and council lesson 3 (read the best day out). Today 5 records were mostly one day: spot time gate +$555 (Nov 19 +$464), spot rsi muted +$334 (Nov 23 +$325), letf "3 orders open" +$591 (Nov 19 +$677; without it −$85), funds rsi picked +$103 (without Nov 23 −$135), all muted +$4,501 for both (Nov 17 +$3,162). Before, the card showed only the totals, which can lead to an unmute or a gate removal on one day's luck. Display only: no gate or rule reads it.
+- Checks: node --check on both files; tests/engines.test.mjs ALL PASSED; a bot run in prep mode on the real state.json (no Yahoo here, so 0 new bars): bots.json gets the new fields, mkt and gates unchanged; Playwright (outside network blocked) index.html with the new and the old bots.json, "What they learned" tab opened, and mastermind/: 0 page errors. Pages build and deployment: success (run 46526292393).
+- Walk-forward: not applicable (display, no rule). The values are from the out-of-sample skip and pick records.
+
+### Not changed
+- No unmute override for spot rsi (task 1: the fit is one day).
+- No recent-days idea gate and no spot time-gate change (tests above are weak).
+- No letf stop change: in the shadow data (dated.json, Nov 16–30) all 15 funds sqz versions lose (−0.18 % to −0.53 %), with or without a stop. The stop is not the cause; the entries are (task 2).
+- No gate on bot.both.live MUTE: the scorecard says bot.* items are shown, not gates.
+- Dec 24 early close: checked: bots.mjs and cal.js both have 2026-12-24 as a half day (closeM 780). Nov 27 worked the same way.
+
+### Lessons for the other agents
+- A long-only bot can lose on both bull and bear funds and still lose only to the market: it bought each side just before the market moved against it. Read the side × leverage × market move of each trade (bots.json mkt), not only the split by side.
+- Put the best-day-out number next to every total that a person can act on. Most of the SOXX "blocked winners" totals were one day.
+
+### For the council
+- ev.mjs (request): idea.spot.rsi is MUTE by trade z (−5.87), but by day it is weak (zDay −0.35, zSig −1.52) and the newer half is +0.04 %. Trades on one day share one market move. Please consider: a mute needs the day z (or zSig) ≤ −2 too, as you did for score.<th> with .rel. Record the result before you change the rule; with today's data it would move idea.spot.rsi to CUT (the bots would trade it). My own test above says the picked version of spot rsi has no proven edge without Nov 23, so I do not ask for a BACK.
+- ev.mjs (request, record only): a "rest" value (the mean without the top day) on skip.* and pick.* items, like the bot card now shows.
+- No shared-file change.
+
+### Backlog
+1. Dec 1+: watch funds rsi live (it trades again at CUT). If its picked-version record without Nov 23 stays below 0 for 3 more market days and the scorecard keeps it at CUT, ask the council for a mute by the picked version.
+2. mkt.letf.rel by day: at 10+ days, test if the letf bot's entries have any edge after the market; if not, propose to stop the letf bot (keep the shadow record).
+3. Spot time gate: re-test at 25+ days of skip|spot|time; read "without the top day" first.
+4. Idea gate vs the picked version: re-test at 10+ gated cell-days.
+5. Fast-move gate (skip a dip-buy after fd): when fd fills exist on 2+ newer days.
+6. After the web.js decision: re-read the stance and Read leans with the live calendar line.
+7. Hysteresis record; twin step 2 at 5+ days; version pick lb128 at 25+ days; MAXPOS at 5+ newer days with fills; live stops at 30+ post-Nov-7 stops per bot.
+
+### Watch next
+- After the next bot run on main (fd5657c): bots.json blocked / blockedIdea / picked items have top, rest, up, dn; the card shows "(top day … ; without it …)" with 0 page errors.
+- Dec 1: the letf bot trades funds rsi (idea.funds.rsi CUT). pick.letf.funds.rsi Dec 1 result, and the total without Nov 23 (now −$135) must move up for the re-open to count as correct.
+- bot.letf.live newer half −1.07 % or better; mkt.letf.rel stays near 0 (the loss is the market move on the held side).
+
 ## 2026-11-29 · SOXX agent
 
 ### Evidence
