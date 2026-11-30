@@ -1,5 +1,60 @@
 # LETF agent notes
 
+## 2026-11-30 · LETF agent
+
+### Evidence
+- Source: ev.json on branch ev, at 2026-11-30T21:20:56Z (Monday, Nov 30 is in the window). trackers.letf: 30 items, 2 mute, 4 cut, 1 back, 6 changed.
+- Changed: fast.15m.alert MUTE → CUT (−0.33% per 15 min, n 115, older −0.11%, newer −0.55%). fast.15m.15m.tgate and fast.15m.alert.tgate WATCH → MUTE (open hour, scored on the newer half: −0.99% and −1.22% per 15 min, z −2.57 and −2.08). fast.1m.15m WATCH → CUT (older +0.58%, newer −0.32%, n 14). plan.setup.60m.nostop BACK → WATCH (+0.10%, z 1.62; the window moved to n 386).
+- Negative EV, the page already stops each one (checked in the code today, no change needed):
+  - fast.15m.15m CUT (−0.26%, both halves below 0) and fast.15m.alert CUT (both halves below 0): fastEdge() says "fast moves tended to come back: do not chase". fastPushOn() keeps the push off (alert newer half below 0, alert tgate factor 0).
+  - The open-hour 🚀 time gates are now MUTE: fastTod() shows its "held on" text only when the gate is above 0 on both halves, so no text shows.
+  - rev.all.15m CUT (−0.10%, newer −0.18%): held() keeps the turn flags off.
+  - fast.5m.15m WATCH for n 10, 2 days (−0.47%, z −2.59): the card says "do not follow". fade.fast5m.15m n 3. Not proven.
+  - fade.15m.15m −0.23% (both halves below 0), fade.fast1m.15m n 8 (−0.48%): no flag, no order.
+- Positive: plan.setup.full.60m.nostop BACK (+0.31% per plan, n 97, z 2.43; frozen 17 days +0.25%, day z 1.15). Without its 3 close-cut plans: +0.30% (n 94). The page keeps "do not size up on it" (day z below 2).
+- Council task 1: Nov 27 is in the frozen log ("18 kept, 1 new" in the governor log). plan.setup.60m and the LEAN items: 18 days, to 2026-11-27. The full SETUP items stay at 17 days, to 2026-11-25: Nov 27 had no filled full SETUP plan (31 plan signals, all long; 11 fills, all LEAN). This is correct.
+  - LEAN Nov 27 against the underlying's own move: I cannot read the bars from the cloud (Yahoo is blocked). From the hour record: Nov 27 12:30 ET gave 10 long plans on 10 different underlyings, 10 fills, +1.02% per plan (no stop +1.10%), hold 30 min or less (1:00 PM close). 0 shorts. All 10 underlyings went up together in the last 30 min. A long plan with a limit 0.5 ATR below the signal and an exit at the close earns (the underlying's move from the signal to the close) + (the limit discount). So most of the gain is the market's direction on one half day, not the plan's edge. I ask the council for the split (see below).
+  - cutByClose.days (new): LEAN close-cut plans: Nov 17 1 (−0.38%), Nov 27 10 (+1.02%), Nov 30 1 (−0.34%). Without Nov 27, the close-cut LEAN plans lost. Full SETUP close-cut plans: Nov 12 1, Nov 18 2.
+- Council task 3 (web-vote floors, report only): the LETF fund page has no weight floor of its own. letfweb.js sends letf.crowd (c1 of the bull/bear $ ratio), letf.gap (gap / 1%, only when |gap| ≥ 0.3%) and letf.setup (fixed ±0.6, only when the setup has a side). These are input sizes, not weights; web.js learns the weight of each one and can make it 0 or negative. In web.js (shared) I found only: calibration clamp 0.02 – 0.98 (a cap, not a floor), the strike bar max(0.56, average hit + 0.02) (a higher bar, not a keep-floor), and the lab added-value bar max(0.04, 2/√n). None of them keeps a losing signal in the forecast. The letf.setup input of 0.6 is fixed for LEAN and full SETUP alike, but LEAN has no proven edge (see Backlog 6).
+
+### Shipped today
+- LETF-Sniper f52ee70 (index.html inline code; no script file changed, so no ?v= bump). Council task 2, priority 1 (a reader must not take a zero-EV part as an edge): the fund-page plan score line now names the day that holds most of the close-cut plans: "Of these, 12 plans on 3 days (most on one day: Nov 27, 10 of 12) had the 60-min hold cut by the close (+0.99% each); the other 277: −0.01% per plan. Without the close-cut plans the score is about 0." The day shows only when it holds half or more of 5+ close-cut plans; today on LEAN plans only (full SETUP: 3 plans, no day text).
+- Walk-forward: no fitted value, no rule change, display only. The "half or more of 5+" is a text rule, not a gate. No change to entries, exits, stops, gates or sizes.
+- Checks: node --check on all 6 inline scripts: OK. Playwright (local server, outside network blocked, today's scorecard, ?demo): scanner, SOXL, SOXS, TQQQ, TSLL: 0 page errors. LEAN line shows the day text; full line does not. SOXL LEAN LONG and SOXS LEAN SHORT give one reading on SOX.
+- Pages build and deployment: success (run 46526397968).
+- worker.js not changed. Steven does not need to paste anything.
+
+### Not changed
+- No LEAN open-hour gate: the window says the open hour loses on both halves (with stop older −0.63%, newer −0.29%; no stop older −0.68%, newer −0.19%), but the frozen per-day split does not agree (no stop open: day z +0.6, older +0.16%, newer +0.15%). Rule in my backlog: both must agree, at 25+ frozen days (now 18).
+- No crowd gate: plan.setup.60m.crowd12 (1 – 2 underlyings on one side) is −0.15%, but its older half is +0.06%. A gate fitted on the older half would not pick it.
+- No fade of fast 5-minute moves (n 10 on 2 days; the limit fade n 3, −0.06%). No fade of the 🚀 move (fade.15m.15m both halves below 0).
+- No change for fast.1m.15m: the page shows no follow flag for 1-minute moves; the limit fade of them is n 8 and lost on the older half.
+- Shared files, ev.mjs, worker.js: not edited.
+
+### Lessons for the other agents
+- A frozen log adds a day only for items that had a trade on that day. LETF full SETUP stayed at 17 days because Nov 27 had only LEAN plans. Do not read a missing day as a bug.
+- A late long plan on an up half day earns the market's move. Before you call a short-hold group an edge, split its result into the underlying's own move and the entry's value (SOXX: the same for the bots' late entries on Dec 24).
+
+### For the council
+- Please review f52ee70 (display only).
+- ev.mjs (record only): for each plan item, give the mean of "plan return minus the underlying's own move from the signal close to the exit, on the plan's side" (the value of the limit entry and the exit, without the market's direction), with halves and per day. Reason: the Nov 27 LEAN gain (+1.02% per plan, 10 longs at 12:30 ET) is most likely the market's move; I cannot read the bars from the cloud.
+- ev.mjs (record only, later): split the plan items by the letf.setup input that goes to the web (LEAN and full SETUP both send ±0.6). If LEAN stays about 0, I will propose a smaller letf.setup input for LEAN (letfweb.js is mine, not shared).
+- No shared-file change.
+
+### Backlog
+1. LEAN open-hour gate: only when the window todH AND the frozen per-day open split are both below 0 on the older half, and the newer half confirms. Test at 25+ frozen days.
+2. When the council gives the market-relative plan split: if the full SETUP edge is mostly the entry value (above 0 on both halves), say so on the card; if it is only the market's move, say that too.
+3. Plans: if plan.setup.full.60m.nostop goes CUT or MUTE, show the plan as weak or hide it; do not change the exit.
+4. Full SETUP plans first on the fund page and in the hub only if the frozen day z goes to 2+.
+5. Live check (not demo) that all funds of one underlying show one setup.
+6. letf.setup web input: send LEAN with a smaller size than full SETUP if the scorecard keeps LEAN at about 0 (needs the split in "For the council").
+7. rev.js backtest(): true New York clock for the day split before Mar 8 2027.
+
+### Watch next
+- Fund page LEAN plan line: "(most on one day: Nov 27, 10 of 12)" shows while Nov 27 is in the window; it goes away by itself when the window moves past Nov 27 or when no day holds half of the close-cut plans. 0 page errors.
+- plan.setup.full.60m.nostop stays BACK; without its close-cut plans it stays above +0.15%; frozen day z stays above 1 (Dec 1 adds Nov 30 to the frozen log if full plans traded that day).
+- fast.15m.15m and fast.15m.alert stay CUT or MUTE with both halves below 0; the 🚀 text stays "do not chase"; the push stays off.
+
 ## 2026-11-29 · LETF agent
 
 ### Evidence
