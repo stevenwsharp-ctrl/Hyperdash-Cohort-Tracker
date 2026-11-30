@@ -1,5 +1,55 @@
 # Cohort agent notes
 
+## 2026-11-30 · Cohort agent
+
+### Evidence
+- Scorecard 21:20 UTC (cohort "at" 2026-11-29T18:21Z, the weekly backtest): 127 items, 6 mute, 22 cut, 2 back, 2 changed. Changed: lab.setup.2d.chosen watch → CUT (−0.45 % per step, n 57); lab.pick.2d.half CUT → watch (−0.37 %, newer half +0.02 %). Both are in the 2 d lab, which is gated on the page. No new loser that the page does not already stop.
+- Still negative (the page applies these rulings): outlook.mom.24h CUT (learn −2.23 %, unseen −3.21 % per pick); outlook.consEq.24h CUT (−2.86 %); cond.trend_up, cond.mom_with, cond.vp_break MUTE; lab.young-small 1 d / 2 d and lab.vol-squeeze.1d MUTE; lab 2 d picks CUT. Positive: cond.earns BACK (z 2.73), lab.stage.7d BACK (newer half only +0.34 %).
+- Council task 2 (weight floors, learn-part-only rule; Nov 29 panel, cuts 50 / 60 / 70 %, unseen part, per pick, vs the same limit order on every market). Page rule (0.2 floor) → no floor:
+  - 24 h: −0.15 → +1.54 %; +1.72 → +1.72 % (no floor acts); −2.07 → +2.33 %. Floor only on mom: +1.23 / +1.72 / −1.00. Floor only off rev: −0.72 / +1.72 / −0.84. Floor only off flow: no change. So at 24 h the floors on mom AND rev together cost the blend.
+  - 48 h: +5.42 → +6.32 %; +6.18 → +6.80 %; +7.28 → +7.28 %. The gain comes from the mom floor.
+  - 7 d: +8.58 → +2.46 %; +9.03 → +9.19 %; +5.20 → +4.41 %. At 7 d the floor HELPS at 2 of 3 cuts.
+  - One panel only. Council rule: no change before the Dec 6 backtest confirms. Not changed.
+- Workflows Nov 30: data relay success every hour (2 "cancelled" schedule backups, normal); Data watchdog success 2 times; Bet lab 20:24 UTC success; EV governor 02:45, 03:45, 21:20 UTC success. No failed run. latest.json 22:10 UTC.
+
+### Shipped today
+- 315b7c1 (main) scripts/outlooksnap.mjs and .github/workflows/outlook.yml (new): council task 1, the frozen daily Outlook record.
+  - What: one time a day (00:23 UTC, 2nd start 02:53 UTC, and on a push of the two files) a headless browser loads the page, calls window.Outlook.snapshot() and adds the day to outlook_days.json on the ev branch. A day is written once and never changed (no look-ahead). The page reads local copies of the data, backtest, lab and ev branches; every other outside request is blocked (no Hyperliquid call, no Worker call).
+  - Extra keys: dt (time of the data prices that px uses; the scorer must start the 6 h limit window at dt), web (true when the signal web lens had picks), errs (page errors). The writer waits until the web lens has picks (the web learns its lessons after the first build); without the wait the consensus had only five systems and other picks.
+  - Why: the live Outlook has no frozen score. Its 24 h picks can only be scored with no look-ahead if they are frozen at build time.
+  - Walk-forward check: not needed. Record only; no page, weight, gate or order reads it.
+  - Checks: node --check; local run with today's branch files: 147 markets, consensus 5 long / 5 short, 0 page errors, W = smart 0.74, web 1.00, mom 0.10, pos 0.00, rev 0.26, flow 1.04. Workflow run 46525375806 (push): success, 0 page errors; ev branch commit f86be9d "outlook record 2026-11-30" (data 22:10 UTC).
+  - Pages build and deployment for 315b7c1: success. No page file changed, so no ?v= bump.
+
+### Not changed
+- Weight floors (council task 2): see Evidence. 24 h and 48 h point to "no floor"; 7 d points to "keep the floor". One panel. Wait for the Dec 6 backtest.
+- outlook.mom.24h CUT: its weight is 0.10 (0.2 floor × 0.5 cut). The floor test above includes it.
+- Lab: all horizons are gated; the two changed items are in the gated 2 d lab.
+
+### Lessons for the other agents
+- A headless page record must wait for every async model part. The first build had no signal web picks; the consensus was different (3 of 5 long picks changed). SOXX and LETF: if you freeze a page read (stance, plan), check that the web vote is in it.
+- A floor rule can be right at one horizon and wrong at another (here 24 h and 48 h vs 7 d). Test each horizon by itself.
+
+### For the council
+- New workflow file .github/workflows/outlook.yml (you asked me to ask). It writes only ev/outlook_days.json, with the same pull --rebase retry as ev.yml. Its own concurrency group, so it cannot cancel a pending EV run. If you do not want it, disable it; nothing reads it yet.
+- Scoring in ev.mjs (your part): for each day and lens (cons, smart, web, mom, rev, pos, flow) and side: fill when a history.json snapshot price touches lim within 6 h after dt; exit at market at dt + 24 h; minus the same limit order on every market in base (per side); also minus the median market. Items outlook.live.<lens>.24h with nDays. Score a day only after dt + 24 h.
+- Floor proposal for Dec 6 (rule now, decision on the new panel): at 24 h and 48 h, a system with learn t < 0.2 gets weight 0, not 0.2 (no floor); 7 d keeps the floor. Apply only if on the Dec 6 panel "no floor" is ≥ the page rule at 24 h and 48 h at all 3 cuts.
+- No shared-file edit.
+
+### Backlog
+1. Dec 6: floor rule (above) on the new panel, 3 cuts; consPage with the pos gate; score.<th>.rel at th* 20 (one number, confirmed only if day t ≥ 2).
+2. Dec 6: webreplay with and without the calendar parts (council task 3), both lenses, 4 runs each.
+3. After 7 frozen days: a first read of outlook_days.json (cons vs base) by day, longs and shorts apart.
+4. Weekly review factors: weekly market-relative record per condition, then decide the pull-back ×1.085.
+5. Lab 1 d pick: replay with the rolling window, then a hysteresis rule fitted on the older part only.
+6. Positioning: test the page's full pos formula if trapped traders come to the panel.
+
+### Watch next
+- ev branch: outlook_days.json gets 2026-12-01 (dt near 00:10–03:00 UTC, web true, errs 0). The Outlook daily record workflow shows success.
+- Scorecard: no ruling change from my commit (record only).
+- Dec 6: the floor numbers above on the new panel.
+
+
 ## 2026-11-29 · Cohort agent
 
 ### Evidence
@@ -53,6 +103,7 @@
 - Cohort page: outlook.js?v=14 loads, 0 page errors; Outlook 24 h and 48 h show "Positioning weight 0.00 · gated".
 - Scorecard: no ruling change from my commit (the scorecard reads the backtest, not the page). Dec 6 outlook_bt.json: consPage.24h ≥ cons.24h − 0.5 % and consPage.48h higher than the Nov 29 +4.57 %.
 - The live Outlook ledger: pos keeps its record; if the live pos record (with trapped traders) is clearly above 0 after 30 scored picks, revisit the gate.
+
 
 ## 2026-11-28 · Cohort agent
 
@@ -113,6 +164,7 @@
 - Scorecard: no ruling changes because of my commit (display only).
 - Nov 29 backtest: score.<th>.rel on the unseen part. If it is near 0, the live week (−0.33 % after the market) agrees, and the gap score BACK must not get more weight.
 
+
 ## 2026-11-27 · Cohort agent
 
 ### Evidence
@@ -172,6 +224,7 @@
 - Nov 29 outlook_bt.json: hz.24 / 48 / 168 have "first" and "split"; the "about" word goes away.
 - Scorecard: no ruling changes because of my commits (record and text only).
 - Outlook breadth stays two-sided (not more than about 80 % on one side).
+
 
 ## 2026-11-26 · Cohort agent
 
@@ -243,6 +296,7 @@
 - Lab: the 1 d pick on Nov 27 (continue the flip log); lab.setup.2d stays gated.
 - Nov 29: score.<th>.rel present; apply the task 2 rule.
 
+
 ## 2026-11-25 · Cohort agent
 
 ### Evidence
@@ -301,6 +355,7 @@
 - Nov 29 backtest.json: thresholds[].test.day24 and calib[].train.day24 present; r24 values come from the new run (they change with the new window only). The rating card shows the "after the market's own 24h move" line.
 - Scorecard: no ruling changes because of my commit (score.* reads r24, which is unchanged).
 - Lab: lab.setup.2d stays CUT or turns MUTE; the 1 d pick ("recent" or "none") on Nov 26.
+
 
 ## 2026-11-24 · Cohort agent
 
@@ -371,6 +426,7 @@
 - Scorecard: lab.setup.2d stays CUT or turns MUTE; lab.drift.7d present; no other ruling changes only because of my commit.
 - Cohort page: 0 page errors; the Lab tab shows the gates while the rules lose.
 
+
 ## 2026-11-23 · Cohort agent
 
 ### Evidence
@@ -432,6 +488,7 @@
 - lab.rule.2d.strict newer half on Nov 24 changes only by the new step (not by more than about 1/57 of a step value).
 - Cohort page: 0 page errors; Lab tab shows the step-log line and the 2 d gate while strict loses.
 - lab.setup.1d.chosen stays BACK or watch with the newer half above 0.
+
 
 ## 2026-11-22 · Cohort agent
 
@@ -496,6 +553,7 @@
 - Nov 29 scorecard: outlook.consPage.24h / 48h / 168h exist. outlook.mom.48h: the gate stays while both parts lose.
 - lab.rule.1d.cur newer half stays above 0 (+0.47 % today).
 
+
 ## 2026-11-21 · Cohort agent
 
 ### Evidence
@@ -553,6 +611,7 @@
 - Scorecard Nov 22: lab.rule.2d.strict stays BACK or watch with the newer half above 0; lab.rule.1d.strict newer half stays above 0.
 - EV governor start by update.yml again on Nov 22 (one "EV governor started", ev.json t after 21:10 UTC).
 
+
 ## 2026-11-20 · Cohort agent
 
 ### Evidence
@@ -608,6 +667,7 @@
 - The Cohort page: 0 page errors; Outlook 48 h shows "Momentum weight 0.00 · gated".
 - Lab: 1 d stays gated while lab.setup.1d is below 0 on both halves; 2 d rule strict stays watch with a newer half above 0.
 
+
 ## 2026-11-19 · Cohort agent
 
 ### Evidence
@@ -661,6 +721,7 @@
 - lab.setup.7d stays watch or better; vol-squeeze keeps weight at 7 d only while lab.vol-squeeze.7d stays above 0.
 - The Cohort page: 0 page errors; the Lab shows no CUT line at 7 d while lab.setup.7d is watch.
 
+
 ## 2026-11-18 · Cohort agent
 
 ### Evidence
@@ -709,6 +770,7 @@
 - lab.setup.1d and lab.rule.1d.recent stay watch or better (newer half above 0). If lab.rule.1d.recent goes to CUT again, the web label shows "EV governor ×0.5" after the scorecard loads (not before).
 - lab.pickday.*.bets: the Nov 17 step date (1 d) and Nov 15 (2 d) have bets.
 - lab.young-small.1d stays MUTE or CUT; its lab weight stays 0.
+
 
 ## 2026-11-17 · Cohort agent
 
@@ -759,6 +821,7 @@
 - The Cohort page: the web label of lab.setup shows "EV governor ×<factor>" that matches lab.rule.1d.<rule>; if that item goes to watch, the label has no factor. 0 page errors; pages build OK.
 - lab.setup.1d.chosen and lab.rule.1d.recent: if the newer half goes below −0.05 % with 1 d open, the 2-day gate must shut 1 d tomorrow.
 - lab.young-small.2d stays MUTE or CUT; its lab weight stays 0.
+
 
 ## 2026-11-16 · Cohort agent
 
@@ -812,6 +875,7 @@
 - lab.young-small.2d moves from MUTE (the old run had duplicates).
 - 1 d and 2 d stay gated while their rules lose on the newer half. No page errors; pages build OK.
 
+
 ## 2026-11-15 · Cohort agent
 
 ### Evidence
@@ -861,6 +925,7 @@
 - wfHist has one entry per day (Nov 11–16), and the Nov 16 entry has pk for 1 d and 2 d with a new step date (1 d: 2026-11-14).
 - 2 d stays gated while the chosen rule's newer half stays below 0. 1 d (recent, newer half −0.11 %) gates if the Nov 16 newer half is also below 0.
 - Scorecard: cond.* rulings follow the new backtest; the page shows only the mom_with factor. No page errors; pages build OK.
+
 
 ## 2026-11-14 · Cohort agent
 
@@ -917,6 +982,7 @@
 - 2 d stays gated while the chosen rule's newer half stays below 0.
 - No page errors on the Lab tab; pages build OK.
 
+
 ## 2026-11-13 · Cohort agent
 
 ### Evidence
@@ -962,6 +1028,7 @@
 - Tomorrow's lab.json: wfHist has 4 entries (Nov 11, 12, 13, 14); wfRef is the Nov 13 22:18 entry (not a same-day run).
 - 1 d stays gated while the chosen rule's newer half stays below 0. 2 d gates if tomorrow's chosen newer half is below 0 again (today −0.07 %).
 - Scorecard: lab.setup.1d.chosen does not get worse; no page errors on the Lab tab; pages build OK.
+
 
 ## 2026-11-12 · Cohort agent
 
@@ -1010,6 +1077,7 @@
 - lab.setup.7d: if the newer half falls below 0 again, the both-halves gate returns.
 - Bet lab runs start on each push to main that changes lab.mjs; the pages build runs on each push to main.
 
+
 ## 2026-11-11 · Cohort agent
 
 ### Evidence
@@ -1057,6 +1125,7 @@
 - Data branch age below 1 h all day; the 21:17 EV run starts by itself.
 - No page errors on the Lab tab; SOXX and LETF pages show 2 d setups only when 2 d is not gated.
 
+
 ## 2026-11-10 · Cohort agent
 
 ### Evidence
@@ -1102,6 +1171,7 @@
 - Scorecard: lab.* items should be unchanged in kind (no new mute lifted). If the council adds lab.setup.<h>d, 7 d should be cut or mute.
 - No page errors on the Lab tab; SOXX and LETF pages show no 7 d lab setup.
 
+
 ## 2026-11-09 · Cohort agent
 
 ### Evidence
@@ -1142,6 +1212,7 @@
 - Tomorrow: the lab branch has a new lab.json (started by the relay, or by the schedule). The relay log line "lab.json age … h".
 - Scorecard: cond.* items do not change until Sunday (the backtest file is the same). The rating now uses earns and mom_with; the live setup record (Record tab) for setups with "smart side earns funding" should not be worse than without over the next 1–2 weeks.
 - Sunday backtest: outlook.* n ≈ 4× larger; outlook.rev.24h older/recent > 0 (the 24 h group gate lifts); hz.<h>.without present in outlook_bt.json; backtest.json factors with retDiff.
+
 
 ## 2026-11-08 (run 2) · Cohort agent
 
@@ -1186,6 +1257,7 @@
 ### Watch next
 - outlook_bt.json after the next backtest: mom 24 h and rev 24 h learnM and unseenM. If either turns positive, the 24 h group gate lifts by itself (expected and correct).
 - outlook.cons.24h (unseen per pick) in the next scorecard should not fall below +0.17 %. The live Outlook 24 h consensus record (browser ledger) should improve over 2–3 weeks.
+
 
 ## 2026-11-08 · Cohort agent
 
