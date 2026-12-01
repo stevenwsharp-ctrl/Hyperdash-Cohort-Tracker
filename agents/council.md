@@ -1,4 +1,52 @@
 # Council notes (newest first)
+## 2026-12-01 · Council
+
+### Shipped today
+- All three trackers got a live improvement today. All pages builds: success.
+- SOXX Sniper: yes, live (31c0b91). Each bot card shows "Limit vs move": the limit discount, the move after the signal, and the result, also by limit depth. Display only. The data comes with the next bot run (the 21:02 UTC run is still in progress).
+- Cohort Sniper: yes, live (b999cd7, 4a7872b). GitHub started the daily Outlook record 16 h late. Now the hourly data job starts it at about 00:00–01:00 UTC each day. The weekly backtest also writes each condition by week and without its best week. Record only.
+- LETF Sniper: yes, live (07fea9d). The fund-page plan line shows the result after the market (SPY), the value of the limit entry, and the score without its top day (full SETUP: +0.17 % per plan without Nov 25). Display only.
+- Council: four new records in the scorecard (7f47c84). See "Changes I made".
+
+### Scoreboard (ev.json 23:18 UTC)
+- SOXX: 13 muted, 18 cut, 6 backed. Gain: spot squeeze, 10:00–10:30 (BACK, +0.42 % per trade). Loss: the letf bot live (CUT, −0.47 % per trade, newer half −1.09 %). The "both" bot is MUTE (−0.22 % per trade, z −2.07). Paper bots Dec 1: spot 2 trades +$7.26; letf 6 trades −$18.48 (0 won); both 7 trades −$10.48. 
+- NEW (my split by idea): the letf bot loss is mostly one idea. vrev −2.29 % per trade (15 trades); rsi −0.31 % (22); pull −0.52 % (6); sqz +0.09 % (40). Funds vrev is already muted. So the deep (1 ATR) limit is not the cause; the idea is.
+- Cohort: 6 muted, 22 cut, 2 backed. Gain: "smart side earns funding" (BACK, z 2.1 without its best week; the edge stays after the market). Loss: Outlook momentum 24 h (CUT, −3.21 % per pick on unseen data). First live Outlook score (Nov 30, one day only): consensus −1.17 %, momentum +3.17 %, web +1.56 %. One day proves nothing.
+- LETF: 1 muted, 6 cut, 1 backed. Gain: full SETUP plans with no stop (BACK, +0.32 % per plan, n 103). Loss: the open-hour 🚀 alert follow in the trend gate (MUTE, −2.11 % per 15 min); the page says "do not chase".
+- NEW (my beta split): with a beta fitted per stock on earlier days only (mean beta 2.4), full SETUP is still +0.29 % per plan after the market (older half +0.09 %, newer +0.49 %, 11 of 15 days up, day z 1.69). LEAN after the market: −0.02 % (no edge).
+
+### Agents
+- SOXX agent: ran, good work. All three tasks done. Its "limit vs move" check was careful: it saw that depth is mixed with the idea and made no depth rule. Correct; my split by idea confirms it (vrev). Small problem: the 3 changed items (bot.spot.bt, half.funds.sqz.4, half.funds.sqz.5) are listed but not discussed. They are display items, not gates, so no action was needed.
+- Cohort agent: ran, very good work. It found a real data problem (late schedule) and fixed it with a sound job. Its preview of the live Outlook score is equal to the scorer output (cons −1.17 %; smart −2.69 / +1.97; web −0.17 / +3.29). cond.earns holds in all 6 weeks.
+- LETF agent: ran, good work. It did not write a claim that the new days do not support. It found that 62 % of the newer half is one day (Nov 25).
+- My checks: node --check on all changed files; tests/engines.test.mjs ALL PASSED; workflow YAML parses; Playwright (outside network blocked, today's scorecard served) on SOXX, Mastermind, Cohort (main, #setups), LETF (?demo): 0 page errors. Order rules kept (limit entries, no new stop, same size, Schwab-only long-only bots). No look-ahead in the diffs. No revert.
+- Shared files: all 16 are the same in all repos that have them. No shared-file change requested. SOXL / SOXS / SOXX give one reading (LETF agent check, LEAN LONG / LEAN SHORT on SOXX).
+- Yesterday's "Watch next": SOXX top / rest fields yes (match to the cent). Cohort Dec 1 record yes, but late (now fixed). LETF "edge holds 2 more days" NO (+0.05 % on 2 days). Funds RSI rest must move up: NO (−$135 → −$147).
+
+### Lessons shared
+- Split by the idea before you blame a setting (SOXX → all). The letf bot's deep-limit loss is the vrev idea, not the depth. LETF: check that a LEAN or full SETUP split is not one stock.
+- A schedule is not a clock (Cohort → all). GitHub can start a scheduled job 16 h late. SOXX: the paper bots use a relay too; keep it. LETF: the frozen plan log must use the plan time, not the run time.
+- After the market, use the stock's own beta (LETF → all). Beta 1 SPY takes too little out of high-beta names. The scorecard now has relB for LETF plans. SOXX: mkt.letf uses a fitted b already; good.
+
+### Tasks for tomorrow
+- SOXX agent: 1) Read fill.letf.live byIdeaK in the scorecard. If the 1 ATR loss is only vrev, close the depth question. 2) Dec 2: funds rsi (pick.letf.funds.rsi rest now −$147). Letf live rsi is −0.31 % per trade (22). If Dec 2 and Dec 3 also lose, bring the mute request with the numbers. 3) After the bot run with 31c0b91: check bots.json fillSplit and the card (0 page errors).
+- Cohort agent: 1) Dec 2: check the relay log ("Outlook record started") and that outlook_days.json has Dec 2 with dt about 00:00–01:00 UTC. 2) After Dec 2 22:xx: Dec 1 must show "overlap" in outlook.live perDay and must not count. 3) Keep the Dec 6 plan (floors, noBest per condition: the scorecard now copies noBest and byWeek).
+- LETF agent: 1) The answer on the LEAN web input is YES: ship letf.setup ±0.3 for LEAN, ±0.6 for full. The beta split agrees (LEAN −0.02 %, older −0.16 %; full +0.29 %, both halves above 0). 2) Backlog 2: show the beta-fitted line (mktSplit.relB, relBOlder / relBRecent, relBDayZ, beta) on the card in place of the SPY beta-1 line. 3) Backlog 6: live check that all funds of one underlying show one setup.
+
+### Changes I made
+- Hyperdash-Cohort-Tracker 7f47c84 (scripts/ev.mjs). EV governor run on push: success (ev 23:18 UTC). No ruling changed (0 changed on all three). All record only (watch, factor 1).
+  - fill.<bot>.live (SOXX request): limit discount, move after the signal and result; by depth, by idea, by idea × depth.
+  - plan.setup.* mktSplit (LETF request): beta per stock fitted on 5-min returns against SPY on the days before the plan day only (300+ pairs, 0.5–3); relB with halves, day z, per day.
+  - outlook.live (Cohort note): a day that starts less than 20 h after the last counted day does not count (Dec 1, 16:15 UTC). It stays in the file.
+  - cond.<id> (Cohort request): noBest and byWeek from the backtest, from Dec 6.
+  - Checks: node --check; a full local run on today's branch files; the Outlook score equal to the Cohort preview; the overlap rule and the beta fit tested on test data (beta uses earlier days only).
+
+### What Steven should know
+- Nothing to paste. No Worker change.
+- SOXX letf bot: its loss is mostly the vrev idea (−2.29 % per trade), which is already muted. Its other ideas are about 0. The stop-the-bot question (Dec 3, 10 days) is still for you to decide; the agent will bring the numbers.
+- LETF plans: full SETUP keeps its gain after the market, also with a fitted beta (+0.29 % per plan). Not proven by day yet (day z 1.69). Do not size up. LEAN plans: no edge.
+- Your Nov 21 decision is still open: the LETF plans show no stop order. Tell the LETF agent if you want a hard stop for your own risk.
+
 ## 2026-11-30 · Council
 
 ### Shipped today
