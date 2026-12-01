@@ -39,6 +39,13 @@ async function soxx() { const B = await getJ("https://raw.githubusercontent.com/
     const wst = all ? sl.reduce((p, x) => !p || x.r < p.r ? x : p, null) : null;
     if (live.length) items.push({ ...fromList(`bot.${k}.live`, `${b.name}: live paper trades (per $1,000 bet${all ? ", all live trades" : ", last 60 in the file"})`, "ret", live), ...(wst ? { worst: { r: +wst.r.toFixed(5), d: new Date(wst.t0 - 5 * 36e5).toISOString().slice(0, 10), sym: wst.sym, idea: wst.idea, plan: wst.plan } } : {}) });
     if (bt.length) items.push(fromList(`bot.${k}.bt`, `${b.name}: walk-forward backtest trades (last 60 in the file)`, "ret", bt));
+    // Council, Dec 1 2026 (SOXX agent request): each live trade split into the limit discount (signal / fill − 1) and the
+    // move from the signal to the exit (exit / signal − 1); r ≈ discount + move − cost. All, by limit depth (ATR), by idea, and
+    // by idea × depth, so depth and idea are not mixed (live letf 1 ATR −0.62 % per trade, but most of it is one idea). Record only.
+    if (all) { const F = sl.filter(x => x.sig > 0 && x.fill > 0 && x.px > 0), g = A => ({ n: A.length, disc: +mean(A.map(x => x.sig / x.fill - 1)).toFixed(5), own: +mean(A.map(x => x.px / x.sig - 1)).toFixed(5), r: +mean(A.map(x => x.r)).toFixed(5) });
+      const by = f => { const o = {}; F.forEach(x => (o[f(x)] || (o[f(x)] = [])).push(x)); return Object.fromEntries(Object.keys(o).sort().map(q => [q, g(o[q])])); };
+      if (F.length >= 5) { const x = fromList(`fill.${k}.live`, `${b.name}: live trades split into the limit discount and the move after the signal (r ≈ disc + own − cost)`, "ret", F.map(y => y.r));
+        items.push({ ...x, ruling: x.status, status: "watch", factor: 1, why: "record only", disc: g(F).disc, own: g(F).own, byK: by(y => y.k), byIdea: by(y => y.idea), byIdeaK: by(y => `${y.idea}@${y.k}`) }); } }
     items.push(rule({ id: `bot.${k}.all`, desc: `${b.name}: all trades (live ${b.all.n}, backtest ${b.bt ? b.bt.n : 0})`, unit: "usd", n: (b.all.n || 0) + (b.bt ? b.bt.n : 0), ev: ((b.all.usd || 0) + (b.bt ? b.bt.usd : 0)) / Math.max(1, (b.all.n || 0) + (b.bt ? b.bt.n : 0)), z: NaN })); }
   // versions grouped by idea and class (shadow trades: the biggest sample)
   const G = {}; (B.arms || []).forEach(a => { const k = `${a.cl === "L" ? "funds" : "spot"}.${a.idea}`, g = G[k] || (G[k] = { n: 0, s: 0, tz: 0 }); g.n += a.n; g.s += a.m * a.n; g.tz += a.t * Math.sqrt(a.n); });
@@ -188,7 +195,10 @@ function cohort() { const items = [], O = rd("outlook_bt.json"), K = rd("backtes
   // a condition earns its place by beating the same setups without it: z of (with − without), from each side's mean and t
   const sdOf = x => x && x.t ? Math.abs(x.avg * Math.sqrt(x.n) / x.t) : NaN, diff = (y, o) => { if (!y || !o || !y.n || !o.n) return null; const se = Math.sqrt(sdOf(y) ** 2 / y.n + sdOf(o) ** 2 / o.n); return { d: y.avg - o.avg, z: se > 0 ? (y.avg - o.avg) / se : NaN }; };
   if (K && K.conditions) K.conditions.forEach(c => { const y = c.test && c.test.yes, o = c.test && c.test.no, D = diff(y, o), Dt = diff(c.train && c.train.yes, c.train && c.train.no); if (!D) return;
-    items.push(rule({ id: `cond.${c.id}`, desc: `Signal condition: ${c.label} (unseen part, 24 h: with it minus without it, % move)`, unit: "pct", n: y.n, ev: D.d, z: D.z, hit: y.hit / 100, older: Dt ? Dt.d : NaN, recent: D.d, verdict: c.verdict })); });
+    items.push(rule({ id: `cond.${c.id}`, desc: `Signal condition: ${c.label} (unseen part, 24 h: with it minus without it, % move)`, unit: "pct", n: y.n, ev: D.d, z: D.z, hit: y.hit / 100, older: Dt ? Dt.d : NaN, recent: D.d, verdict: c.verdict,
+      // Council, Dec 1 2026 (Cohort agent request): the check-period difference without its best 7-day block, and the blocks
+      // (backtest.json conditions[].noBest / byWeek, from the Dec 6 backtest on). Record only: the ruling does not read them.
+      ...(c.noBest ? { noBest: c.noBest } : {}), ...(Array.isArray(c.byWeek) ? { byWeek: c.byWeek.map(w => ({ from: w.from, part: w.part, d: w.d, dRel: w.dRel, nYes: w.yes && w.yes.n, nNo: w.no && w.no.n })) } : {}) })); });
   if (K && K.thresholds) K.thresholds.forEach(t => { const r = t.test && t.test.r24; if (r) items.push(rule({ id: `score.${t.th}`, desc: `Gap score ≥ ${t.th}, next 24 h (unseen part, %)`, unit: "pct", n: r.n, ev: r.avg, z: r.t, hit: r.hit / 100, older: t.train && t.train.r24 ? t.train.r24.avg : NaN, recent: r.avg, ...(K.window && K.window.split ? { split: K.window.split } : {}) })); });
   // Council, Nov 25 2026 (Cohort agent request): the same gap score AFTER the market's own 24 h move, counted per day
   // (backtest.json thresholds[].test.day24 from the Nov 29 run: one value per day, so t counts days, not coin-days that share
@@ -269,10 +279,15 @@ async function outlookLive() { try { const O = rd(`${OUT}/outlook_days.json`); i
         R.lens[ln] = y; }
       D0[d] = R; }
     fs.writeFileSync(`${OUT}/outlook_scores.json`, JSON.stringify(FZ)); }
-  const items = [], ds = Object.keys(D0).filter(d => D0[d] && D0[d].lens).sort(), lenses = [...new Set(ds.flatMap(d => Object.keys(D0[d].lens)))];
+  // Council, Dec 1 2026 (Cohort agent note): the frozen days must not share minutes. The Dec 1 record was made 18 h after Nov 30
+  // (a late schedule), and Dec 2 comes about 8 h after Dec 1. A day whose dt is less than 20 h after the last counted day is
+  // kept in outlook_scores.json but not counted (perDay shows it with "overlap"), so each day in the score is its own 24 h.
+  const ds0 = Object.keys(D0).filter(d => D0[d] && D0[d].lens).sort(), skip = new Set(); { let lt = -Infinity; for (const d of ds0) { const t = Date.parse(D0[d].dt); if (isFinite(t) && t - lt < 20 * 36e5) { skip.add(d); continue; } if (isFinite(t)) lt = t; } }
+  const items = [], ds = ds0.filter(d => !skip.has(d)), lenses = [...new Set(ds.flatMap(d => Object.keys(D0[d].lens)))];
   for (const ln of lenses) { const v = [], vm = [], pd = {}; for (const d of ds) { const y = D0[d].lens[ln]; if (!y) continue; const e = ["L", "S"].map(k => y[k] && y[k].ex).filter(x => x != null), em = ["L", "S"].map(k => y[k] && y[k].exMed).filter(x => x != null);
       if (e.length) { v.push(mean(e)); pd[d] = { ex: +mean(e).toFixed(5), L: y.L && y.L.ex, S: y.S && y.S.ex, nL: y.L && y.L.n, nS: y.S && y.S.n }; } if (em.length) vm.push(mean(em)); }
     if (!v.length) continue; const x = fromList(`outlook.live.${ln}.24h`, `Live Outlook "${ln}" 24 h, FROZEN daily picks (limit entry, filled on a touch in 6 h, exit at 24 h), minus the same limit order on every market; one value per day (mean of the sides)`, "ret", v);
+    for (const d of skip) if (D0[d].lens[ln]) pd[d] = { overlap: true };
     items.push({ ...x, ruling: x.status, status: "watch", factor: 1, why: `record only (would be ${x.status}; ${v.length} day${v.length === 1 ? "" : "s"})`, nDays: v.length, exMed: vm.length ? +mean(vm).toFixed(5) : null, perDay: pd }); }
   console.log("outlook live: days frozen", ds.length, "of", Object.keys(O.days).length, "items", items.length); return items; } catch (e) { console.log("outlook live failed:", e.message); return []; } }
 
@@ -479,9 +494,9 @@ function planTrades(setupCore, B5, BD, cost = COST_U) { const out = [], sigs = [
     ex[why]++; busy = k; out.push({ t: B[i][0], v: d * Math.log(px / P.limit) - cost, ns: d * Math.log(ns / P.limit) - cost, mae, far, p: tod(B[i][0]), full: /SETUP/.test(S.verdict), why, d, cut: f + 12 > end, sc: B[i][4], tV: B[k][0], tN: B[nk][0], xV: px, xN: ns }); }   // council Nov 30: signal close, exit bar times and exit prices (market split)   // council Nov 28: cut = the 60-min hold after the fill passes the last bar of the day
   return { out, tried: tried.n, ex, sigs }; }
 async function letfPlan() { const setupCore = await pageSetup(); if (!setupCore) return { items: [], got: 0 };
-  const all = [], sigAll = [], ex = { tgt: 0, stop: 0, time: 0 }; let tried = 0, got = 0, SPY5 = null;
+  const all = [], sigAll = [], ex = { tgt: 0, stop: 0, time: 0 }; let tried = 0, got = 0, SPY5 = null; const U5 = {};
   for (let k = 0; k < LETF_U.length; k += 3) await Promise.all(LETF_U.slice(k, k + 3).map(async s => { const [B5, BD] = await Promise.all([barsY(s, "5m", "1mo"), barsY(s, "1d", "6mo")]); if (!B5 || B5.length < 500 || !BD) return; got++;
-    if (s === "SPY") SPY5 = B5; const R = planTrades(setupCore, B5, BD); tried += R.tried; for (const w in ex) ex[w] += R.ex[w]; R.out.forEach(x => all.push({ ...x, s })); R.sigs.forEach(x => sigAll.push({ ...x, s })); }));
+    U5[s] = B5; if (s === "SPY") SPY5 = B5; const R = planTrades(setupCore, B5, BD); tried += R.tried; for (const w in ex) ex[w] += R.ex[w]; R.out.forEach(x => all.push({ ...x, s })); R.sigs.forEach(x => sigAll.push({ ...x, s })); }));
   const items = [], v = a => a.slice().sort((x, y) => x.t - y.t).map(x => x.v);
   const perD = a => { const o = {}; a.forEach(x => { const d = etDay(x.t); (o[d] || (o[d] = [])).push(x.v); }); return Object.fromEntries(Object.entries(o).sort().map(([d, w]) => [d, { n: w.length, m: +mean(w).toFixed(5) }])); };
   // Council, Nov 13 2026 (LETF agent request): n and mean per exit kind (tgt, stop, time) on each plan item. Record only.
@@ -504,13 +519,23 @@ async function letfPlan() { const setupCore = await pageSetup(); if (!setupCore)
   // look-ahead); rel = plan − mkt = the result after the market's direction. Halves by time, per ET day, day t of rel (each day
   // counts once). Nov 27: 10 LEAN longs at 12:30 ET on an up half day (+1.02 % each): is that the plans or the market? Record only.
   const spyAt = (() => { if (!SPY5 || !SPY5.length) return null; const T = SPY5.map(b => b[0]); return t => { let lo = 0, hi = T.length - 1, r = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (T[m] <= t) { r = m; lo = m + 1; } else hi = m - 1; } return r >= 0 && t - T[r] <= 9e5 ? SPY5[r][4] : null; }; })();
+  // Council, Dec 1 2026 (LETF agent request): beta 1 takes too little of a market day out of high-beta names. betaOf(s, t) = the
+  // slope of the underlying's 5-min log returns on SPY's over the same bars, fitted ONLY on the ET days before the plan's day
+  // (no look-ahead; 300+ pairs, else none), clamped 0.5–3. mktB = beta × mkt; relB = plan − mktB. Record only.
+  const betaOf = (() => { if (!SPY5) return () => NaN; const sp = new Map(); for (let i = 1; i < SPY5.length; i++) if (SPY5[i][0] - SPY5[i - 1][0] <= 3e5) sp.set(SPY5[i][0], Math.log(SPY5[i][4] / SPY5[i - 1][4]));
+    const C = {}; return (s, t) => { if (s === "SPY") return 1; const B = U5[s]; if (!B) return NaN; let c = C[s]; if (!c) { const byD = {}; for (let i = 1; i < B.length; i++) { const m = sp.get(B[i][0]); if (m === undefined || B[i][0] - B[i - 1][0] > 3e5) continue; const u = Math.log(B[i][4] / B[i - 1][4]), d = etDay(B[i][0]), y = byD[d] || (byD[d] = [0, 0, 0, 0, 0]); y[0]++; y[1] += m; y[2] += u; y[3] += m * m; y[4] += m * u; }
+        c = C[s] = { days: Object.keys(byD).sort(), byD, memo: {} }; } const d = etDay(t); if (d in c.memo) return c.memo[d]; const S = [0, 0, 0, 0, 0]; for (const q of c.days) { if (q >= d) break; c.byD[q].forEach((v, j) => S[j] += v); }
+      const vx = S[3] - S[1] * S[1] / Math.max(1, S[0]), b = S[0] >= 300 && vx > 0 ? (S[4] - S[1] * S[2] / S[0]) / vx : NaN; return (c.memo[d] = isFinite(b) ? Math.min(3, Math.max(0.5, b)) : NaN); }; })();
   const mktSplit = (a, key) => { try { const tk = key === "ns" ? "tN" : "tV", xk = key === "ns" ? "xN" : "xV";
     const S0 = a.filter(x => isFinite(x[key]) && x.sc > 0 && x[xk] > 0).sort((x, y) => x.t - y.t).map(x => { const own = x.d * Math.log(x[xk] / x.sc), p0 = spyAt && spyAt(x.t), p1 = spyAt && spyAt(x[tk]);
-      const mk = p0 > 0 && p1 > 0 ? x.d * Math.log(p1 / p0) : NaN; return { t: x.t, r: x[key], own, entry: x[key] - own, mk, rel: isFinite(mk) ? x[key] - mk : NaN }; });
+      const mk = p0 > 0 && p1 > 0 ? x.d * Math.log(p1 / p0) : NaN, be = betaOf(x.s, x.t); return { t: x.t, r: x[key], own, entry: x[key] - own, mk, rel: isFinite(mk) ? x[key] - mk : NaN, be, relB: isFinite(mk) && isFinite(be) ? x[key] - be * mk : NaN }; });
     if (!S0.length) return null; const R = S0.filter(x => isFinite(x.rel)), h = Math.floor(R.length / 2), f = w => w.length ? +mean(w).toFixed(5) : null, D = {};
     R.forEach(x => { (D[etDay(x.t)] || (D[etDay(x.t)] = [])).push(x); }); const dm = Object.values(D).map(w => mean(w.map(x => x.rel))), dz = dm.length > 2 ? mean(dm) / ((sd(dm) || 1e-9) / Math.sqrt(dm.length)) : NaN;
     return { n: S0.length, ret: f(S0.map(x => x.r)), own: f(S0.map(x => x.own)), entry: f(S0.map(x => x.entry)), nMkt: R.length, mkt: f(R.map(x => x.mk)), rel: f(R.map(x => x.rel)), relOlder: f(R.slice(0, h).map(x => x.rel)), relRecent: f(R.slice(h).map(x => x.rel)),
-      relDayZ: isFinite(dz) ? +dz.toFixed(2) : null, nDays: dm.length, relDayUp: dm.filter(v => v > 0).length,
+      relDayZ: isFinite(dz) ? +dz.toFixed(2) : null, nDays: dm.length, relDayUp: dm.filter(v => v > 0).length, ...(() => { const RB = R.filter(x => isFinite(x.relB)), hb = Math.floor(RB.length / 2), DB = {}; RB.forEach(x => { (DB[etDay(x.t)] || (DB[etDay(x.t)] = [])).push(x.relB); });
+        const bm = Object.values(DB).map(w => mean(w)), bz = bm.length > 2 ? mean(bm) / ((sd(bm) || 1e-9) / Math.sqrt(bm.length)) : NaN;
+        return { nB: RB.length, beta: f(RB.map(x => x.be)), mktB: f(RB.map(x => x.be * x.mk)), relB: f(RB.map(x => x.relB)), relBOlder: f(RB.slice(0, hb).map(x => x.relB)), relBRecent: f(RB.slice(hb).map(x => x.relB)), relBDayZ: isFinite(bz) ? +bz.toFixed(2) : null, relBDayUp: bm.filter(v => v > 0).length,
+          daysB: Object.fromEntries(Object.entries(DB).sort().map(([d, w]) => [d, { n: w.length, relB: f(w) }])) }; })(),
       days: Object.fromEntries(Object.entries(D).sort().map(([d, w]) => [d, { n: w.length, ret: f(w.map(x => x.r)), mkt: f(w.map(x => x.mk)), rel: f(w.map(x => x.rel)) }])) }; } catch (e) { return null; } };
   const add = (id, desc, a, extra) => { if (a.length) items.push({ ...fromList(id, desc, "ret", v(a)), tod: splits(a), days: perD(a), byExit: byExit(a), nostop: noStop(a), cutByClose: cutBy(a, "v"), mktSplit: mktSplit(a, "v"), ...(extra || {}) }); };
   add("plan.setup.60m", "Fund page trade plan (setupOf on the underlying's 5-min bars, LONG/SHORT SETUP and LEAN): LIMIT entry 0.5 × 5-min ATR, alive 60 min, counts only when touched; exit at the plan's stop or target or 60 min after the fill; cost 0.02% of the underlying; one per underlying per hour", all, { fill: tried ? +(all.length / tried).toFixed(3) : null, tried, exits: ex, markets: got });
