@@ -366,6 +366,18 @@ async function main() {
     for (const p of ["train", "test"]) { const rs = base.filter(r => part(r) === p);
       o[p] = { yes: evStats(rs.filter(yes).map(r => adj(r, "r24"))), no: evStats(rs.filter(notYes).map(r => adj(r, "r24"))), all: evStats(rs.map(r => adj(r, "r24"))),
         yes72: evStats(rs.filter(yes).map(r => adj(r, "r72"))), no72: evStats(rs.filter(notYes).map(r => adj(r, "r72"))) }; }
+    // Cohort agent, Dec 1 2026 (council lesson of Nov 30: read a total without its best part). Record only, no factor reads it.
+    // byWeek: 7-day blocks counted back from the window end (newest first), 24 h return with / without and the difference.
+    // noBest: the check-period difference (the scorecard's cond.<id> number) without the 7-day block that adds most to it.
+    const blk = r => Math.floor((NH - r.i) / 168), WK = [...new Set(base.filter(r => r.r24 != null).map(blk))].sort((a, b) => a - b);   // block b = hours (NH − 168 (b + 1), NH − 168 b]
+    const st = rs => { const y = evStats(rs.filter(yes).map(r => adj(r, "r24"))), n = evStats(rs.filter(notYes).map(r => adj(r, "r24"))); const yr = evStats(rs.filter(yes).map(r => adj(r, "rel24"))), nr = evStats(rs.filter(notYes).map(r => adj(r, "rel24")));
+      return { yes: { n: y.n, avg: y.avg }, no: { n: n.n, avg: n.avg }, d: y.avg != null && n.avg != null ? r3(y.avg - n.avg) : null, dRel: yr.avg != null && nr.avg != null ? r3(yr.avg - nr.avg) : null }; };   // dRel: the same after the market's own 24 h move
+    o.byWeek = WK.map(b => { const rs = base.filter(r => r.r24 != null && blk(r) === b), tp = rs.filter(r => part(r) === "test").length;
+      return { from: new Date(T0 + Math.max(0, NH - 168 * (b + 1)) * H).toISOString().slice(0, 10), to: new Date(T0 + (NH - 168 * b) * H).toISOString().slice(0, 10), part: tp === rs.length ? "test" : tp ? "mix" : "train", ...st(rs) }; });
+    const TT = base.filter(r => part(r) === "test"), full = retDiff(o.test.yes, o.test.no);
+    if (full) { let best = null; for (const b of WK) { const rs = TT.filter(r => blk(r) !== b); if (rs.length === TT.length) continue; const s = { yes: evStats(rs.filter(yes).map(r => adj(r, "r24"))), no: evStats(rs.filter(notYes).map(r => adj(r, "r24"))) }, D = retDiff(s.yes, s.no);
+        if (D && (!best || Math.sign(full.d) * D.d < Math.sign(full.d) * best.d)) best = { week: o.byWeek[WK.indexOf(b)].from, d: r3(D.d), z: r3(D.z), nYes: s.yes.n, nNo: s.no.n }; }
+      o.noBest = best; }
     return o;
   });
 
