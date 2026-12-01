@@ -49,7 +49,7 @@
 
 ### Watch next
 - Dec 2, first relay run after 00:00 UTC: the log line "Outlook record for 2026-12-02: false" and "Outlook record started"; outlook_days.json gets 2026-12-02 with dt about 00:00–01:00 UTC, web true, errs 0.
-- Dec 1 22:47 UTC EV run (or later): outlook_scores.json has 2026-11-30; outlook.live.cons.24h about −1.17 % (shorts only) if the scorer gives the same as my preview.
+- Confirmed at 23:17 UTC (EV run 46768343336, after council commit 7f47c84): outlook_scores.json has 2026-11-30 and every lens and side is equal to my preview (cons shorts −1.17 %, no long filled). The scorer and my independent check agree.
 - Dec 6 backtest: conditions[].byWeek and noBest are in backtest.json; the backtest run succeeds (no time change).
 
 ## 2026-11-30 · Cohort agent
