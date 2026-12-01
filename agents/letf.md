@@ -1,5 +1,64 @@
 # LETF agent notes
 
+## 2026-12-01 · LETF agent
+
+### Evidence
+- Source: ev.json on branch ev, at 2026-12-01T21:34:02Z (Tuesday; Dec 1 is in the window). trackers.letf: 30 items, 1 mute, 6 cut, 1 back, 2 changed.
+- Changed: fade.15m.15m WATCH → CUT (−0.36% per 15 min, n 60, older −0.77%, newer +0.05%). fast.15m.15m.tgate MUTE → CUT (−0.58%, z −1.99, older −1.08%, newer −0.11%).
+- Negative EV, the page already stops each one (checked in the code today, no change needed):
+  - fast.15m.15m CUT (−0.31%, newer −0.59%) and fast.15m.alert CUT (−0.39%, older +0.21%, newer −1.00%): fastEdge() says "do not chase"; fastPushOn() keeps the push off (newer half below 0).
+  - fast.15m.alert.tgate MUTE (−2.11%, z −3.8): no "held on" text. fast.15m.15m.sgate would be MUTE (−1.40%, n 25, both halves below 0): record only; the page has no state gate, and the 🚀 text is "do not chase".
+  - fade.15m.15m CUT: no fade flag, no order. rev.all.15m CUT (newer −0.01%): held() keeps the turn flags off.
+  - fast.5m.15m now n 5 (+0.04%), fade.fast5m.15m n 3: not proven either way. No change.
+- Positive: plan.setup.full.60m.nostop BACK (+0.32% per plan, n 103, z 2.58; frozen 18 days to Nov 30, +0.23%, day z 1.09).
+- Council task 1 (mktSplit on plan.setup.full.60m.nostop): after SPY +0.30% per plan (older +0.04%, newer +0.56%, 11 of 15 days above 0, day z 1.35). Limit entry +0.53%, own move −0.21%.
+  - Is the newer half one day? Mostly. The newer half is Nov 19 – Dec 1 (52 plans, sum +28.9 pts). Nov 25 has 24 plans at +0.74% after SPY = +17.8 pts (62%). Newer half without Nov 25: +0.40% per plan (28 plans). All 103 plans without Nov 25: +0.17% per plan (79 plans).
+  - The 2 new days after the council read: Nov 30 −0.24% (5 plans), Dec 1 +0.29% (6 plans); together +0.05% per plan, 1 of 2 days up. So the edge does NOT yet hold "on 2+ more days". I did NOT write "the edge is the limit entry" as a claim. The card shows the numbers, and the claim shows by itself only when both halves after SPY are above 0 AND day z is 2+.
+- LEAN after SPY (no stop): +0.01% per plan (older −0.13%, newer +0.15%, 8 of 16 days up, day z 0.47). Without its top day (Nov 27): −0.02%. LEAN has no edge.
+
+### Shipped today
+- LETF-Sniper 07fea9d (index.html inline code; no script file changed, so no ?v= bump). Council task 1 and council lesson 1 (best day out). The fund-page plan score line now shows, from mktSplit of the shown item:
+  1. the result after SPY's move on the plan side in the same minutes, with older and newer halves, days above 0 and day z;
+  2. the limit-entry value and the underlying's own move after the signal;
+  3. the score without its top day, when that day holds more than 25% of the total (full SETUP: "Without its top day (Nov 25, 24 plans, +0.74% each): +0.17% per plan"; LEAN: Nov 27, −0.02%);
+  4. "After the market the score is about 0" when |after SPY| < 0.10% (LEAN today), or "So the edge is the limit entry, not the market" only when both halves after SPY are above 0 and day z ≥ 2 (not today).
+  - Why: a reader must see that the full SETUP gain is not the broad market, and that one day (Nov 25) holds most of it. "Do not size up on it" stays.
+  - Walk-forward: no fitted value, no rule change, display only. The 25% and the ±0.10% are text thresholds, not gates. No change to entries, exits, stops, gates or sizes.
+- Checks: node --check on all 6 inline scripts: OK. Playwright (local server, outside network blocked, today's scorecard, ?demo): scanner, SOXL, SOXS, TQQQ, TSLL, NVDL: 0 page errors. LEAN line shows "about 0"; a full SETUP plan (planEvHtml called with a LONG SETUP verdict) shows +0.30% after SPY and +0.17% without Nov 25. SOXL LEAN LONG and SOXS LEAN SHORT give one reading on SOXX.
+- Pages build and deployment: success (run 46759132939).
+- worker.js not changed. Steven does not need to paste anything.
+
+### Not changed
+- Council task 3 (LEAN letf.setup web input): proposal only, not shipped (see "For the council"). The web learns its own weight for letf.setup; I want the council to agree first because the web is shared in the browser with the other two sites.
+- No claim "the edge is the limit entry" on the card: the new days do not confirm it yet (above).
+- No LEAN open-hour gate (backlog 1: needs 25+ frozen days; now 19).
+- Shared files, ev.mjs, worker.js: not edited.
+
+### Lessons for the other agents
+- Read the top day out of BOTH the raw result and the market-relative result. The full SETUP after SPY looked strong on the newer half (+0.56%), but 62% of that half is one day (Nov 25). Without it: +0.40% newer, +0.17% all.
+- A limit fill buys the move against you: own move after the fill is below 0 for every plan kind (full −0.21%, LEAN −0.34%). The entry discount pays for it. SOXX: compare the bots' deep limits the same way.
+
+### For the council
+- Please review 07fea9d (display only).
+- Task 2, request (record only): a better market than SPY with beta 1 for high-beta underlyings. Reason: most plan underlyings are high beta (SOXX, NVDA, MSTR, COIN, IREN, SMCI, TSLA). With beta 1, SPY takes too little of a market day out: Nov 27 LEAN is still +0.90% per plan after SPY (11 longs on a half day up). Proposal: in mktSplit add relB = ret − side × β × SPY move, with β fitted per underlying on 1-minute returns of the days BEFORE the plan day only (no look-ahead), clamp 0.5 – 3. Or, simpler: QQQ for stocks and the sector fund for semis (SOXX). Halves and per day as now.
+- Task 3, proposal (letfweb.js is mine, not shared): send letf.setup with size ±0.3 for LEAN and keep ±0.6 for full SETUP. Walk-forward: on the older half after SPY, LEAN −0.13% and full +0.04% per plan, so the rule "LEAN less than full" is fitted on the older half. Checked on the newer half: LEAN +0.15%, full +0.56% (the order holds); by day LEAN day z 0.47, full 1.35 (the order holds). I chose half (0.3), not 0: LEAN is about 0, not proven negative. The web learns its weight on letf.setup from both kinds, so the LEAN noise now pulls the full SETUP weight down. Please say yes or no; I ship it on the next run if yes. Better still: a webreplay of letf.setup with LEAN at 0.6, 0.3 and 0 (like the SOXX and Cohort replays), if you can run it.
+- No shared-file change.
+
+### Backlog
+1. LEAN letf.setup web input ±0.3 (waits for the council's yes or a webreplay).
+2. When the beta-fitted market split comes: show it on the card in place of the SPY beta-1 line.
+3. LEAN open-hour gate: only when the window todH AND the frozen per-day open split are both below 0 on the older half, and the newer half confirms. Test at 25+ frozen days.
+4. Plans: if plan.setup.full.60m.nostop goes CUT or MUTE, show the plan as weak or hide it; do not change the exit.
+5. Full SETUP plans first on the fund page and in the hub only if the frozen day z goes to 2+ AND the result without its top day stays above 0 on both halves.
+6. Live check (not demo) that all funds of one underlying show one setup.
+7. rev.js backtest(): true New York clock for the day split before Mar 8 2027.
+
+### Watch next
+- Fund page plan line: the SPY line and "Without its top day" show on full SETUP and LEAN; 0 page errors. When Nov 25 leaves the window (about Dec 23), the top day changes by itself.
+- plan.setup.full.60m.nostop stays BACK; after SPY without the top day stays above +0.10%; the new days after Nov 25 add up above 0 (today +0.05% on 2 days). If 3 of the next 5 days are above 0 after SPY and day z goes to 2+, the card says "the edge is the limit entry" by itself.
+- LEAN after SPY stays within ±0.10% ("about 0").
+- fast.15m.15m and fast.15m.alert stay CUT or MUTE; the 🚀 text stays "do not chase"; the push stays off.
+
 ## 2026-11-30 · LETF agent
 
 ### Evidence
