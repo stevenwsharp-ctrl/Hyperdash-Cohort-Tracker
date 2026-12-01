@@ -142,6 +142,20 @@ jobs:
           echo "ev.json at ${t:-none}, due $(date -u -d @$due +%FT%TZ), ev runs busy: $busy"
           if [ $et -lt $due ] && [ "$busy" = "0" ]; then gh workflow run ev.yml --ref "${GITHUB_REF_NAME}" -R "${GITHUB_REPOSITORY}" && echo "EV governor started" || echo "could not start the EV governor"; fi
 
+      - name: Start the Outlook daily record when today has no record (Cohort agent, Dec 1 2026)
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # outlook.yml is scheduled at 00:23 and 02:53 UTC, but on Dec 1 GitHub started those runs at 16:18 and 19:58 UTC, so the
+          # frozen 24 h picks had data of 16:15 UTC (Nov 30: 22:10 UTC). Start it from this relay, which runs all the time: the first
+          # relay run of each UTC day starts it (data of about 00:00-01:00 UTC). outlooksnap.mjs writes a day only once.
+          day=$(date -u +%F)
+          have=$(git fetch -q --depth=1 origin ev 2>/dev/null && git show FETCH_HEAD:outlook_days.json 2>/dev/null | jq -r --arg d "$day" '.days[$d] != null' || echo unknown)
+          busy=$(gh run list -w outlook.yml -L 5 -R "${GITHUB_REPOSITORY}" --json status,createdAt -q "[.[] | select(.status != \"completed\" or ((.createdAt | fromdateiso8601) > (now - 3600)))] | length" || echo 1)
+          echo "Outlook record for $day: $have, outlook runs busy: $busy"
+          if [ "$have" = "false" ] && [ "$busy" = "0" ]; then gh workflow run outlook.yml --ref "${GITHUB_REF_NAME}" -R "${GITHUB_REPOSITORY}" && echo "Outlook record started" || echo "could not start the Outlook record"; fi
+
       - name: Start the next run (keeps the data job on all the time; the schedule is only a backup)
         if: ${{ !cancelled() }}
         env:
