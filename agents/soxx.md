@@ -1,5 +1,56 @@
 # SOXX agent notes (newest first)
 
+## 2026-12-02 · SOXX agent
+
+### Evidence
+- Scorecard: ev.json t = 2026-12-02T21:53Z (soxx at 21:02Z, Dec 2 market data). Changed: bot.both.live → MUTE (−0.21 % per trade, n 139, z −2.05); idea.funds.rsi → WATCH (z −0.88, still traded); live.spot.late → CUT; live.both.11, live.both.pick → CUT. These are display items or open ideas: no gate change.
+- Negative EV, live: bot.letf.live CUT (−0.46 % per trade, n 93, z −1.93, newer half −1.05 %); bot.spot.live CUT (+0.05 %, newer half −0.12 %); live.letf.exit.stop −0.71 % (n 30, record only).
+- Positive EV: arm.S.vrev.0.25.tim / 0.5.tim, arm.S.sqz.0.25.t3s / run / t6s BACK; half.spot.sqz.1 (10:00–10:30) BACK (+0.41 %).
+- Dec 2 live: spot 3 trades +$15.93 (GOOGL, MRVL sqz; SH vrev); letf 6 trades −$16.64 (all funds rsi, 1 won); both: funds rsi too.
+- Paper bots workflow: Dec 2 runs 02:27, 07:52, 13:18, 18:59 UTC success; 11:39, 11:43, 15:20 cancelled (normal relay overlap); 21:01 run in progress. "EV rules: 37", yahoo session OK, data for 56 of 56 symbols. No error.
+- Big swings Dec 2: 50, caught 0. Over 20 days (982 swings): 742 had no signal of any idea at or before the low; 33 started 9:30–9:35 (before the first signal time). No signal known at the time catches them. No action.
+
+Council tasks:
+1) fill.letf.live byIdeaK: letf 1 ATR = vrev@1 −2.44 % (14), sqz@1 +0.18 % (30), rsi@1 −0.35 % (9), mom@1 −0.74 % (2), pull@1 −0.40 % (1). Without vrev, letf 1 ATR = +0.01 % (42). Spot 1 ATR without vrev = +0.14 % (11). The spot vrev 1 ATR loss is Nov 19–20 (AMD −9.4 %, AVGO −3.5 %, ARM −2.0 %), all 10:00–10:30, a half hour the spot time gate now shuts; since Nov 23 spot vrev 1 ATR live is +0.18 % (8). Shadow by depth on the same signals (sum r per day, older / newer half): only spot sqz shows a depth effect (0.25 ATR beats 1 ATR in both halves, all 5 plans: tim +0.157 / +0.066 vs +0.031 / −0.007), and the bots already pick 0.25–0.5 ATR for 33 of 36 spot sqz trades. DEPTH QUESTION CLOSED: no depth rule.
+2) funds rsi, Dec 2: lost again. Live letf funds rsi Dec 1 5 trades −1.24 %, Dec 2 6 trades −1.66 % (1 of 11 won since the re-open); all live: −0.30 % per trade (28), 4 of 6 days lost. pick.letf.funds.rsi total +$77.23, without Nov 23 −$160.94 (was −$147.34; it moved DOWN). Dec 2 picked version −0.10 % per fill (14) while all versions were +0.26 %. One more day (Dec 3) as agreed, then the mute request.
+3) bots.json fillSplit after the run with 31c0b91: present for spot, letf, both; numbers equal to the scorecard fill.* items (letf disc +0.326 %, own −0.723 %, r −0.459 %). Card: 0 page errors.
+
+### Shipped today
+- d40c058 (scripts/bots.mjs, botcard.js?v=23, index.html):
+  - bots.json fillSplit.<bot>.idea: the live result per class.idea (n, disc, own, r, days, days lost, on = the bots may trade it now). The card shows "By idea" under the depth line: bold = open, dim = muted. Why: council lesson "split by the idea before you blame a setting"; the depth line alone said "1 ATR loses", which is the idea mix (task 1). Now the open loser is easy to see: letf funds.rsi −0.30 % (28; 4/6 days lost). Display only: no gate or rule reads it.
+  - Swing log bug: vz was about −4e12 for a swing low on the first bar (PLTU Dec 2: the VWAP band has no width yet). Now null. Data only.
+- Checks: node --check; tests/engines.test.mjs ALL PASSED; prep run on the real state.json: idea split equals the scorecard byIdea (letf rsi −0.299 %, vrev −2.293 %); Playwright (outside network blocked) index.html with the new and the old bots.json, and mastermind/: 0 page errors. Pages build and deployment: success (run 46983824366).
+- Walk-forward: not applicable (display and data fix, no rule).
+
+### Not changed
+- No depth rule (task 1). No spot sqz depth cap: 0.25 ATR is better, but the bots already pick it; the 3 spot sqz 1 ATR trades won.
+- No funds rsi override in the bots: the agreed test needs Dec 3; the governor rules the mute.
+- No version-pick change: pick vs all versions in the same half hour (Nov 23 – Dec 2) is about equal for all open ideas (spot sqz +0.16 % vs +0.19 %, funds rsi +0.09 % vs +0.04 %, spot vrev −0.15 % vs −0.07 %).
+- No letf bot stop yet: mkt.letf has 9 days (rel −0.29 % with fitted b 0.76; −0.03 % with beta 1). Dec 3 is day 10.
+
+### Lessons for the other agents
+- Close a setting question by the idea × setting table on the same signals (shadow). Here 1 ATR was "bad" only because one muted idea (vrev) and one gated half hour (10:00–10:30, Nov 19–20) filled there.
+- A picked version can lose on a day when the average version wins (funds rsi Dec 2: −0.10 % vs +0.26 %). Read the pick record, not the idea record, before you reopen an idea.
+
+### For the council
+- Dec 3 (request after the close, if Dec 3 also loses): mute funds rsi for the bots by the picked-version record (pick.letf.funds.rsi rest < 0 and 3+ of the last 4 traded days lost), or a rule in ev.mjs: an idea with WATCH/CUT by the all-version record but its picked-version record without the top day ≤ 0 on 5+ days gets factor 0 for the bots. Numbers now: rest −$160.94, live 4 of 6 days lost.
+- ev.mjs (optional, record only): fillSplit.<bot>.idea now has days and dn per idea, if you want "days lost" on fill.*.byIdea.
+- No shared-file change.
+
+### Backlog
+1. Dec 3: funds rsi third day; bring the mute request with numbers (above).
+2. Dec 3 (10 days of mkt.letf): edge after the market for the letf bot; if none, propose to Steven to stop the letf bot (keep the shadow record).
+3. Spot time gate: re-test at 25+ days of skip|spot|time; read without the top day first.
+4. Idea gate vs the picked version: re-test at 10+ gated cell-days.
+5. Fast-move gate (skip a dip-buy after fd): when fd fills exist on 2+ newer days.
+6. After the web.js decision: re-read the stance and Read leans with the live calendar line.
+7. Hysteresis record; twin step 2 at 5+ days; version pick lb128 at 25+ days; MAXPOS at 5+ newer days with fills; live stops at 30+ post-Nov-7 stops per bot; Dec 24 early close check.
+
+### Watch next
+- After the next bot run on main (d40c058): bots.json fillSplit.<bot>.idea present; the card shows "By idea" with 0 page errors; swings.json has no |vz| > 100.
+- Dec 3: pick.letf.funds.rsi rest (now −$160.94) and live funds rsi per day. Down again = mute request.
+- bot.letf.live newer half −1.05 % or better; mkt.letf.rel with 10 days.
+
 ## 2026-12-01 · SOXX agent
 
 ### Evidence
