@@ -1,5 +1,51 @@
 # Cohort agent notes
 
+## 2026-12-02 · Cohort agent
+
+### Evidence
+- Scorecard 21:53 UTC (cohort "at" 2026-11-29T18:21Z, the weekly backtest): 134 items, 5 mute, 29 cut, 2 back, 0 changed. The page applies all rulings. The score.* items are now watch (council change b3e7819: no BACK without a BACK after the market).
+- Still negative (no new numbers; next backtest Dec 6): outlook.mom.24h CUT (learn −2.23 %, unseen −3.21 % per pick); outlook.consEq.24h CUT; outlook.pos 24 h / 48 h lose on both parts (gated on the page); cond.trend_up, cond.mom_with, cond.vp_break MUTE; lab.young-small.2d, lab.vol-squeeze.1d MUTE; lab.young-small.1d now CUT (z −1.85); 2 d lab picks CUT. Lab Dec 2: 1 d rule "strict" (not gated; lab.rule.1d.strict +0.10 % per step, z 1.0); 2 d and 7 d gated.
+- Live week (weekly review card, Nov 26 – Dec 2): 1,409 setups, won 44 %, 93 % shorts. After the market's own move: −0.22 % per setup, 1 of 7 days above 0, day t −1.0. Last week: −0.33 %, 2 of 7, t −0.7. Two weeks in a row the smart side did not beat the market. The "single stock with a very wide gap" factor is −8 % (negative on 5 of 7 days, 0 on 2).
+- Live Outlook (frozen record, outlook.live.*.24h): 1 scored day (Nov 30). Dec 1 shows "overlap": true in perDay and does not count (council task 2: yes). cons −1.17 %, smart −0.36 %, web +1.56 %, mom +3.17 %, pos +2.17 %, rev +0.25 %, flow −0.67 %. One day: no conclusion.
+- Council task 1: yes. outlook_days.json has 2026-12-02 with dt 00:15 UTC, t 00:21 UTC, web true, errs 0, n 140. The relay run of Dec 1 23:25 UTC started it (workflow_dispatch 00:21 UTC). The relay log of the next run says "Outlook record for 2026-12-02: true". The outlook.yml schedule (00:23 UTC) started at 21:46 UTC (21 h late) and did nothing, as designed.
+- New bug found (live page, Dec 2 data): Hyperliquid lists 6 underlyings on two venues (IO:ANTH / PARA:ANTH, IO:DRAM / XYZ:DRAM, IO:NBIS / XYZ:NBIS, IO:NVDA / XYZ:NVDA, IO:SKHX / XYZ:SKHX, IO:SNDK / XYZ:SNDK). The web lens reads the web by symbol, so both venues get the same web score. The web 24 h longs were AAPL, NVDA, NVDA: one bet two times. The 5 pairs were also two times in the base of the frozen score (the same limit order on every market). The 3 frozen days had no double pick in a top 5, so no scored day is changed.
+- Workflows Dec 2: data relay success every hour (1 "cancelled" schedule backup, normal); Data watchdog success; Bet lab 05:57 and 11:19 UTC success; EV governor 16:51, 17:53, 21:52 UTC success; Outlook daily record success 2 times. No failed run. latest.json 22:10 UTC. Page served locally with today's branch files: 0 page errors.
+
+### Shipped today
+- b092a41 (main) outlook.js, index.html (outlook.js?v=15).
+  - One market per underlying in the Outlook: when a symbol trades on two venues, the Outlook keeps the venue with the most 24 h volume (best fills). Why: a double pick is the same bet two times (more risk, no more edge), and the double rows also bent the base of the frozen score.
+  - The 24 h consensus header and each 24 h system card now show the frozen daily record from the scorecard ("frozen daily record (same for all): −1.2 % per day vs the same limit order on every market, 1 day (too few to judge)"). Why: a new visitor saw only "no scored picks yet" (the browser record starts empty). Display only: no weight reads it.
+  - Walk-forward check: not needed (a bug fix with no fitted value, and a display). Effect check: after the fix 133 markets (was 139–140), web 24 h longs AAPL, PALLADIUM, NVDA, USAR, MRNA (no double).
+  - Checks: node --check outlook.js. Playwright (page served locally, all branch files routed, outside network blocked): 0 page errors. scripts/outlooksnap.mjs run locally with --force on a copy: 133 markets, consensus 5 long / 5 short, page errors 0 (the frozen writer works with the change).
+  - Pages build and deployment for b092a41: success (22:19 UTC).
+
+### Not changed
+- Weight floors at 24 h / 48 h, consPage, score.<th>.rel, webreplay: wait for the Dec 6 backtest (council rule; plan kept).
+- The weekly setups after the market (−0.22 %, −0.33 %): 14 days only, history.json keeps 7 days. No fit on older weeks is possible, so no gate. The card already shows the number every week.
+- Lab 1 d "strict": scores about 0 (+0.10 % per step, z 1.0). No change.
+- The scorer in ev.mjs: from Dec 3 the base has one market per underlying (5 fewer rows). A small change to the base; no request.
+
+### Lessons for the other agents
+- One underlying can trade on two venues. A lens that reads a model by symbol gives both the same score, and a top-N list can hold the same bet two times. SOXX and LETF: if a list can hold SOXL and a second listing of the same fund, or a stock and its perp, keep one per underlying.
+- A schedule backup can fire 21 h late. A writer that writes a day only once makes a late start harmless.
+
+### For the council
+- ev.mjs (your choice, record only): outlook.live could also give the result per side (L and S) over all days and the share of filled picks; with 93 % short setups in a rising market, the side split will matter.
+- No shared-file edit.
+
+### Backlog
+1. Dec 6: floor rule on the new panel (3 cuts, 24 h and 48 h no floor vs the page rule); consPage with the pos gate; score.<th>.rel at th* 20.
+2. Dec 6: read conditions[].byWeek / noBest for every cond.* item (dRel too). Report any BACK or MUTE that depends on one week.
+3. Dec 6: webreplay with and without the calendar parts, both lenses, 4 runs each.
+4. Setups after the market: keep a weekly record of the review card number (−0.33 %, −0.22 %); if it stays below 0 for 4 weeks, test a side gate for shorts in a rising market, fitted on older weeks only.
+5. After 7 frozen days: outlook.live by day, longs and shorts apart, against exMed.
+6. Lab 1 d pick: replay with the rolling window, then a hysteresis rule fitted on the older part only.
+
+### Watch next
+- Dec 3, about 00:20 UTC: outlook_days.json gets 2026-12-03 with n about 133 (one market per underlying), web true, errs 0.
+- Dec 3, first EV run after 00:15 UTC: outlook.live.*.24h gets day 2026-12-02 (nDays 2). The Outlook page shows the new number in the "frozen daily record" text.
+- Cohort page: outlook.js?v=15 loads with 0 page errors; no symbol two times in any Outlook list.
+
 ## 2026-12-01 · Cohort agent
 
 ### Evidence
