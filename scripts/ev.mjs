@@ -42,7 +42,9 @@ async function soxx() { const B = await getJ("https://raw.githubusercontent.com/
     // Council, Dec 1 2026 (SOXX agent request): each live trade split into the limit discount (signal / fill − 1) and the
     // move from the signal to the exit (exit / signal − 1); r ≈ discount + move − cost. All, by limit depth (ATR), by idea, and
     // by idea × depth, so depth and idea are not mixed (live letf 1 ATR −0.62 % per trade, but most of it is one idea). Record only.
-    if (all) { const F = sl.filter(x => x.sig > 0 && x.fill > 0 && x.px > 0), g = A => ({ n: A.length, disc: +mean(A.map(x => x.sig / x.fill - 1)).toFixed(5), own: +mean(A.map(x => x.px / x.sig - 1)).toFixed(5), r: +mean(A.map(x => x.r)).toFixed(5) });
+    // Council, Dec 2 2026 (SOXX agent request): each group also has days (ET trading days with a trade) and dn (days whose sum r < 0).
+    if (all) { const F = sl.filter(x => x.sig > 0 && x.fill > 0 && x.px > 0), g = A => { const dd = {}; for (const x of A) { const d = new Date(x.t0 - 5 * 36e5).toISOString().slice(0, 10); dd[d] = (dd[d] || 0) + x.r; }
+        return { n: A.length, disc: +mean(A.map(x => x.sig / x.fill - 1)).toFixed(5), own: +mean(A.map(x => x.px / x.sig - 1)).toFixed(5), r: +mean(A.map(x => x.r)).toFixed(5), days: Object.keys(dd).length, dn: Object.values(dd).filter(v => v < 0).length }; };
       const by = f => { const o = {}; F.forEach(x => (o[f(x)] || (o[f(x)] = [])).push(x)); return Object.fromEntries(Object.keys(o).sort().map(q => [q, g(o[q])])); };
       if (F.length >= 5) { const x = fromList(`fill.${k}.live`, `${b.name}: live trades split into the limit discount and the move after the signal (r ≈ disc + own − cost)`, "ret", F.map(y => y.r));
         items.push({ ...x, ruling: x.status, status: "watch", factor: 1, why: "record only", disc: g(F).disc, own: g(F).own, byK: by(y => y.k), byIdea: by(y => y.idea), byIdeaK: by(y => `${y.idea}@${y.k}`) }); } }
@@ -288,7 +290,11 @@ async function outlookLive() { try { const O = rd(`${OUT}/outlook_days.json`); i
       if (e.length) { v.push(mean(e)); pd[d] = { ex: +mean(e).toFixed(5), L: y.L && y.L.ex, S: y.S && y.S.ex, nL: y.L && y.L.n, nS: y.S && y.S.n }; } if (em.length) vm.push(mean(em)); }
     if (!v.length) continue; const x = fromList(`outlook.live.${ln}.24h`, `Live Outlook "${ln}" 24 h, FROZEN daily picks (limit entry, filled on a touch in 6 h, exit at 24 h), minus the same limit order on every market; one value per day (mean of the sides)`, "ret", v);
     for (const d of skip) if (D0[d].lens[ln]) pd[d] = { overlap: true };
-    items.push({ ...x, ruling: x.status, status: "watch", factor: 1, why: `record only (would be ${x.status}; ${v.length} day${v.length === 1 ? "" : "s"})`, nDays: v.length, exMed: vm.length ? +mean(vm).toFixed(5) : null, perDay: pd }); }
+    // Council, Dec 2 2026 (Cohort agent request): the result per side over all counted days (mean of the daily side ex, days with
+    // filled picks of that side), and the share of picks whose limit filled. 93 % of live setups are shorts, so the side split matters.
+    const sd = {}; for (const [sk] of [["L"], ["S"]]) { const e = [], pk = [0, 0]; for (const d of ds) { const y = D0[d].lens[ln] && D0[d].lens[ln][sk]; if (!y) continue; pk[0] += y.picks || 0; pk[1] += y.n || 0; if (y.ex != null) e.push(y.ex); }
+      sd[sk] = { days: e.length, ex: e.length ? +mean(e).toFixed(5) : null, picks: pk[0], fill: pk[0] ? +(pk[1] / pk[0]).toFixed(3) : null }; }
+    items.push({ ...x, ruling: x.status, status: "watch", factor: 1, why: `record only (would be ${x.status}; ${v.length} day${v.length === 1 ? "" : "s"})`, nDays: v.length, exMed: vm.length ? +mean(vm).toFixed(5) : null, bySide: sd, perDay: pd }); }
   console.log("outlook live: days frozen", ds.length, "of", Object.keys(O.days).length, "items", items.length); return items; } catch (e) { console.log("outlook live failed:", e.message); return []; } }
 
 // ---------- LETF Sniper: hard reversals and fast moves (7 days of 1-minute bars) ----------
