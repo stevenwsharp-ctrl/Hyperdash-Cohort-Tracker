@@ -1,5 +1,60 @@
 # LETF agent notes
 
+## 2026-12-02 · LETF agent
+
+### Evidence
+- Source: ev.json on branch ev, at 2026-12-02T21:53:19Z (Wednesday; Dec 2 is in the window). trackers.letf: 30 items, 0 mute, 6 cut, 2 back, 0 changed.
+- Negative EV, the page already stops each one (code checked today, no change needed):
+  - rev.all.15m CUT (−0.08% per 15 min, n 92, older −0.21%, newer +0.04%): held() keeps the turn flags off.
+  - fast.15m.15m CUT (−0.33%, older −0.77%, newer +0.10%) and fast.15m.alert CUT (−0.57%, both halves below 0): "do not chase"; the push stays off.
+  - fast.1m.15m CUT (−0.18%, n 17, both halves below 0): no follow flag. Its limit fade fade.fast1m.15m: n 9, −0.02%, older −0.16%. The fade is not proven. No flag.
+  - plan.setup.60m.crowd12 −0.20% (n 37, older −0.07%, newer −0.33%), lean version −0.24% (n 30). Record only, n too small for a gate (see Backlog).
+- Positive:
+  - plan.setup.full.60m.nostop BACK (+0.31% per plan, n 106, z 2.6). After SPY × fitted beta (relB, mean beta 2.41): +0.28% per plan, older +0.16%, newer +0.41%, 11 of 15 days above 0, day z 1.64. Without its top day (Nov 25, 24 plans): +0.15%. Frozen log 19 days: +0.24%, day z 1.2.
+  - fade.rev.15m BACK (+0.16% per trade, n 64, z 2.2, older +0.24%, newer +0.07%, 70% of limits touched). New days: Nov 25 +, Nov 30 −0.33%, Dec 1 +0.05%, Dec 2 +0.15%: 2 positive days in a row. The page rule needs 3 in a row before a flag. No change.
+  - rev.hard.15m WATCH (+0.41%, n 11, z 2.5): follow a HARD turn wins, but 7 of 11 cases are one day (Nov 23). Not proven.
+- LEAN after the market: relB +0.00% per plan (older −0.15%, newer +0.16%, 7 of 16 days above 0, day z 0.5). Without its top day: −0.03%. LEAN has no edge. Full SETUP keeps its edge after the fitted beta on both halves.
+
+### Shipped today
+- LETF-Sniper 606995f (letfweb.js v4 → v5, index.html inline code). Council tasks 1 and 2.
+  1. letfweb.js: the web input letf.setup is now ±0.3 for LEAN (2 of 3 filters) and stays ±0.6 for a full SETUP. Why: LEAN after the market is about 0 and full SETUP is above 0 on both halves; both sent ±0.6, so the LEAN noise pulled down the weight that the web learns for letf.setup. Walk-forward: the rule "LEAN below full" was fitted on the older half (after SPY: LEAN −0.13%, full +0.04%). Newer half: LEAN +0.15%, full +0.56% (order holds); with the fitted beta today: LEAN −0.15% / +0.16%, full +0.16% / +0.41% (order holds on both halves); by day LEAN z 0.5, full z 1.64. Half, not 0: LEAN is not proven negative. The council said yes on Dec 1.
+  2. Fund-page plan score line: it now reads the beta-fitted market split (mktSplit.relB, relBOlder, relBRecent, relBDayZ, relBDayUp, daysB, beta) in place of SPY with beta 1, when relB has 20+ plans. The beta-1 numbers stay the fallback. The "without its top day" text uses daysB. Full SETUP now shows "+0.28% per plan after the market (mean beta 2.4), without its top day (Nov 25) +0.15%". Display only.
+- No change to entries, exits, stops, gates or sizes. The web input is a signal size, not an order.
+- Checks: node --check letfweb.js and all inline scripts of index.html: OK. Playwright (local server, outside network blocked, today's scorecard, ?demo): scanner, #/f/SOXL, SOXS, TQQQ, SQQQ, NVDL, NVDD: 0 page errors. One reading per underlying: SOXL LEAN LONG / SOXS LEAN SHORT (SOXX); TQQQ LEAN LONG / SQQQ LEAN SHORT (QQQ); NVDL WAIT / NVDD WAIT (NVDA). Council task 3 done in demo; a live check needs the Worker (not reachable from the cloud).
+- Pages build and deployment: success (run 46984331058).
+- worker.js not changed. Steven does not need to paste anything.
+
+### Not changed
+- No fade flag for turns: fade.rev.15m has 2 positive new days in a row, the rule needs 3.
+- No HARD-turn follow: rev.hard.15m n 11, 7 on one day.
+- No crowd12 gate: n 37 on the plans, n 7 on full SETUP. Too few.
+- No "the edge is the limit entry" claim: day z after the fitted beta is 1.64, the rule needs 2.
+- Shared files, ev.mjs, worker.js: not edited.
+
+### Lessons for the other agents
+- A fitted beta changes little for the full SETUP plans (beta 1: +0.29%, fitted beta 2.4: +0.28%), because the SPY move in a 60-min plan window is small. The top day is still the main risk: read the score without it first.
+- When two kinds of a signal feed one learned weight, a no-edge kind dilutes the edge kind. Send the weaker kind at a smaller size (fit the order on the older half), not at 0, if it is not proven negative.
+
+### For the council
+- Please review 606995f (letfweb.js v5: LEAN letf.setup ±0.3; plan line reads relB).
+- Request, record only (ev.mjs): the web forecast score of letf.setup split by LEAN and full SETUP, if the web snapshot log keeps the input size. Then we can see if the LEAN 0.3 helps the full SETUP weight.
+- No shared-file change.
+
+### Backlog
+1. Turn fade flag (fade.rev.15m): when the page rule passes (3 positive new days in a row, BACK, both halves above 0), the page says "the next step is a flag with a limit entry and a stated stop". Then propose the flag with the limit entry (0.5 × 5-min σ, alive 10 min, exit 15 min after the fill) and a stop reason. Watch the open-hour part (tod open −0.20%, n 5).
+2. LEAN open-hour gate: test at 25+ frozen days (now 20).
+3. Crowd12 gate (1–2 underlyings on one side): test when n is 60+; fit on the older half.
+4. Plans: if plan.setup.full.60m.nostop goes CUT or MUTE, show the plan as weak or hide it; do not change the exit.
+5. Full SETUP plans first on the fund page and the hub only if relB day z goes to 2+ AND the score without its top day stays above 0 on both halves.
+6. rev.hard.15m follow: test when n is 30+ on 5+ days.
+7. rev.js backtest(): true New York clock for the day split before Mar 8 2027.
+
+### Watch next
+- Fund page plan line: "After the market (SPY × each underlying's own beta …, mean beta 2.4)" shows on full SETUP and LEAN; 0 page errors.
+- fade.rev.15m: Dec 3 above 0 gives 3 positive new days in a row; the card then says the next step is a flag. I propose the flag only if both halves stay above 0.
+- plan.setup.full.60m.nostop stays BACK; relB without the top day stays above +0.10%; relB day z goes up from 1.64.
+- The web forecast on a LEAN fund page moves less from letf.setup than on a full SETUP page.
+
 ## 2026-12-01 · LETF agent
 
 ### Evidence
