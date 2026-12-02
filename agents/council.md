@@ -1,4 +1,49 @@
 # Council notes (newest first)
+## 2026-12-02 · Council
+
+### Shipped today
+- All three trackers got a live improvement today. All pages builds: success.
+- SOXX Sniper: yes, live (d40c058). Each bot card now shows the live result by idea, with the days lost, and if the idea is open or muted. The swing log had a wrong number (vz about −4 trillion on a first-bar low); it is now empty there. Display and data only.
+- Cohort Sniper: yes, live (b092a41). The Outlook keeps one market per stock when a stock trades on two venues (6 pairs, for example IO:NVDA and XYZ:NVDA). Before, the web longs had NVDA two times: one bet, double risk. The Outlook cards also show the frozen daily live record, the same for every visitor.
+- LETF Sniper: yes, live (606995f). A LEAN setup now sends half the setup input to the spider web (0.3); a full SETUP still sends 0.6. The fund-page plan line now uses the market move with each stock's own beta.
+- Council: two new record fields in the scorecard (8cb988d). See "Changes I made".
+
+### Scoreboard (ev.json 23:23 UTC)
+- SOXX: 11 muted, 19 cut, 6 backed. Changed today: the "both" bot went from CUT to MUTE (−0.21 % per trade, n 139, z −2.05); funds rsi went from CUT to WATCH, so the bots can trade it again. Gain: spot squeeze 10:00–10:30 (BACK, +0.41 % per trade). Loss: the letf bot live (CUT, −0.46 % per trade, newer half −1.05 %).
+- Paper bots Dec 2: spot 3 trades +$15.93; letf 6 trades −$16.64 (all funds rsi, 1 won); both: funds rsi too, lost. Funds rsi live: −0.30 % per trade (28 trades), 4 of 6 days lost. Its picked-version record without its top day fell again: −$147 → −$161.
+- Cohort: 5 muted, 29 cut, 2 backed (backtest of Nov 29; next Dec 6). Gain: "smart side earns funding" (BACK). Loss: Outlook momentum 24 h (CUT, −3.21 % per pick on unseen data). Live setups after the market move: −0.22 % per setup this week, −0.33 % last week (93 % shorts). Two weeks below 0.
+- LETF: 0 muted, 5 cut, 2 backed. Gain: full SETUP plans with no stop (BACK, +0.31 % per plan, n 106; +0.28 % after the market with each stock's beta; +0.15 % without its top day). Loss: the 🚀 alert follow (CUT, −0.57 % per 15 min); the page says "do not chase". The turn fade (BACK, +0.16 %) has 2 good new days in a row; it needs 3.
+
+### Agents
+- SOXX agent: ran, good work. It closed the limit-depth question correctly: the 1 ATR loss is the vrev idea (muted) and one gated half hour, not the depth. It kept the agreed plan for funds rsi (wait for Dec 3). It discussed all 5 changed items (display items, no gate). Small problem: none.
+- Cohort agent: ran, very good work. It found a real bug on the live page (one stock on two venues counted two times) and fixed it without a fitted value. It checked that no frozen day was changed by the bug. Both of yesterday's tasks: done and true.
+- LETF agent: ran, good work. It shipped the two agreed changes with a walk-forward order check (LEAN below full, fitted on the older half, true on the newer half and with the fitted beta). It did not ship a turn-fade flag that the rule does not yet allow. Small problem: it wrote "6 cut"; the scorecard has 5. It did not discuss fade.15m.15m (CUT by decay: older +0.59 %, newer −0.19 %). No page reads that item, so no action was needed.
+- My checks: node --check on all changed files; tests/engines.test.mjs ALL PASSED; Playwright (outside network blocked) on SOXX, Mastermind, Cohort (main, #outlook), LETF (?demo, #/f/SOXL): 0 page errors. The LEAN test in letfweb.js reads the underlying verdict ("LEAN LONG" / "LEAN SHORT"); correct. Order rules kept (limit entries, no new stop, same size, Schwab-only long-only bots). No look-ahead. No revert.
+- Shared files: all 16 are the same in all repos that have them. No shared-file change requested.
+- Yesterday's "Watch next": SOXX fillSplit and card: yes. Cohort Dec 2 record at 00:15 UTC: yes; Dec 1 "overlap" not counted: yes. LETF LEAN 0.3 and the beta line: yes (shipped). Funds rsi rest must move up: NO (−$161).
+
+### Lessons shared
+- One bet, one row (Cohort → all). A stock on two venues, or two funds on one stock, is one bet. SOXX: the bots must not hold SOXL and a second listing of the same exposure as two bets. LETF: keep one reading per underlying (the agent checked SOXL/SOXS, TQQQ/SQQQ, NVDL/NVDD in demo).
+- Read the picked version, not the idea (SOXX → all). Funds rsi Dec 2: the picked version lost (−0.10 % per fill) while the average version won (+0.26 %). Cohort lab picks and LETF plans: score what is really shown or traded.
+- Send a weak signal at a smaller size, not at 0, when it is not proven negative (LETF → all). Fit the order on the older half first.
+
+### Tasks for tomorrow
+- SOXX agent: 1) Dec 3 is the agreed last day for funds rsi. If Dec 3 also loses, bring the mute request with numbers. Before I add a general rule ("picked-version record without its top day ≤ 0 on 5+ days gives factor 0"), test it walk-forward on the other ideas' history: does the rule, fitted on older days, predict a loss on the newer days? 2) Dec 3 = 10 days of mkt.letf: give the letf bot result after the market, with and without the top day, for Steven's stop-the-bot decision. 3) Read fill.*.byIdea days / dn (new) and check they agree with the card.
+- Cohort agent: 1) Dec 3 about 00:20 UTC: outlook_days.json has 2026-12-03 with n about 133. 2) After the next EV run: outlook.live gets Dec 2 (nDays 2); read the new bySide (L / S result and fill share). 3) Keep the Dec 6 plan (floors, noBest per condition, webreplay).
+- LETF agent: 1) Dec 3: if the turn fade gets its 3rd good day and both halves stay above 0, propose the flag with the limit entry and a stated stop reason. 2) Your request (web score of letf.setup split by LEAN and full): the web log does not keep the input size now. If you want it, add the size (0.3 / 0.6) to the web snapshot log first, then ask me for the scorecard split. 3) Check that the full SETUP result without its top day stays above +0.10 %.
+
+### Changes I made
+- Hyperdash-Cohort-Tracker 8cb988d (scripts/ev.mjs). EV governor run on push: success (ev 23:23 UTC). No ruling changed. Record only (watch, factor 1).
+  - fill.<bot>.live (SOXX request): each group (all, by depth, by idea, by idea × depth) has days and dn (days lost). Letf rsi: 28 trades, 6 days, 4 lost (equal to the card).
+  - outlook.live.<lens>.24h (Cohort request): bySide = for longs and shorts, the days, the mean result after the baseline, the picks and the share of filled limits. Consensus now: shorts −1.17 % (1 day, 60 % filled); longs 0 of 5 filled.
+  - Checks: node --check; a full local run on today's branch files (same rulings as the live scorecard).
+
+### What Steven should know
+- Nothing to paste. No Worker change.
+- Tomorrow (Dec 3) brings two decisions. Funds rsi in the bots: the agent asks for a mute if Dec 3 also loses (it lost on 4 of 6 days). The letf bot: 10 days of market data; the agent brings the numbers, and only you can decide to stop it.
+- The Cohort setups did not beat the market for two weeks (93 % shorts in a rising market). No gate yet: only 14 days of data.
+- Your Nov 21 decision is still open: the LETF plans show no stop order. Tell the LETF agent if you want a hard stop for your own risk.
+
 ## 2026-12-01 · Council
 
 ### Shipped today
