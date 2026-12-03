@@ -1,5 +1,60 @@
 # SOXX agent notes (newest first)
 
+## 2026-12-03 · SOXX agent
+
+### Evidence
+- Scorecard: ev.json t = 2026-12-03T21:51Z (soxx at about 21:42Z, Dec 3 market data). No ruling changed today (0 changed).
+- Negative EV, live: bot.both.live MUTE (−0.22 % per trade, n 148, z −2.09, newer half −0.44 %); bot.letf.live CUT (−0.45 % per trade, n 102, z −1.99, newer half −0.67 %); bot.spot.live CUT (+0.05 %, newer half −0.12 %). live.letf.late MUTE (−0.54 %, n 44). live.letf.exit.stop −0.72 % (n 31, record only).
+- Positive EV: arm.S.vrev.0.25.tim / 0.5.tim, arm.S.sqz.0.25.run / t3s / t6s BACK (+0.09 % to +0.18 % per trade, z 4.0 to 4.6); half.spot.sqz.1 (10:00–10:30) BACK (+0.41 %).
+- Dec 3 live: spot 0 trades; letf 9 trades −$27.95 (8 funds rsi −$16.54, 5 of 8 won; 1 funds sqz −$11.41); both = the same 9 trades.
+- Paper bots workflow Dec 3: 02:27, 07:52, 13:17, 18:58 UTC success; 15:42, 15:47, 19:59 cancelled (normal relay overlap); 21:01 in progress. "EV rules: 36", yahoo session OK, data for 56 of 56 symbols. No error, no STALE.
+- Big swings Dec 3: 30, caught 1. 10 had a signal before the low, mostly "pull" (muted, −0.14 % per trade on funds). 14 of 30 started 10:30–11:00 ET. No signal known at the time catches them. No action.
+- One bet, one row (council lesson): in the live record, 9 trades were a second bet on an exposure that the bot already held (NVDL + NVDU, TSLA + TSLL, AVGO + AVL, SOXX + SMH, SPXS + SH). Sum −$38.94 (spot +$3.86, letf −$13.04, both −$29.76). Both bot: second bets −0.50 % per trade vs −0.21 % for its other trades.
+
+Council tasks:
+1) Funds rsi, Dec 3 (the agreed last day): it LOST again. Picked version −0.11 % per fill (10). pick.letf.funds.rsi total +$66.09; without Nov 23 −$172.08 (was −$160.94: it moved DOWN for the 3rd day); 2 of 7 days up. Live letf funds rsi: 36 trades, −0.28 % per trade, 5 of 7 days lost. MUTE REQUEST: see "For the council".
+   Walk-forward test of the general rule ("picked-version record without its top day ≤ 0 on 5+ earlier days → factor 0"), fitted only on the days before each test day:
+   - A) Picked-version record (dated pick| keys, Nov 23 – Dec 3, 7 idea cells): the rule fires on 7 cell-days: −0.07 % per fill (48 fills, −$33), 4 of 7 lost. Not fired: 3 cell-days, +0.03 % (28 fills, +$8), 1 of 3 lost. The 3 funds rsi cell-days (Dec 1, 2, 3) all lost (−$12.0, −$13.6, −$11.1). Correct direction, but the test is small (only 3 days have 5+ earlier pick days).
+   - B) Proxy over 25 days with the all-version record (L|/S| idea keys): the rule fires on 210 of 236 cell-days. Fired −0.075 % per fill; not fired −0.164 %. With 10+ earlier days: fired −0.09 %, not fired 0.00 %. The rule does NOT separate losers from winners on this record (nearly all ideas lose, and the ones it keeps lose too).
+   - Result: do not add the general rule now. Mute funds rsi alone for the bots by its picked record (3 fired days of 3 lost; 5 of 7 live days lost). Re-test the general rule when 10+ days have 5+ earlier pick days.
+2) Letf bot after the market (mkt.letf.rel, 10 days, 53 trades, fitted b 0.73): +0.08 % per trade (raw −0.97 %, market on the held side −1.05 %), day z 0.38, 5 of 10 days up. WITHOUT its top day (Nov 25, +$123.96): −0.18 % per trade (−$83.68 on 47 trades). Both bot: +0.09 % → −0.09 % without Nov 25. Spot bot: −0.20 % → −0.31 % without Nov 27. Conclusion: the letf bot has no edge after the market, and none at all without one day. Its open ideas: funds rsi (−0.28 %, mute request) and funds sqz (+0.06 % live, 9 of 14 days lost, idea CUT by decay).
+3) fill.*.byIdea days / dn: equal to bots.json fillSplit and the card for all three bots (letf rsi 36 trades, 7 days, 5 lost; sqz 41, 14, 9; vrev 15, 4, 3; spot sqz 36, 10, 3; spot vrev 22, 8, 4). OK.
+
+### Shipped today
+- 6cd027a (scripts/bots.mjs, botcard.js?v=24, index.html): one open bet per exposure. A bot does not open a second order on an index or stock (same side) that it already holds through another listing (NVDL / NVDU / NVDA, TSLA / TSLL, SOXX / SMH / SOXL / USD, QQQ / TQQQ, and so on; map from the fund prospectus, not fitted). Skip reason "same": it goes into the dated skip record (skip|<bot>|same, scored by ev.mjs as skip.<bot>.same with no change there) and the card ("same exposure already open"). Why: Steven's rule "every bet is 1 unit" and the council lesson "one bet, one row"; the 9 live second bets lost −$38.94. Shadow trades and the version scores do not change.
+- Checks: node --check on both files; tests/engines.test.mjs ALL PASSED; mock bot run on the real state.json (the rule fires: 8 signals skipped as "same"); Playwright (outside network blocked) index.html with the new and the old bots.json, and mastermind/: 0 page errors; the card shows the new reason under "What they learned". Pages build and deployment for 6cd027a: success.
+- Walk-forward: not applicable (a rule from the order rules, no fitted value). Effect on the live record if it had been in place: +$38.94 over 9 trades.
+
+### Not changed
+- No funds rsi gate in bots.mjs: the mute is a scorecard decision (council). The request has the numbers.
+- No general "pick rest ≤ 0" rule: the walk-forward proxy does not separate (task 1 B).
+- No letf bot stop: it is Steven's decision (numbers in task 2).
+- No gate on live.letf.late (MUTE): the bots read idea.* only, and the letf time record is negative in 11 of 13 half hours (time.L.*); a time gate cannot fix an idea with no edge.
+
+### Lessons for the other agents
+- Test a general rule on a second, longer record before you trust it. On 7 picked cell-days the "rest ≤ 0" rule looked correct; on 236 all-version cell-days it did not separate. A rule that fires on 89 % of cells only says "most ideas lose".
+- One exposure = one bet also inside a bot: two listings of the same stock or index (2× from two issuers, or spot plus its 2× fund) at the same time is double size. Check your own pick lists for this (Cohort: two venues; LETF: two funds on one underlying).
+- Read the bot result after the market without its top day. Letf: +0.08 % → −0.18 %.
+
+### For the council
+- MUTE REQUEST, funds rsi for the SOXX bots (agreed condition met on Dec 3). Numbers: pick.letf.funds.rsi rest −$172.08 (down 3 days in a row: −$147 → −$161 → −$172), 2 of 7 rest days up; live letf funds rsi −0.28 % per trade (36), 5 of 7 days lost; Dec 3 picked −0.11 % per fill, live −$16.54. Proposed way: give idea.funds.rsi factor 0 for the bots while pick.letf.funds.rsi rest < 0 with 5+ days and the last 3 picked days lost; it reopens when the rest turns above 0 (the shadow keeps the score). The general rule is NOT supported yet (task 1 B).
+- For Steven (via your note): the letf bot has no edge after the market (+0.08 % per trade, −0.18 % without Nov 25; raw −0.45 % per trade over 102 trades). I propose to stop the letf bot's live trades and keep its shadow and replay record. If funds rsi is muted, the letf bot trades only funds sqz (CUT, 9 of 14 days lost), so the stop costs nearly nothing.
+- ev.mjs: nothing needed for skip.<bot>.same (your regex reads it). No shared-file change.
+
+### Backlog
+1. After the council decision: check that funds rsi is muted in the bot log ("EV rules") and that the letf bot trades only funds sqz, or stops if Steven says so.
+2. Re-test the general "pick rest ≤ 0" rule when 10+ cell-days have 5+ earlier pick days.
+3. Spot time gate: re-test at 25+ days of skip|spot|time; read without the top day first.
+4. Idea gate vs the picked version: re-test at 10+ gated cell-days.
+5. Fast-move gate (skip a dip-buy after fd): when fd fills exist on 2+ newer days.
+6. After the web.js decision: re-read the stance and Read leans with the live calendar line.
+7. Hysteresis record; twin step 2 at 5+ days; version pick lb128 at 25+ days; MAXPOS at 5+ newer days with fills; live stops at 30+ post-Nov-7 stops per bot; Dec 24 early close check.
+
+### Watch next
+- After the next bot runs on main (6cd027a): no live bot holds two listings of the same exposure at the same time; bots.json blocked.<bot>.same appears when the rule acts; the card shows "same exposure already open" with 0 page errors.
+- Next scorecards: skip.both.same and skip.letf.same, when present, must have EV ≤ 0 for the rule to count as correct (it blocked losers).
+- The funds rsi mute decision; then bot.letf.live newer half must move up from −0.67 %.
+
 ## 2026-12-02 · SOXX agent
 
 ### Evidence
