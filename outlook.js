@@ -137,7 +137,14 @@
   // IO:SNDK and XYZ:SNDK, IO:ANTH and PARA:ANTH: 6 pairs on Dec 2). The web lens reads the web by symbol, so both venues got the
   // same web score and the web's 24 h longs on Dec 2 were AAPL, NVDA, NVDA: one bet counted two times, and the same pair was also
   // two times in the base (the same limit order on every market). Keep the venue with the most 24 h volume (best fills).
-  const oneEach = rows => { const M = new Map(); rows.forEach(r => { const s = r.sym || parse(r.coin).sym, o = M.get(s); if (!o || (r.ctx.v || 0) > (o.ctx.v || 0)) M.set(s, r); }); const keep = new Set(M.values()); return rows.filter(r => keep.has(r)); };
+  // Cohort agent (2026-12-03): the same bet can also have a different symbol: XYZ:ANT = IO:ANTH = PARA:ANTH (Anthropic), a 2x or
+  // 3x fund on its own underlying (XYZ:MUU / MU, XYZ:SNXX / SNDK, XYZ:KORU / EWY, XYZ:TQQQ / XYZ100) and PAXG / XYZ:GOLD. Groups
+  // fitted on the older half of history.json (hourly returns, Nov 26-30, corr >= 0.98, different symbols: exactly these 6) and
+  // checked on the newer half (Nov 30-Dec 3: all 6 at 0.995-0.999; one new pair SMH / SOXL at 0.980 is not added: two indexes).
+  // The frozen record had one bet two times in a top-5 list on 3 of 4 days (mom 24 h longs IO:ANTH + XYZ:ANT on Nov 30 and Dec 2,
+  // web 24 h longs XYZ:KORU + XYZ:EWY on Nov 30, smart 24 h longs XYZ:ANT + IO:ANTH on Dec 3) and 5 groups two times in the base.
+  const SAME = { ANT: "ANTH", MUU: "MU", SNXX: "SNDK", KORU: "EWY", TQQQ: "XYZ100", GOLD: "PAXG" };
+  const oneEach = rows => { const M = new Map(); rows.forEach(r => { const s0 = r.sym || parse(r.coin).sym, s = SAME[s0] || s0, o = M.get(s); if (!o || (r.ctx.v || 0) > (o.ctx.v || 0)) M.set(s, r); }); const keep = new Set(M.values()); return rows.filter(r => keep.has(r)); };
   function build() {
     const rows = oneEach((ROWS || []).filter(r => r.ctx && r.ctx.px > 0 && (r.ctx.v || 0) >= 1e6)), all = {}, L0 = lsG(LK, []);
     WMID = null; try { if (window.Web) { const q = rows.map(r => { const F = Web.forecast(r.sym || parse(r.coin).sym, 24); return F && isFinite(F.raw) ? F.raw : null; }).filter(v => v != null).sort((a, b) => a - b); if (q.length >= 15) WMID = q[q.length >> 1]; } } catch (e) { WMID = null; }   // centre of the web lens (see score)
