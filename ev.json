@@ -1,9 +1,9 @@
 {
- "t": "2026-12-03T21:02:10.922Z",
+ "t": "2026-12-03T21:51:58.263Z",
  "note": "factor 0 = mute, 0.5 = cut, 1.25 = back; a factor acts only where a page or bot reads that item id (SOXX bots: idea.* only; bot.*, half.*, live.*, skip.*, pick.*, twin.* and fast.* are shown, not gates); agents read this file every market day",
  "trackers": {
   "soxx": {
-   "at": 1796331707610,
+   "at": 1796331733103,
    "items": [
     {
      "id": "bot.spot.live",
@@ -32,15 +32,15 @@
      "id": "bot.spot.bt",
      "desc": "Spot only: walk-forward backtest trades (last 60 in the file)",
      "unit": "ret",
-     "n": 43,
-     "ev": -0.00011465116279069775,
-     "z": -0.1330963151585859,
-     "hit": 0.4883720930232558,
-     "older": -0.000823809523809524,
-     "recent": 0.0005622727272727271,
+     "n": 44,
+     "ev": 0.000007272727272727105,
+     "z": 0.007127389265848022,
+     "hit": 0.45454545454545453,
+     "older": -0.0012990909090909095,
+     "recent": 0.0013136363636363638,
      "status": "watch",
      "factor": 1,
-     "why": "negative, weak evidence",
+     "why": "positive, not proven",
      "prev": "watch",
      "changed": false
     },
@@ -247,10 +247,10 @@
     },
     {
      "id": "bot.spot.all",
-     "desc": "Spot only: all trades (live 79, backtest 443)",
+     "desc": "Spot only: all trades (live 79, backtest 450)",
      "unit": "usd",
-     "n": 522,
-     "ev": -0.10689655172413794,
+     "n": 529,
+     "ev": -0.09109640831758035,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -285,12 +285,12 @@
      "id": "bot.letf.bt",
      "desc": "2× and 3× funds only: walk-forward backtest trades (last 60 in the file)",
      "unit": "ret",
-     "n": 31,
-     "ev": -0.0007293548387096772,
-     "z": -0.34640104673144373,
-     "hit": 0.3225806451612903,
-     "older": -0.0011979999999999996,
-     "recent": -0.0002900000000000007,
+     "n": 33,
+     "ev": -0.0006,
+     "z": -0.27208220522800997,
+     "hit": 0.30303030303030304,
+     "older": 0.00023187500000000072,
+     "recent": -0.0013829411764705885,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -492,10 +492,10 @@
     },
     {
      "id": "bot.letf.all",
-     "desc": "2× and 3× funds only: all trades (live 102, backtest 387)",
+     "desc": "2× and 3× funds only: all trades (live 102, backtest 391)",
      "unit": "usd",
-     "n": 489,
-     "ev": -1.1477709611451943,
+     "n": 493,
+     "ev": -1.1242799188640973,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -531,14 +531,14 @@
      "desc": "Spot + 2×/3× funds: walk-forward backtest trades (last 60 in the file)",
      "unit": "ret",
      "n": 36,
-     "ev": 0.0007191666666666668,
-     "z": 0.6471716397702074,
-     "hit": 0.5,
-     "older": 0.0012466666666666665,
-     "recent": 0.00019166666666666637,
+     "ev": -0.00019611111111111126,
+     "z": -0.14040498191396483,
+     "hit": 0.4166666666666667,
+     "older": 0.0007649999999999998,
+     "recent": -0.0011572222222222218,
      "status": "watch",
      "factor": 1,
-     "why": "positive, not proven",
+     "why": "negative, weak evidence",
      "prev": "watch",
      "changed": false
     },
@@ -761,10 +761,10 @@
     },
     {
      "id": "bot.both.all",
-     "desc": "Spot + 2×/3× funds: all trades (live 148, backtest 514)",
+     "desc": "Spot + 2×/3× funds: all trades (live 148, backtest 523)",
      "unit": "usd",
-     "n": 662,
-     "ev": -0.6011329305135952,
+     "n": 671,
+     "ev": -0.5967809239940387,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -776,16 +776,16 @@
      "id": "idea.spot.brk",
      "desc": "Breakout (opening range or day high, with volume) (spot, all 15 versions)",
      "unit": "ret",
-     "n": 5870,
-     "ev": -0.0007907972742759797,
-     "z": -9.68665204453142,
-     "zTrades": -9.68665204453142,
-     "zSig": -2.501082803265081,
+     "n": 6060,
+     "ev": -0.000828655115511551,
+     "z": -10.304396153264438,
+     "zTrades": -10.304396153264438,
+     "zSig": -2.6605836462877956,
      "versions": 15,
      "days": 25,
-     "zDay": -1.6125966519443091,
+     "zDay": -1.612487796953016,
      "older": -0.000672667062021103,
-     "recent": -0.001139283232035515,
+     "recent": -0.0011391465923594015,
      "status": "mute",
      "factor": 0,
      "why": "proven negative EV",
@@ -797,15 +797,15 @@
      "desc": "Trend pull-back to EMA 21 (spot, all 15 versions)",
      "unit": "ret",
      "n": 45000,
-     "ev": -0.00046533333333333344,
-     "z": -16.72870606671857,
-     "zTrades": -16.72870606671857,
-     "zSig": -4.319333333333333,
+     "ev": -0.00037600000000000003,
+     "z": -13.601917511880448,
+     "zTrades": -13.601917511880448,
+     "zSig": -3.5119999999999996,
      "versions": 15,
      "days": 25,
-     "zDay": -2.164628344579518,
+     "zDay": -2.1481051874622072,
      "older": -0.0006107419892440186,
-     "recent": -0.0008837862316819118,
+     "recent": -0.0008761128311702688,
      "status": "mute",
      "factor": 0,
      "why": "proven negative EV",
@@ -816,16 +816,16 @@
      "id": "idea.spot.vrev",
      "desc": "VWAP snap-back from −2σ (spot, all 15 versions)",
      "unit": "ret",
-     "n": 33465,
-     "ev": 0.00035291857164201413,
-     "z": 0.90814095799712,
-     "zTrades": 6.888588152013596,
-     "zSig": 1.7786258127753587,
+     "n": 33760,
+     "ev": 0.0003487796208530806,
+     "z": 0.8062490528459738,
+     "zTrades": 6.806387245053784,
+     "zSig": 1.7574016298621258,
      "versions": 15,
      "days": 24,
-     "zDay": 0.90814095799712,
+     "zDay": 0.8062490528459738,
      "older": 0.00004806245810198138,
-     "recent": 0.0009414183718560281,
+     "recent": 0.0008306187051893614,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -836,16 +836,16 @@
      "id": "idea.spot.rsi",
      "desc": "RSI turn up from 25 (spot, all 15 versions)",
      "unit": "ret",
-     "n": 24355,
-     "ev": -0.00018055265859166496,
-     "z": -5.323892814538771,
-     "zTrades": -5.323892814538771,
-     "zSig": -1.3746232138467995,
+     "n": 24515,
+     "ev": -0.00017733673261268606,
+     "z": -5.272175485545456,
+     "zTrades": -5.272175485545456,
+     "zSig": -1.3612698569200368,
      "versions": 15,
      "days": 25,
-     "zDay": -0.22764624979587228,
+     "zDay": -0.22527027550366827,
      "older": -0.0010873084193931042,
-     "recent": 0.0007882959591318953,
+     "recent": 0.0007905272091318952,
      "status": "mute",
      "factor": 0,
      "why": "proven negative EV",
@@ -856,16 +856,16 @@
      "id": "idea.spot.mom",
      "desc": "Volume burst (ride the move) (spot, all 15 versions)",
      "unit": "ret",
-     "n": 7900,
-     "ev": -0.0007930924050632911,
-     "z": -12.724813935724264,
-     "zTrades": -12.724813935724264,
-     "zSig": -3.2855328304432083,
+     "n": 7990,
+     "ev": -0.000764962453066333,
+     "z": -12.262370285851095,
+     "zTrades": -12.262370285851095,
+     "zSig": -3.1661303934753313,
      "versions": 15,
      "days": 25,
-     "zDay": -1.1844574502223548,
+     "zDay": -1.4986364822210945,
      "older": -0.0009035546087062482,
-     "recent": -0.000672614545918527,
+     "recent": -0.000954288563012544,
      "status": "mute",
      "factor": 0,
      "why": "proven negative EV",
@@ -896,16 +896,16 @@
      "id": "idea.funds.brk",
      "desc": "Breakout (opening range or day high, with volume) (funds, all 15 versions)",
      "unit": "ret",
-     "n": 7400,
-     "ev": -0.0031107972972972977,
-     "z": -17.60950574725094,
-     "zTrades": -17.60950574725094,
-     "zSig": -4.546754832936445,
+     "n": 7455,
+     "ev": -0.0031817317236753854,
+     "z": -18.105520336131104,
+     "zTrades": -18.105520336131104,
+     "zSig": -4.674825249083698,
      "versions": 15,
      "days": 25,
-     "zDay": -2.5682066028129724,
+     "zDay": -2.6546662354661525,
      "older": -0.0020080433966027387,
-     "recent": -0.004665083458285087,
+     "recent": -0.005120068173569803,
      "status": "mute",
      "factor": 0,
      "why": "proven negative EV",
@@ -917,15 +917,15 @@
      "desc": "Trend pull-back to EMA 21 (funds, all 15 versions)",
      "unit": "ret",
      "n": 45000,
-     "ev": -0.0013360000000000002,
-     "z": -20.539721679386666,
-     "zTrades": -20.539721679386666,
-     "zSig": -5.303333333333333,
+     "ev": -0.0013526666666666665,
+     "z": -20.919274047314996,
+     "zTrades": -20.919274047314996,
+     "zSig": -5.4013333333333335,
      "versions": 15,
      "days": 25,
-     "zDay": -4.222679908805146,
+     "zDay": -4.23518215267596,
      "older": -0.0009168136496862268,
-     "recent": -0.00171167036190068,
+     "recent": -0.0017212541625507187,
      "status": "mute",
      "factor": 0,
      "why": "proven negative EV",
@@ -936,16 +936,16 @@
      "id": "idea.funds.vrev",
      "desc": "VWAP snap-back from −2σ (funds, all 15 versions)",
      "unit": "ret",
-     "n": 25340,
-     "ev": -0.0012147715074980266,
-     "z": -12.391738904288271,
-     "zTrades": -12.391738904288271,
-     "zSig": -3.1995332271239345,
+     "n": 25735,
+     "ev": -0.0011797318826500876,
+     "z": -12.167182536857686,
+     "zTrades": -12.167182536857686,
+     "zSig": -3.1415530223677015,
      "versions": 15,
      "days": 24,
-     "zDay": 0.6270952178584474,
+     "zDay": 0.6041505203681192,
      "older": -0.0007406848530201446,
-     "recent": 0.0022338492984908392,
+     "recent": 0.0021784151629488276,
      "status": "mute",
      "factor": 0,
      "why": "proven negative EV",
@@ -956,16 +956,16 @@
      "id": "idea.funds.rsi",
      "desc": "RSI turn up from 25 (funds, all 15 versions)",
      "unit": "ret",
-     "n": 17275,
-     "ev": -0.000054409840810419655,
-     "z": -0.7840116902910529,
-     "zTrades": -0.7840116902910529,
-     "zSig": -0.202430947981945,
+     "n": 17540,
+     "ev": -0.00004708152793614596,
+     "z": -0.6880511318622237,
+     "zTrades": -0.6880511318622237,
+     "zSig": -0.17765403833610371,
      "versions": 15,
      "days": 25,
-     "zDay": 0.31158792429843185,
+     "zDay": 0.3129359625635577,
      "older": -0.0012285748426738008,
-     "recent": 0.0018139820923299308,
+     "recent": 0.0018169224285660218,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -976,16 +976,16 @@
      "id": "idea.funds.mom",
      "desc": "Volume burst (ride the move) (funds, all 15 versions)",
      "unit": "ret",
-     "n": 8675,
-     "ev": -0.003745170028818444,
-     "z": -27.77998263933681,
-     "zTrades": -27.77998263933681,
-     "zSig": -7.172760674672175,
+     "n": 8745,
+     "ev": -0.0037541292166952548,
+     "z": -28.055335841802027,
+     "zTrades": -28.055335841802027,
+     "zSig": -7.243856565837019,
      "versions": 15,
      "days": 25,
-     "zDay": -1.8474922147071884,
+     "zDay": -2.0065861569244117,
      "older": -0.0017635226620104445,
-     "recent": -0.0026662925999158954,
+     "recent": -0.003038392746436042,
      "status": "mute",
      "factor": 0,
      "why": "proven negative EV",
@@ -996,16 +996,16 @@
      "id": "idea.funds.sqz",
      "desc": "Squeeze break (funds, all 15 versions)",
      "unit": "ret",
-     "n": 4780,
-     "ev": 0.0010031087866108788,
-     "z": 0.4428839146363819,
-     "zTrades": 5.98045232915747,
-     "zSig": 1.5441461515742825,
+     "n": 4805,
+     "ev": 0.0009512486992715919,
+     "z": 0.4335303653303757,
+     "zTrades": 5.704995823456152,
+     "zSig": 1.4730235876285698,
      "versions": 15,
      "days": 22,
-     "zDay": 0.4428839146363819,
+     "zDay": 0.4335303653303757,
      "older": 0.005351516028705479,
-     "recent": -0.0028638333904227086,
+     "recent": -0.0029128733904227088,
      "status": "cut",
      "factor": 0.5,
      "why": "decay: the recent half lost",
@@ -1030,14 +1030,14 @@
     },
     {
      "id": "half.spot.vrev.1",
-     "desc": "spot vrev: trades started 10:00–10:30 ET (dated record, all versions, z over 17 days)",
+     "desc": "spot vrev: trades started 10:00–10:30 ET (dated record, all versions, z over 16 days)",
      "unit": "ret",
-     "n": 2035,
-     "ev": -0.004176802948402949,
-     "z": -0.6189804724009735,
-     "days": 17,
+     "n": 2030,
+     "ev": -0.004190932019704434,
+     "z": -0.691239177100031,
+     "days": 16,
      "older": 0.0009922170483193278,
-     "recent": -0.0024312083468632185,
+     "recent": -0.002930059390221121,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -1064,12 +1064,12 @@
      "id": "half.spot.vrev.3",
      "desc": "spot vrev: trades started 11:00–11:30 ET (dated record, all versions, z over 15 days)",
      "unit": "ret",
-     "n": 865,
-     "ev": -0.000431642774566474,
-     "z": 0.07893925681264796,
+     "n": 850,
+     "ev": -0.0005112435294117647,
+     "z": -0.01771736784163431,
      "days": 15,
      "older": 0.000804924531066808,
-     "recent": -0.0005879257986111114,
+     "recent": -0.0007304153819444447,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -1128,12 +1128,12 @@
      "id": "half.spot.vrev.7",
      "desc": "spot vrev: trades started 1:00–1:30 ET (dated record, all versions, z over 10 days)",
      "unit": "ret",
-     "n": 1080,
-     "ev": -0.0010952722222222222,
-     "z": -0.05577790257664621,
+     "n": 1110,
+     "ev": -0.001275190990990991,
+     "z": -0.18228436990847305,
      "days": 10,
      "older": 0.0012393961800068706,
-     "recent": -0.00133477243014763,
+     "recent": -0.0015776353178481649,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -1144,12 +1144,12 @@
      "id": "half.spot.vrev.8",
      "desc": "spot vrev: trades started 1:30–2:00 ET (dated record, all versions, z over 9 days)",
      "unit": "ret",
-     "n": 1845,
-     "ev": -0.0005254428184281843,
-     "z": 0.910504437688296,
+     "n": 1880,
+     "ev": -0.0005375329787234043,
+     "z": 0.8360445623142804,
      "days": 9,
      "older": -0.0009848310676494913,
-     "recent": 0.003065996721611722,
+     "recent": 0.0028485398936547324,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -1177,16 +1177,16 @@
      "desc": "spot vrev: trades started 2:30–3:00 ET (dated record, all versions, z over 9 days)",
      "unit": "ret",
      "n": 3670,
-     "ev": 0.000152657765667575,
-     "z": 0.4976929911115841,
+     "ev": 0.00015265640326975484,
+     "z": 0.4976414990328699,
      "days": 9,
      "older": 0.0008756775870256006,
-     "recent": 0.0001076265011820331,
+     "recent": 0.00010752650118203317,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
-     "prev": "cut",
-     "changed": true
+     "prev": "watch",
+     "changed": false
     },
     {
      "id": "half.spot.vrev.11",
@@ -1329,8 +1329,8 @@
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
-     "prev": "cut",
-     "changed": true
+     "prev": "watch",
+     "changed": false
     },
     {
      "id": "half.funds.sqz.3",
@@ -1379,6 +1379,20 @@
      "why": "negative, weak evidence",
      "prev": "watch",
      "changed": false
+    },
+    {
+     "id": "half.funds.sqz.6",
+     "desc": "funds sqz: trades started 12:30–1:00 ET (dated record, all versions, z over 4 days)",
+     "unit": "ret",
+     "n": 180,
+     "ev": -0.0014309555555555556,
+     "z": -1.7342082994248162,
+     "days": 4,
+     "older": -0.00030941759259259255,
+     "recent": -0.0121012,
+     "status": "cut",
+     "factor": 0.5,
+     "why": "negative EV, not yet proven"
     },
     {
      "id": "half.funds.sqz.7",
@@ -1433,11 +1447,11 @@
      "desc": "spot brk (idea muted): trades started 9:30–10:00 ET (dated record, all versions, z over 12 days) — shadow, watch only",
      "unit": "ret",
      "n": 220,
-     "ev": 0.0013930772727272726,
-     "z": 0.08203017607348276,
+     "ev": 0.0013869181818181814,
+     "z": 0.08053593056509492,
      "days": 12,
      "older": 0.004765880555555556,
-     "recent": -0.004271693333333334,
+     "recent": -0.0042807266666666675,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -1469,11 +1483,11 @@
      "desc": "spot pull (idea muted): trades started 1:00–1:30 ET (dated record, all versions, z over 24 days) — shadow, watch only",
      "unit": "ret",
      "n": 5595,
-     "ev": 0.000808175871313673,
-     "z": -0.09233406623495881,
+     "ev": 0.0008071882037533512,
+     "z": -0.09557349731800724,
      "days": 24,
      "older": -0.0002274362931893372,
-     "recent": 0.00009709779527768267,
+     "recent": 0.00009249279527768265,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -1541,11 +1555,11 @@
      "desc": "spot rsi (idea muted): trades started 12:30–1:00 ET (dated record, all versions, z over 13 days) — shadow, watch only",
      "unit": "ret",
      "n": 955,
-     "ev": 0.0008420041884816754,
-     "z": 1.627475440684403,
+     "ev": 0.0008501424083769633,
+     "z": 1.6255980033400306,
      "days": 13,
      "older": 0.00001658595581883249,
-     "recent": 0.0022468696663171203,
+     "recent": 0.0023578982377456914,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -1591,47 +1605,15 @@
      "changed": false
     },
     {
-     "id": "half.spot.mom.1",
-     "desc": "spot mom (idea muted): trades started 10:00–10:30 ET (dated record, all versions, z over 9 days) — shadow, watch only",
-     "unit": "ret",
-     "n": 250,
-     "ev": 0.0004414360000000001,
-     "z": 0.2291118894203246,
-     "days": 9,
-     "older": -0.0008079696428571429,
-     "recent": 0.001456773333333333,
-     "shadow": true,
-     "status": "watch",
-     "factor": 1,
-     "why": "shadow of a muted idea (would be watch): watch only",
-     "ruling": "watch"
-    },
-    {
-     "id": "half.spot.mom.2",
-     "desc": "spot mom (idea muted): trades started 10:30–11:00 ET (dated record, all versions, z over 18 days) — shadow, watch only",
-     "unit": "ret",
-     "n": 725,
-     "ev": 0.0004477544827586207,
-     "z": -0.6509342026212203,
-     "days": 18,
-     "older": -0.0024193377344877347,
-     "recent": 0.0010393844662309369,
-     "shadow": true,
-     "status": "watch",
-     "factor": 1,
-     "why": "shadow of a muted idea (would be watch): watch only",
-     "ruling": "watch"
-    },
-    {
      "id": "half.spot.mom.7",
-     "desc": "spot mom (idea muted): trades started 1:00–1:30 ET (dated record, all versions, z over 5 days) — shadow, watch only",
+     "desc": "spot mom (idea muted): trades started 1:00–1:30 ET (dated record, all versions, z over 4 days) — shadow, watch only",
      "unit": "ret",
-     "n": 125,
-     "ev": 0.001874816,
-     "z": -0.17141634177951617,
-     "days": 5,
+     "n": 115,
+     "ev": 0.0022016260869565218,
+     "z": 0.04148187595366074,
+     "days": 4,
      "older": -0.0020608166666666664,
-     "recent": 0.0008690272727272726,
+     "recent": 0.002245290909090909,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -1716,12 +1698,12 @@
      "id": "half.funds.pull.1",
      "desc": "funds pull (idea muted): trades started 10:00–10:30 ET (dated record, all versions, z over 25 days) — shadow, watch only",
      "unit": "ret",
-     "n": 3210,
-     "ev": 0.0008591451713395642,
-     "z": 1.3867420401317359,
+     "n": 3185,
+     "ev": 0.0005609007849293568,
+     "z": 1.3051674698847868,
      "days": 25,
      "older": 0.006720682089532078,
-     "recent": -0.0008190099050731189,
+     "recent": -0.0011301441552221945,
      "shadow": true,
      "newDays": {
       "2026-11-12": {
@@ -1781,8 +1763,8 @@
        "m": 0.00286
       },
       "2026-12-03": {
-       "n": 240,
-       "m": 0.00407
+       "n": 215,
+       "m": 0.00003
       }
      },
      "status": "watch",
@@ -1796,12 +1778,12 @@
      "id": "half.funds.pull.7",
      "desc": "funds pull (idea muted): trades started 1:00–1:30 ET (dated record, all versions, z over 24 days) — shadow, watch only",
      "unit": "ret",
-     "n": 3240,
-     "ev": 0.00016671604938271612,
-     "z": 0.5963455908829012,
+     "n": 3235,
+     "ev": 0.00017988562596599696,
+     "z": 0.609644634538154,
      "days": 24,
      "older": 0.0002618912994624755,
-     "recent": 0.0015188952559535833,
+     "recent": 0.0015568200178583454,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -1833,11 +1815,11 @@
      "desc": "funds vrev (idea muted): trades started 10:30–11:00 ET (dated record, all versions, z over 20 days) — shadow, watch only",
      "unit": "ret",
      "n": 2400,
-     "ev": 0.005155878750000001,
-     "z": 0.24361665601769872,
+     "ev": 0.005155660000000001,
+     "z": 0.2433113129350648,
      "days": 20,
      "older": -0.0031986033755387554,
-     "recent": 0.004630163235772358,
+     "recent": 0.004628413235772358,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -1850,12 +1832,12 @@
      "id": "half.funds.vrev.3",
      "desc": "funds vrev (idea muted): trades started 11:00–11:30 ET (dated record, all versions, z over 12 days) — shadow, watch only",
      "unit": "ret",
-     "n": 610,
-     "ev": 0.0056640754098360654,
-     "z": 3.029790001061301,
+     "n": 580,
+     "ev": 0.005432975862068965,
+     "z": 2.9845624571056093,
      "days": 12,
      "older": 0.005700043518518518,
-     "recent": 0.004886266452991453,
+     "recent": 0.004700020156695157,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -1940,12 +1922,12 @@
      "id": "half.funds.rsi.3",
      "desc": "funds rsi (idea muted): trades started 11:00–11:30 ET (dated record, all versions, z over 9 days) — shadow, watch only",
      "unit": "ret",
-     "n": 455,
-     "ev": 0.004978417582417583,
-     "z": 2.4741100189442937,
+     "n": 465,
+     "ev": 0.00499323870967742,
+     "z": 2.4934671170753933,
      "days": 9,
      "older": 0.007146036805555556,
-     "recent": 0.004616934631578947,
+     "recent": 0.004681554631578947,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -1995,11 +1977,11 @@
      "desc": "funds rsi (idea muted): trades started 12:30–1:00 ET (dated record, all versions, z over 18 days) — shadow, watch only",
      "unit": "ret",
      "n": 785,
-     "ev": 0.003213378343949045,
-     "z": 1.1688249947763028,
+     "ev": 0.0032168878980891723,
+     "z": 1.171394937369559,
      "days": 18,
      "older": 0.00031103256726812287,
-     "recent": 0.0060093520982976165,
+     "recent": 0.006024657653853172,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -2012,12 +1994,12 @@
      "id": "half.funds.rsi.8",
      "desc": "funds rsi (idea muted): trades started 1:30–2:00 ET (dated record, all versions, z over 12 days) — shadow, watch only",
      "unit": "ret",
-     "n": 385,
-     "ev": 0.0017436961038961036,
-     "z": 1.0473928249815014,
+     "n": 375,
+     "ev": 0.001655648,
+     "z": 1.0627395184428323,
      "days": 12,
      "older": 0.0004949700427350428,
-     "recent": 0.0029802686111111113,
+     "recent": 0.0030506950000000004,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -2030,12 +2012,12 @@
      "id": "half.funds.rsi.10",
      "desc": "funds rsi (idea muted): trades started 2:30–3:00 ET (dated record, all versions, z over 16 days) — shadow, watch only",
      "unit": "ret",
-     "n": 573,
-     "ev": 0.0023226230366492147,
-     "z": 1.6446690394207746,
+     "n": 583,
+     "ev": 0.002295229845626072,
+     "z": 1.6787079255084087,
      "days": 16,
      "older": 0.0049878030357142856,
-     "recent": -0.00043235650183150187,
+     "recent": -0.00035238983516483523,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -2049,11 +2031,11 @@
      "desc": "funds rsi (idea muted): trades started 3:00–3:30 ET (dated record, all versions, z over 14 days) — shadow, watch only",
      "unit": "ret",
      "n": 650,
-     "ev": 0.0009685230769230771,
-     "z": 1.1746446105302786,
+     "ev": 0.0009341938461538463,
+     "z": 1.1377814336898973,
      "days": 14,
      "older": 0.0011700721995464853,
-     "recent": 0.002611830461394814,
+     "recent": 0.002484321889966243,
      "shadow": true,
      "status": "watch",
      "factor": 1,
@@ -2575,8 +2557,8 @@
      "status": "mute",
      "factor": 0,
      "why": "proven negative EV",
-     "prev": "cut",
-     "changed": true
+     "prev": "mute",
+     "changed": false
     },
     {
      "id": "live.letf.pick",
@@ -2673,8 +2655,8 @@
      "status": "cut",
      "factor": 0.5,
      "why": "decay: the recent half lost",
-     "prev": "watch",
-     "changed": true
+     "prev": "cut",
+     "changed": false
     },
     {
      "id": "live.both.3",
@@ -2749,8 +2731,8 @@
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
-     "prev": "watch",
-     "changed": true
+     "prev": "cut",
+     "changed": false
     },
     {
      "id": "live.both.7",
@@ -2844,8 +2826,8 @@
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
-     "prev": "cut",
-     "changed": true
+     "prev": "watch",
+     "changed": false
     },
     {
      "id": "live.both.early",
@@ -2864,8 +2846,8 @@
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
-     "prev": "cut",
-     "changed": true
+     "prev": "watch",
+     "changed": false
     },
     {
      "id": "live.both.late",
@@ -2884,8 +2866,8 @@
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
-     "prev": "watch",
-     "changed": true
+     "prev": "cut",
+     "changed": false
     },
     {
      "id": "live.both.pick",
@@ -3344,9 +3326,9 @@
      "id": "arm.S.vrev.0.25.tim",
      "desc": "best version: spot vrev, limit 0.25 ATR, tim",
      "unit": "ret",
-     "n": 2765,
+     "n": 2788,
      "ev": 0.00088,
-     "z": 4.65,
+     "z": 4.64,
      "status": "back",
      "factor": 1.25,
      "why": "proven positive EV",
@@ -3357,9 +3339,9 @@
      "id": "arm.S.vrev.0.5.tim",
      "desc": "best version: spot vrev, limit 0.5 ATR, tim",
      "unit": "ret",
-     "n": 2320,
+     "n": 2342,
      "ev": 0.00096,
-     "z": 4.54,
+     "z": 4.57,
      "status": "back",
      "factor": 1.25,
      "why": "proven positive EV",
@@ -3410,7 +3392,7 @@
      "desc": "spot trades started 9:30–10:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00403,
+     "ev": -0.0039,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3423,7 +3405,7 @@
      "desc": "spot trades started 10:00–10:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.0007,
+     "ev": -0.00019,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3436,7 +3418,7 @@
      "desc": "spot trades started 10:30–11:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": 0.00243,
+     "ev": 0.003,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3449,7 +3431,7 @@
      "desc": "spot trades started 11:00–11:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00088,
+     "ev": -0.00086,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3462,7 +3444,7 @@
      "desc": "spot trades started 11:30–12:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": 0.00063,
+     "ev": 0.0004,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3475,7 +3457,7 @@
      "desc": "spot trades started 12:00–12:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": 0.00188,
+     "ev": 0.00166,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3488,7 +3470,7 @@
      "desc": "spot trades started 12:30–1:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00048,
+     "ev": -0.00061,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3501,7 +3483,7 @@
      "desc": "spot trades started 1:00–1:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": 0.00061,
+     "ev": 0.00029,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3514,7 +3496,7 @@
      "desc": "spot trades started 1:30–2:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": 0.00075,
+     "ev": 0.00069,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3527,7 +3509,7 @@
      "desc": "spot trades started 2:00–2:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00117,
+     "ev": -0.00119,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3540,7 +3522,7 @@
      "desc": "spot trades started 2:30–3:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00113,
+     "ev": -0.00083,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3553,7 +3535,7 @@
      "desc": "spot trades started 3:00–3:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.0007,
+     "ev": -0.0005,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3565,8 +3547,8 @@
      "id": "time.S.12",
      "desc": "spot trades started 3:30–4:00 ET",
      "unit": "ret",
-     "n": 990,
-     "ev": -0.00198,
+     "n": 1055,
+     "ev": -0.00195,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3579,7 +3561,7 @@
      "desc": "funds trades started 9:30–10:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00456,
+     "ev": -0.00466,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3592,7 +3574,7 @@
      "desc": "funds trades started 10:00–10:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00354,
+     "ev": -0.00305,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3605,7 +3587,7 @@
      "desc": "funds trades started 10:30–11:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": 0.00215,
+     "ev": 0.00168,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3618,7 +3600,7 @@
      "desc": "funds trades started 11:00–11:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00073,
+     "ev": -0.00048,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3631,7 +3613,7 @@
      "desc": "funds trades started 11:30–12:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": 0.00011,
+     "ev": 0.00002,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3644,7 +3626,7 @@
      "desc": "funds trades started 12:00–12:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00228,
+     "ev": -0.00235,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3657,7 +3639,7 @@
      "desc": "funds trades started 12:30–1:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00144,
+     "ev": -0.00155,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3670,7 +3652,7 @@
      "desc": "funds trades started 1:00–1:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00377,
+     "ev": -0.00422,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3683,7 +3665,7 @@
      "desc": "funds trades started 1:30–2:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00254,
+     "ev": -0.00226,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3696,7 +3678,7 @@
      "desc": "funds trades started 2:00–2:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00219,
+     "ev": -0.00205,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3709,7 +3691,7 @@
      "desc": "funds trades started 2:30–3:00 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00195,
+     "ev": -0.00187,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3722,7 +3704,7 @@
      "desc": "funds trades started 3:00–3:30 ET",
      "unit": "ret",
      "n": 3000,
-     "ev": -0.00015,
+     "ev": -0.00009,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3734,8 +3716,8 @@
      "id": "time.L.12",
      "desc": "funds trades started 3:30–4:00 ET",
      "unit": "ret",
-     "n": 532,
-     "ev": -0.01076,
+     "n": 540,
+     "ev": -0.01071,
      "z": null,
      "status": "watch",
      "factor": 1,
@@ -3747,14 +3729,14 @@
      "id": "skip.both.full",
      "desc": "Spot + 2×/3× funds: shadow fills BLOCKED by the \"full\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 158,
-     "ev": 0.004958436708860758,
-     "z": -0.7512778669421374,
-     "zTrades": 4.074322642360769,
-     "hit": 0.6012658227848101,
+     "n": 156,
+     "ev": 0.005174858974358973,
+     "z": 0.3586549627444811,
+     "zTrades": 4.196464103393573,
+     "hit": 0.6025641025641025,
      "days": 10,
      "older": -0.002275517380952381,
-     "recent": -0.00020358333333333334,
+     "recent": 0.0043266166666666665,
      "src": "dated.json",
      "from": "2026-11-19",
      "status": "watch",
@@ -3808,9 +3790,9 @@
        "usd": -7.29
       },
       "2026-12-03": {
-       "n": 3,
-       "m": -0.0006,
-       "usd": -1.79
+       "n": 1,
+       "m": 0.02205,
+       "usd": 22.05
       }
      },
      "topDay": {
@@ -3820,11 +3802,11 @@
       "usd": 972.42
      },
      "rest": {
-      "n": 53,
-      "m": -0.00357,
-      "usd": -188.99,
+      "n": 51,
+      "m": -0.00324,
+      "usd": -165.15,
       "days": 9,
-      "up": 3
+      "up": 4
      },
      "prev": "watch",
      "changed": false
@@ -3879,20 +3861,20 @@
      "id": "skip.both.muted",
      "desc": "Spot + 2×/3× funds: shadow fills BLOCKED by the \"muted\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 566,
-     "ev": 0.008027851590106007,
-     "z": 1.8288715615919047,
-     "zTrades": 12.025408271587352,
-     "hit": 0.7632508833922261,
+     "n": 567,
+     "ev": 0.00811515873015873,
+     "z": 2.028080622187545,
+     "zTrades": 12.175373052544813,
+     "hit": 0.7654320987654321,
      "days": 13,
      "older": 0.005340763317213788,
-     "recent": 0.00033054063886424134,
+     "recent": 0.0008391781388642413,
      "src": "dated.json",
      "from": "2026-11-16",
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be watch)",
-     "ruling": "watch",
+     "why": "record only (would be back)",
+     "ruling": "back",
      "perDay": {
       "2026-11-16": {
        "n": 16,
@@ -3955,9 +3937,9 @@
        "usd": 50.63
       },
       "2026-12-03": {
-       "n": 15,
-       "m": 0.00056,
-       "usd": 8.45
+       "n": 16,
+       "m": 0.00412,
+       "usd": 65.98
       }
      },
      "topDay": {
@@ -3967,9 +3949,9 @@
       "usd": 3162.37
      },
      "rest": {
-      "n": 327,
-      "m": 0.00422,
-      "usd": 1381.39,
+      "n": 328,
+      "m": 0.00439,
+      "usd": 1438.92,
       "days": 12,
       "up": 8
      },
@@ -4036,14 +4018,14 @@
      "id": "skip.both.muted.rsi",
      "desc": "Spot + 2×/3× funds: shadow fills BLOCKED by the \"muted.rsi\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 133,
-     "ev": 0.004740706766917293,
-     "z": 0.7321040548550745,
-     "zTrades": 6.473337270333736,
-     "hit": 0.7593984962406015,
+     "n": 131,
+     "ev": 0.004930152671755725,
+     "z": 0.8595879570092227,
+     "zTrades": 6.75598890330695,
+     "hit": 0.7709923664122137,
      "days": 8,
      "older": 0.0014639193181818183,
-     "recent": 0.0006264999999999999,
+     "recent": 0.0009828181818181817,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -4087,9 +4069,9 @@
        "usd": -8.3
       },
       "2026-12-03": {
-       "n": 13,
-       "m": 0.00017,
-       "usd": 2.22
+       "n": 11,
+       "m": 0.0016,
+       "usd": 17.56
       }
      },
      "topDay": {
@@ -4099,9 +4081,9 @@
       "usd": 556.99
      },
      "rest": {
-      "n": 67,
-      "m": 0.0011,
-      "usd": 73.52,
+      "n": 65,
+      "m": 0.00137,
+      "usd": 88.86,
       "days": 7,
       "up": 3
      },
@@ -4112,14 +4094,14 @@
      "id": "skip.both.muted.vrev",
      "desc": "Spot + 2×/3× funds: shadow fills BLOCKED by the \"muted.vrev\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 16,
-     "ev": 0.003299125,
-     "z": 1.4445857121761043,
-     "zTrades": 0.6486978310810784,
-     "hit": 0.25,
+     "n": 19,
+     "ev": 0.004999,
+     "z": 1.6226478771242654,
+     "zTrades": 1.1068257609554515,
+     "hit": 0.3157894736842105,
      "days": 4,
      "older": 0.011269022727272728,
-     "recent": 0.03102725,
+     "recent": 0.0343121,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -4143,9 +4125,9 @@
        "usd": 58.94
       },
       "2026-12-03": {
-       "n": 2,
-       "m": 0.00312,
-       "usd": 6.23
+       "n": 5,
+       "m": 0.00969,
+       "usd": 48.43
       }
      },
      "topDay": {
@@ -4155,9 +4137,9 @@
       "usd": 58.94
      },
      "rest": {
-      "n": 15,
-      "m": -0.00041,
-      "usd": -6.15,
+      "n": 18,
+      "m": 0.002,
+      "usd": 36.04,
       "days": 3,
       "up": 2
      },
@@ -4194,14 +4176,14 @@
      "id": "skip.both.time",
      "desc": "Spot + 2×/3× funds: shadow fills BLOCKED by the \"time\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 144,
-     "ev": 0.004195798611111111,
-     "z": 0.6601663870865202,
-     "zTrades": 3.1320217756031252,
-     "hit": 0.6319444444444444,
+     "n": 145,
+     "ev": 0.0037285655172413796,
+     "z": 0.3251524906233944,
+     "zTrades": 2.7236515298326465,
+     "hit": 0.6,
      "days": 12,
      "older": -0.0011263689514189514,
-     "recent": 0.003357802083333333,
+     "recent": 0.0022675298611111107,
      "src": "dated.json",
      "from": "2026-11-16",
      "status": "watch",
@@ -4265,9 +4247,9 @@
        "usd": 3.91
       },
       "2026-12-03": {
-       "n": 9,
-       "m": 0.00186,
-       "usd": 16.77
+       "n": 10,
+       "m": -0.00468,
+       "usd": -46.78
       }
      },
      "topDay": {
@@ -4277,11 +4259,11 @@
       "usd": 457.12
      },
      "rest": {
-      "n": 89,
-      "m": 0.00165,
-      "usd": 147.08,
+      "n": 90,
+      "m": 0.00093,
+      "usd": 83.52,
       "days": 11,
-      "up": 6
+      "up": 5
      },
      "prev": "watch",
      "changed": false
@@ -4290,14 +4272,14 @@
      "id": "skip.letf.full",
      "desc": "2× and 3× funds only: shadow fills BLOCKED by the \"full\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 57,
-     "ev": 0.01035761403508772,
-     "z": 1.0795216710268818,
-     "zTrades": 4.303645055480405,
-     "hit": 0.6842105263157895,
-     "days": 8,
-     "older": 0.0051497257996633,
-     "recent": 0.00277475,
+     "n": 54,
+     "ev": 0.010966203703703704,
+     "z": 1.1061277790102102,
+     "zTrades": 4.379309287590877,
+     "hit": 0.6851851851851852,
+     "days": 7,
+     "older": 0.00980559736251403,
+     "recent": 0.0007195277777777779,
      "src": "dated.json",
      "from": "2026-11-19",
      "status": "watch",
@@ -4339,11 +4321,6 @@
        "n": 1,
        "m": 0.00069,
        "usd": 0.69
-      },
-      "2026-12-03": {
-       "n": 3,
-       "m": -0.0006,
-       "usd": -1.79
       }
      },
      "topDay": {
@@ -4353,10 +4330,10 @@
       "usd": 676.91
      },
      "rest": {
-      "n": 30,
-      "m": -0.00288,
-      "usd": -86.53,
-      "days": 7,
+      "n": 27,
+      "m": -0.00314,
+      "usd": -84.74,
+      "days": 6,
       "up": 4
      },
      "prev": "watch",
@@ -4412,14 +4389,14 @@
      "id": "skip.letf.muted",
      "desc": "2× and 3× funds only: shadow fills BLOCKED by the \"muted\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 191,
-     "ev": 0.013004015706806286,
-     "z": 2.0643218750098833,
-     "zTrades": 7.653112248274852,
-     "hit": 0.7643979057591623,
+     "n": 192,
+     "ev": 0.012918677083333337,
+     "z": 2.0118235947734,
+     "zTrades": 7.633043228184017,
+     "hit": 0.7604166666666666,
      "days": 10,
      "older": 0.009805246395922918,
-     "recent": 0.01362453409090909,
+     "recent": 0.013191434090909093,
      "src": "dated.json",
      "from": "2026-11-16",
      "status": "watch",
@@ -4473,9 +4450,9 @@
        "usd": 58.94
       },
       "2026-12-03": {
-       "n": 2,
-       "m": 0.00312,
-       "usd": 6.23
+       "n": 3,
+       "m": 0.00095,
+       "usd": 2.85
       }
      },
      "topDay": {
@@ -4485,9 +4462,9 @@
       "usd": 1783.05
      },
      "rest": {
-      "n": 99,
-      "m": 0.00708,
-      "usd": 700.72,
+      "n": 100,
+      "m": 0.00697,
+      "usd": 697.34,
       "days": 9,
       "up": 8
      },
@@ -4549,14 +4526,14 @@
      "id": "skip.letf.muted.vrev",
      "desc": "2× and 3× funds only: shadow fills BLOCKED by the \"muted.vrev\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 16,
-     "ev": 0.003299125,
-     "z": 1.4445857121761043,
-     "zTrades": 0.6486978310810784,
-     "hit": 0.25,
+     "n": 17,
+     "ev": 0.002906176470588235,
+     "z": 1.3857882417217862,
+     "zTrades": 0.6062442781515014,
+     "hit": 0.23529411764705882,
      "days": 4,
      "older": 0.011269022727272728,
-     "recent": 0.03102725,
+     "recent": 0.0299445,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -4580,9 +4557,9 @@
        "usd": 58.94
       },
       "2026-12-03": {
-       "n": 2,
-       "m": 0.00312,
-       "usd": 6.23
+       "n": 3,
+       "m": 0.00095,
+       "usd": 2.85
       }
      },
      "topDay": {
@@ -4592,9 +4569,9 @@
       "usd": 58.94
      },
      "rest": {
-      "n": 15,
-      "m": -0.00041,
-      "usd": -6.15,
+      "n": 16,
+      "m": -0.0006,
+      "usd": -9.53,
       "days": 3,
       "up": 2
      },
@@ -4631,14 +4608,14 @@
      "id": "skip.letf.time",
      "desc": "2× and 3× funds only: shadow fills BLOCKED by the \"time\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 25,
-     "ev": 0.0009496000000000004,
-     "z": -0.4569551430421653,
-     "zTrades": 0.20882238458603114,
-     "hit": 0.32,
-     "days": 8,
+     "n": 33,
+     "ev": -0.0006562121212121208,
+     "z": -0.712830609359341,
+     "zTrades": -0.17745518973953683,
+     "hit": 0.30303030303030304,
+     "days": 9,
      "older": -0.0024942019230769223,
-     "recent": 0.000054958333333333075,
+     "recent": -0.0010909083333333334,
      "src": "dated.json",
      "from": "2026-11-16",
      "status": "watch",
@@ -4685,20 +4662,25 @@
        "n": 1,
        "m": 0.00626,
        "usd": 6.26
+      },
+      "2026-12-03": {
+       "n": 8,
+       "m": -0.00567,
+       "usd": -45.39
       }
      },
      "topDay": {
-      "d": "2026-11-20",
-      "n": 13,
-      "m": 0.00358,
-      "usd": 46.52
+      "d": "2026-12-03",
+      "n": 8,
+      "m": -0.00567,
+      "usd": -45.39
      },
      "rest": {
-      "n": 12,
-      "m": -0.0019,
-      "usd": -22.78,
-      "days": 7,
-      "up": 3
+      "n": 25,
+      "m": 0.00095,
+      "usd": 23.74,
+      "days": 8,
+      "up": 4
      },
      "prev": "watch",
      "changed": false
@@ -4753,14 +4735,14 @@
      "id": "skip.spot.muted",
      "desc": "Spot only: shadow fills BLOCKED by the \"muted\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 354,
-     "ev": 0.0051160677966101695,
-     "z": 0.8693055799581425,
-     "zTrades": 11.586348923631224,
-     "hit": 0.7655367231638418,
+     "n": 352,
+     "ev": 0.005188704545454546,
+     "z": 0.9761621275874284,
+     "zTrades": 11.772359185894986,
+     "hit": 0.7698863636363636,
      "days": 13,
      "older": 0.003363564877660466,
-     "recent": -0.001217763186813187,
+     "recent": -0.0010141527972027974,
      "src": "dated.json",
      "from": "2026-11-16",
      "status": "watch",
@@ -4829,9 +4811,9 @@
        "usd": -8.3
       },
       "2026-12-03": {
-       "n": 13,
-       "m": 0.00017,
-       "usd": 2.22
+       "n": 11,
+       "m": 0.0016,
+       "usd": 17.56
       }
      },
      "topDay": {
@@ -4841,9 +4823,9 @@
       "usd": 1191.14
      },
      "rest": {
-      "n": 218,
-      "m": 0.00284,
-      "usd": 619.95,
+      "n": 216,
+      "m": 0.00294,
+      "usd": 635.29,
       "days": 12,
       "up": 6
      },
@@ -4910,14 +4892,14 @@
      "id": "skip.spot.muted.rsi",
      "desc": "Spot only: shadow fills BLOCKED by the \"muted.rsi\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 103,
-     "ev": 0.0031686019417475728,
-     "z": 0.37640269035395524,
-     "zTrades": 5.185144230317513,
-     "hit": 0.7184466019417476,
+     "n": 101,
+     "ev": 0.0033831881188118814,
+     "z": 0.522667521238604,
+     "zTrades": 5.628101844115469,
+     "hit": 0.7326732673267327,
      "days": 8,
      "older": 0.000852803989361702,
-     "recent": 0.00004434090909090903,
+     "recent": 0.00040065909090909084,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -4961,9 +4943,9 @@
        "usd": -8.3
       },
       "2026-12-03": {
-       "n": 13,
-       "m": 0.00017,
-       "usd": 2.22
+       "n": 11,
+       "m": 0.0016,
+       "usd": 17.56
       }
      },
      "topDay": {
@@ -4973,9 +4955,9 @@
       "usd": 324.62
      },
      "rest": {
-      "n": 56,
-      "m": 0.00003,
-      "usd": 1.75,
+      "n": 54,
+      "m": 0.00032,
+      "usd": 17.08,
       "days": 7,
       "up": 3
      },
@@ -4986,14 +4968,14 @@
      "id": "skip.spot.time",
      "desc": "Spot only: shadow fills BLOCKED by the \"time\" gate (dated record, by day; EV > 0 = the gate cost money) — record only",
      "unit": "ret",
-     "n": 119,
-     "ev": 0.004877773109243698,
-     "z": 2.3971156591831044,
-     "zTrades": 3.713347782693053,
-     "hit": 0.6974789915966386,
+     "n": 112,
+     "ev": 0.00502050892857143,
+     "z": 2.1291978074005864,
+     "zTrades": 3.623316665747576,
+     "hit": 0.6875,
      "days": 10,
      "older": 0.0026696554919137462,
-     "recent": 0.0039007666666666654,
+     "recent": 0.003389299999999999,
      "src": "dated.json",
      "from": "2026-11-19",
      "status": "watch",
@@ -5047,9 +5029,9 @@
        "usd": -2.35
       },
       "2026-12-03": {
-       "n": 9,
-       "m": 0.00186,
-       "usd": 16.77
+       "n": 2,
+       "m": -0.00069,
+       "usd": -1.39
       }
      },
      "topDay": {
@@ -5059,11 +5041,11 @@
       "usd": 464.1
      },
      "rest": {
-      "n": 66,
-      "m": 0.00176,
-      "usd": 116.35,
+      "n": 59,
+      "m": 0.00166,
+      "usd": 98.19,
       "days": 9,
-      "up": 6
+      "up": 5
      },
      "prev": "watch",
      "changed": false
@@ -5072,14 +5054,14 @@
      "id": "pick.both.funds.rsi",
      "desc": "Spot + 2×/3× funds: shadow fills of the version the bot PICKED for funds rsi (before any gate; dated record, by day) — record only",
      "unit": "ret",
-     "n": 98,
-     "ev": 0.00032492857142857155,
-     "z": 0.1905805558557116,
-     "zTrades": 0.2632305867754839,
-     "hit": 0.5102040816326531,
+     "n": 95,
+     "ev": 0.0006957052631578949,
+     "z": 0.3245914852138567,
+     "zTrades": 0.5743863468634458,
+     "hit": 0.49473684210526314,
      "days": 8,
      "older": 0.0007592671130952381,
-     "recent": 0.00013504120879120863,
+     "recent": 0.0007294642857142857,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -5116,8 +5098,8 @@
        "m": -0.00097
       },
       "2026-12-03": {
-       "n": 13,
-       "m": -0.00349
+       "n": 10,
+       "m": -0.00111
       }
      },
      "topDay": {
@@ -5127,9 +5109,9 @@
       "usd": 238.17
      },
      "rest": {
-      "n": 77,
-      "m": -0.00268,
-      "usd": -206.33,
+      "n": 74,
+      "m": -0.00233,
+      "usd": -172.08,
       "days": 7,
       "up": 2
      },
@@ -5204,14 +5186,14 @@
      "id": "pick.both.funds.vrev",
      "desc": "Spot + 2×/3× funds: shadow fills of the version the bot PICKED for funds vrev (before any gate; dated record, by day) — record only",
      "unit": "ret",
-     "n": 35,
-     "ev": 0.00029557142857142857,
-     "z": 1.3706715128963955,
-     "zTrades": 0.11988783795917206,
-     "hit": 0.3142857142857143,
+     "n": 38,
+     "ev": 0.0013826315789473684,
+     "z": 1.5157732577049008,
+     "zTrades": 0.5713746352682088,
+     "hit": 0.34210526315789475,
      "days": 5,
      "older": 0.013784116666666667,
-     "recent": 0.018632477777777778,
+     "recent": 0.020822377777777776,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -5236,8 +5218,8 @@
        "m": 0.05894
       },
       "2026-12-03": {
-       "n": 2,
-       "m": 0.00312
+       "n": 5,
+       "m": 0.00969
       }
      },
      "topDay": {
@@ -5247,9 +5229,9 @@
       "usd": 58.94
      },
      "rest": {
-      "n": 34,
-      "m": -0.00143,
-      "usd": -48.59,
+      "n": 37,
+      "m": -0.00017,
+      "usd": -6.4,
       "days": 4,
       "up": 2
      },
@@ -5313,13 +5295,13 @@
      "desc": "Spot + 2×/3× funds: shadow fills of the version the bot PICKED for spot rsi (before any gate; dated record, by day) — record only",
      "unit": "ret",
      "n": 120,
-     "ev": 0.0028391083333333326,
-     "z": 0.7560552929266852,
-     "zTrades": 5.005472798605607,
+     "ev": 0.0028349666666666663,
+     "z": 0.7511674468369627,
+     "zTrades": 4.99493733743753,
      "hit": 0.675,
      "days": 8,
      "older": 0.000997538961038961,
-     "recent": 0.0005772764705882353,
+     "recent": 0.0005677187782805429,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -5357,7 +5339,7 @@
       },
       "2026-12-03": {
        "n": 13,
-       "m": 0.00017
+       "m": 0.00013
       }
      },
      "topDay": {
@@ -5368,8 +5350,8 @@
      },
      "rest": {
       "n": 71,
-      "m": 0.00024,
-      "usd": 16.98,
+      "m": 0.00023,
+      "usd": 16.48,
       "days": 7,
       "up": 4
      },
@@ -5436,14 +5418,14 @@
      "id": "pick.both.spot.vrev",
      "desc": "Spot + 2×/3× funds: shadow fills of the version the bot PICKED for spot vrev (before any gate; dated record, by day) — record only",
      "unit": "ret",
-     "n": 71,
-     "ev": -0.0010986338028169016,
-     "z": 1.2831895040618837,
-     "zTrades": -1.6936095691161317,
-     "hit": 0.43661971830985913,
+     "n": 76,
+     "ev": -0.0011433815789473687,
+     "z": 1.139507031945974,
+     "zTrades": -1.8122723762304511,
+     "hit": 0.4342105263157895,
      "days": 7,
      "older": 0.002057992857142857,
-     "recent": 0.0015438869047619047,
+     "recent": 0.0012186964285714286,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -5476,8 +5458,8 @@
        "m": 0.00059
       },
       "2026-12-03": {
-       "n": 9,
-       "m": 0.00186
+       "n": 14,
+       "m": 0.00056
       }
      },
      "topDay": {
@@ -5487,9 +5469,9 @@
       "usd": -156.3
      },
      "rest": {
-      "n": 36,
-      "m": 0.00217,
-      "usd": 78.3,
+      "n": 41,
+      "m": 0.00169,
+      "usd": 69.4,
       "days": 6,
       "up": 6
      },
@@ -5500,14 +5482,14 @@
      "id": "pick.letf.funds.rsi",
      "desc": "2× and 3× funds only: shadow fills of the version the bot PICKED for funds rsi (before any gate; dated record, by day) — record only",
      "unit": "ret",
-     "n": 98,
-     "ev": 0.00032492857142857155,
-     "z": 0.1905805558557116,
-     "zTrades": 0.2632305867754839,
-     "hit": 0.5102040816326531,
+     "n": 95,
+     "ev": 0.0006957052631578949,
+     "z": 0.3245914852138567,
+     "zTrades": 0.5743863468634458,
+     "hit": 0.49473684210526314,
      "days": 8,
      "older": 0.0007592671130952381,
-     "recent": 0.00013504120879120863,
+     "recent": 0.0007294642857142857,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -5544,8 +5526,8 @@
        "m": -0.00097
       },
       "2026-12-03": {
-       "n": 13,
-       "m": -0.00349
+       "n": 10,
+       "m": -0.00111
       }
      },
      "topDay": {
@@ -5555,9 +5537,9 @@
       "usd": 238.17
      },
      "rest": {
-      "n": 77,
-      "m": -0.00268,
-      "usd": -206.33,
+      "n": 74,
+      "m": -0.00233,
+      "usd": -172.08,
       "days": 7,
       "up": 2
      },
@@ -5632,14 +5614,14 @@
      "id": "pick.letf.funds.vrev",
      "desc": "2× and 3× funds only: shadow fills of the version the bot PICKED for funds vrev (before any gate; dated record, by day) — record only",
      "unit": "ret",
-     "n": 35,
-     "ev": 0.00029557142857142857,
-     "z": 1.3706715128963955,
-     "zTrades": 0.11988783795917206,
-     "hit": 0.3142857142857143,
+     "n": 38,
+     "ev": 0.0013826315789473684,
+     "z": 1.5157732577049008,
+     "zTrades": 0.5713746352682088,
+     "hit": 0.34210526315789475,
      "days": 5,
      "older": 0.013784116666666667,
-     "recent": 0.018632477777777778,
+     "recent": 0.020822377777777776,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -5664,8 +5646,8 @@
        "m": 0.05894
       },
       "2026-12-03": {
-       "n": 2,
-       "m": 0.00312
+       "n": 5,
+       "m": 0.00969
       }
      },
      "topDay": {
@@ -5675,9 +5657,9 @@
       "usd": 58.94
      },
      "rest": {
-      "n": 34,
-      "m": -0.00143,
-      "usd": -48.59,
+      "n": 37,
+      "m": -0.00017,
+      "usd": -6.4,
       "days": 4,
       "up": 2
      },
@@ -5741,13 +5723,13 @@
      "desc": "Spot only: shadow fills of the version the bot PICKED for spot rsi (before any gate; dated record, by day) — record only",
      "unit": "ret",
      "n": 120,
-     "ev": 0.0028391083333333326,
-     "z": 0.7560552929266852,
-     "zTrades": 5.005472798605607,
+     "ev": 0.0028349666666666663,
+     "z": 0.7511674468369627,
+     "zTrades": 4.99493733743753,
      "hit": 0.675,
      "days": 8,
      "older": 0.000997538961038961,
-     "recent": 0.0005772764705882353,
+     "recent": 0.0005677187782805429,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -5785,7 +5767,7 @@
       },
       "2026-12-03": {
        "n": 13,
-       "m": 0.00017
+       "m": 0.00013
       }
      },
      "topDay": {
@@ -5796,8 +5778,8 @@
      },
      "rest": {
       "n": 71,
-      "m": 0.00024,
-      "usd": 16.98,
+      "m": 0.00023,
+      "usd": 16.48,
       "days": 7,
       "up": 4
      },
@@ -5864,14 +5846,14 @@
      "id": "pick.spot.spot.vrev",
      "desc": "Spot only: shadow fills of the version the bot PICKED for spot vrev (before any gate; dated record, by day) — record only",
      "unit": "ret",
-     "n": 71,
-     "ev": -0.0010986338028169016,
-     "z": 1.2831895040618837,
-     "zTrades": -1.6936095691161317,
-     "hit": 0.43661971830985913,
+     "n": 76,
+     "ev": -0.0011433815789473687,
+     "z": 1.139507031945974,
+     "zTrades": -1.8122723762304511,
+     "hit": 0.4342105263157895,
      "days": 7,
      "older": 0.002057992857142857,
-     "recent": 0.0015438869047619047,
+     "recent": 0.0012186964285714286,
      "src": "dated.json",
      "from": "2026-11-23",
      "status": "watch",
@@ -5904,8 +5886,8 @@
        "m": 0.00059
       },
       "2026-12-03": {
-       "n": 9,
-       "m": 0.00186
+       "n": 14,
+       "m": 0.00056
       }
      },
      "topDay": {
@@ -5915,9 +5897,9 @@
       "usd": -156.3
      },
      "rest": {
-      "n": 36,
-      "m": 0.00217,
-      "usd": 78.3,
+      "n": 41,
+      "m": 0.00169,
+      "usd": 69.4,
       "days": 6,
       "up": 6
      },
@@ -5929,13 +5911,13 @@
      "desc": "funds: shadow idea \"twin\" (inverse fund when its long twin turns down from a stretch up), all 15 versions pooled (dated record, by day) — record only, no bot trades it",
      "unit": "ret",
      "n": 1675,
-     "ev": 0.00031433671641791015,
-     "z": 1.8298088629589055,
-     "zTrades": 0.8120421333320006,
-     "hit": 0.3743283582089552,
+     "ev": 0.000691354029850746,
+     "z": 1.9027298584883197,
+     "zTrades": 1.799476768973413,
+     "hit": 0.3982089552238806,
      "days": 11,
      "older": 0.022717363865800866,
-     "recent": 0.0009826173336750965,
+     "recent": 0.001620500161957925,
      "src": "dated.json",
      "from": "2026-11-18",
      "status": "watch",
@@ -5985,69 +5967,69 @@
       },
       "2026-12-03": {
        "n": 165,
-       "m": 0.00154
+       "m": 0.00536
       }
      },
      "versions": {
       "0.25 run": {
-       "n": 137,
-       "m": -0.00028
+       "n": 138,
+       "m": 0.00021
       },
       "0.25 t3s": {
-       "n": 137,
-       "m": 0.00091
+       "n": 138,
+       "m": 0.00138
       },
       "0.25 t6a": {
-       "n": 137,
-       "m": -0.00107
+       "n": 138,
+       "m": -0.00062
       },
       "0.25 t6s": {
-       "n": 137,
-       "m": -0.00031
+       "n": 138,
+       "m": 0.00019
       },
       "0.25 tim": {
-       "n": 137,
-       "m": -0.00079
+       "n": 138,
+       "m": -0.00038
       },
       "0.5 run": {
-       "n": 117,
-       "m": 0.00096
+       "n": 118,
+       "m": 0.00139
       },
       "0.5 t3s": {
-       "n": 117,
-       "m": 0.00161
+       "n": 118,
+       "m": 0.00171
       },
       "0.5 t6a": {
-       "n": 117,
-       "m": -0.00076
+       "n": 118,
+       "m": -0.00011
       },
       "0.5 t6s": {
-       "n": 117,
-       "m": 0.00052
+       "n": 118,
+       "m": 0.00097
       },
       "0.5 tim": {
-       "n": 117,
-       "m": -0.00051
+       "n": 118,
+       "m": 0.00001
       },
       "1 run": {
-       "n": 81,
-       "m": 0.00176
+       "n": 79,
+       "m": 0.00202
       },
       "1 t3s": {
-       "n": 81,
-       "m": 0.00191
+       "n": 79,
+       "m": 0.0018
       },
       "1 t6a": {
-       "n": 81,
-       "m": 0.00041
+       "n": 79,
+       "m": 0.00078
       },
       "1 t6s": {
-       "n": 81,
-       "m": 0.00129
+       "n": 79,
+       "m": 0.0015
       },
       "1 tim": {
-       "n": 81,
-       "m": 0.0011
+       "n": 79,
+       "m": 0.00125
       }
      },
      "prev": "watch",
@@ -6058,13 +6040,13 @@
      "desc": "spot: shadow idea \"twin\" (inverse fund when its long twin turns down from a stretch up), all 15 versions pooled (dated record, by day) — record only, no bot trades it",
      "unit": "ret",
      "n": 435,
-     "ev": 0.00009445977011494256,
-     "z": 1.1159502116390694,
-     "zTrades": 0.5981065391456699,
+     "ev": 0.00009099770114942534,
+     "z": 1.10674801672446,
+     "zTrades": 0.576379269472971,
      "hit": 0.42528735632183906,
      "days": 8,
      "older": 0.001741236111111111,
-     "recent": 0.0005354801282051282,
+     "recent": 0.0005166551282051282,
      "src": "dated.json",
      "from": "2026-11-18",
      "status": "watch",
@@ -6102,7 +6084,7 @@
       },
       "2026-12-03": {
        "n": 20,
-       "m": 0.00119
+       "m": 0.00111
       }
      },
      "versions": {
@@ -6116,7 +6098,7 @@
       },
       "0.25 t6a": {
        "n": 35,
-       "m": -0.00018
+       "m": -0.00019
       },
       "0.25 t6s": {
        "n": 35,
@@ -6124,7 +6106,7 @@
       },
       "0.25 tim": {
        "n": 35,
-       "m": -0.00014
+       "m": -0.00015
       },
       "0.5 run": {
        "n": 32,
@@ -6136,7 +6118,7 @@
       },
       "0.5 t6a": {
        "n": 32,
-       "m": -0.00018
+       "m": -0.00019
       },
       "0.5 t6s": {
        "n": 32,
@@ -6144,7 +6126,7 @@
       },
       "0.5 tim": {
        "n": 32,
-       "m": -0.00002
+       "m": -0.00003
       },
       "1 run": {
        "n": 20,
@@ -6174,20 +6156,20 @@
      "id": "fast.funds.brk.f0",
      "desc": "funds brk: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
-     "n": 1825,
-     "ev": -0.004326635616438355,
-     "z": -1.9931138817656133,
-     "zTrades": -10.031336074034403,
-     "hit": 0.39835616438356164,
+     "n": 1810,
+     "ev": -0.004485574033149171,
+     "z": -2.1213273509520874,
+     "zTrades": -10.36311235017293,
+     "hit": 0.39337016574585637,
      "days": 12,
      "older": -0.004026404389487103,
-     "recent": -0.005556858836693837,
+     "recent": -0.0065426590531440535,
      "src": "dated.json",
      "from": "2026-11-17",
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be cut; 12 days)",
-     "ruling": "cut",
+     "why": "record only (would be mute; 12 days)",
+     "ruling": "mute",
      "nDays": 12,
      "perDay": {
       "2026-11-17": {
@@ -6235,8 +6217,8 @@
        "m": -0.00362
       },
       "2026-12-03": {
-       "n": 70,
-       "m": -0.00684
+       "n": 55,
+       "m": -0.01275
       }
      },
      "prev": "watch",
@@ -6272,14 +6254,14 @@
      "id": "fast.funds.mom.f0",
      "desc": "funds mom: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
-     "n": 2290,
-     "ev": -0.006009713537117905,
-     "z": -1.1414520812403601,
-     "zTrades": -17.581569160266056,
-     "hit": 0.259825327510917,
+     "n": 2285,
+     "ev": -0.006171050328227573,
+     "z": -1.3136569114138095,
+     "zTrades": -18.12164258116157,
+     "hit": 0.25470459518599564,
      "days": 12,
      "older": -0.0030643037721618297,
-     "recent": -0.0024190064120344673,
+     "recent": -0.0032252233961614515,
      "src": "dated.json",
      "from": "2026-11-17",
      "status": "watch",
@@ -6333,8 +6315,8 @@
        "m": -0.00405
       },
       "2026-12-03": {
-       "n": 75,
-       "m": 0
+       "n": 70,
+       "m": -0.00484
       }
      },
      "prev": "watch",
@@ -6370,14 +6352,14 @@
      "id": "fast.funds.pull.f0",
      "desc": "funds pull: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
-     "n": 17076,
-     "ev": -0.0016183617357695007,
-     "z": -3.1517555196536464,
-     "zTrades": -14.21868530816678,
-     "hit": 0.3314007964394472,
+     "n": 17218,
+     "ev": -0.0016300209083517246,
+     "z": -3.1710177035668123,
+     "zTrades": -14.455064802453576,
+     "hit": 0.33267510744569634,
      "days": 12,
      "older": -0.0023327384832516657,
-     "recent": -0.0009754338204743168,
+     "recent": -0.0009961987218827344,
      "src": "dated.json",
      "from": "2026-11-17",
      "status": "watch",
@@ -6431,8 +6413,8 @@
        "m": -0.00079
       },
       "2026-12-03": {
-       "n": 1439,
-       "m": -0.00164
+       "n": 1581,
+       "m": -0.00177
       }
      },
      "prev": "watch",
@@ -6442,14 +6424,14 @@
      "id": "fast.funds.rsi.f0",
      "desc": "funds rsi: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
-     "n": 3683,
-     "ev": 0.002692538419766495,
-     "z": 1.1188449223755086,
-     "zTrades": 8.946034604838477,
-     "hit": 0.4865598696714635,
+     "n": 3708,
+     "ev": 0.0026791361920172605,
+     "z": 1.12062273407371,
+     "zTrades": 8.956203326820162,
+     "hit": 0.4886731391585761,
      "days": 12,
      "older": 0.0038420257565032687,
-     "recent": 0.0005584847165015274,
+     "recent": 0.0005648554450130577,
      "src": "dated.json",
      "from": "2026-11-17",
      "status": "watch",
@@ -6503,8 +6485,8 @@
        "m": 0.00258
       },
       "2026-12-03": {
-       "n": 240,
-       "m": 0.0003
+       "n": 265,
+       "m": 0.00034
       }
      },
      "prev": "watch",
@@ -6546,14 +6528,14 @@
      "id": "fast.funds.sqz.f0",
      "desc": "funds sqz: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
-     "n": 490,
-     "ev": -0.002489904081632653,
-     "z": -1.5496945025687274,
-     "zTrades": -4.569686888037624,
-     "hit": 0.3551020408163265,
+     "n": 500,
+     "ev": -0.0026313219999999997,
+     "z": -1.5637451134193534,
+     "zTrades": -4.905989307991739,
+     "hit": 0.348,
      "days": 10,
      "older": -0.005624873995726495,
-     "recent": -0.00019047660606060605,
+     "recent": -0.0002983646060606061,
      "src": "dated.json",
      "from": "2026-11-18",
      "status": "watch",
@@ -6599,8 +6581,8 @@
        "m": 0.00288
       },
       "2026-12-03": {
-       "n": 15,
-       "m": -0.00821
+       "n": 25,
+       "m": -0.00875
       }
      },
      "prev": "watch",
@@ -6611,13 +6593,13 @@
      "desc": "funds twin: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
      "n": 1675,
-     "ev": 0.0003143367164179099,
-     "z": 1.8298088629589058,
-     "zTrades": 0.8120421333319999,
-     "hit": 0.3743283582089552,
+     "ev": 0.0006913540298507457,
+     "z": 1.9027298584883203,
+     "zTrades": 1.7994767689734121,
+     "hit": 0.3982089552238806,
      "days": 11,
      "older": 0.022717363865800866,
-     "recent": 0.0009826173336750965,
+     "recent": 0.001620500161957925,
      "src": "dated.json",
      "from": "2026-11-18",
      "status": "watch",
@@ -6668,7 +6650,7 @@
       },
       "2026-12-03": {
        "n": 165,
-       "m": 0.00154
+       "m": 0.00536
       }
      },
      "prev": "watch",
@@ -6678,14 +6660,14 @@
      "id": "fast.funds.vrev.f0",
      "desc": "funds vrev: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
-     "n": 7726,
-     "ev": -0.0013807101993269478,
-     "z": 1.099420549724414,
-     "zTrades": -6.04551468532604,
-     "hit": 0.36008283717318146,
+     "n": 7716,
+     "ev": -0.001418782400207361,
+     "z": 1.0710679663888862,
+     "zTrades": -6.2105991572544275,
+     "hit": 0.3595127008812856,
      "days": 12,
      "older": 0.0021627492710975644,
-     "recent": 0.0023049493258841132,
+     "recent": 0.00219408105480009,
      "src": "dated.json",
      "from": "2026-11-17",
      "status": "watch",
@@ -6739,8 +6721,8 @@
        "m": 0.00694
       },
       "2026-12-03": {
-       "n": 405,
-       "m": 0.00172
+       "n": 395,
+       "m": 0.00105
       }
      },
      "prev": "watch",
@@ -6750,14 +6732,14 @@
      "id": "fast.spot.brk.f0",
      "desc": "spot brk: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
-     "n": 1320,
-     "ev": -0.0011575780303030303,
-     "z": -1.3285863886434812,
-     "zTrades": -6.254433677634307,
-     "hit": 0.4083333333333333,
+     "n": 1390,
+     "ev": -0.001200663309352518,
+     "z": -1.3284246963013273,
+     "zTrades": -6.651928110612688,
+     "hit": 0.3949640287769784,
      "days": 12,
      "older": -0.0011100424389778795,
-     "recent": -0.0009476128970990695,
+     "recent": -0.0009473168444674905,
      "src": "dated.json",
      "from": "2026-11-17",
      "status": "watch",
@@ -6811,7 +6793,7 @@
        "m": -0.00535
       },
       "2026-12-03": {
-       "n": 120,
+       "n": 190,
        "m": -0.00202
       }
      },
@@ -6822,14 +6804,14 @@
      "id": "fast.spot.mom.f0",
      "desc": "spot mom: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
-     "n": 1705,
-     "ev": -0.0009856375366568914,
-     "z": -0.4586130943107008,
-     "zTrades": -5.1389407352327074,
-     "hit": 0.44164222873900294,
+     "n": 1670,
+     "ev": -0.0013141562874251496,
+     "z": -0.7382520933827161,
+     "zTrades": -6.9342540243217625,
+     "hit": 0.42694610778443115,
      "days": 12,
      "older": -0.001955146935072724,
-     "recent": 0.0007344872137877101,
+     "recent": 0.00012419351008400656,
      "src": "dated.json",
      "from": "2026-11-17",
      "status": "watch",
@@ -6883,8 +6865,8 @@
        "m": -0.00005
       },
       "2026-12-03": {
-       "n": 125,
-       "m": 0.00527
+       "n": 90,
+       "m": 0.00161
       }
      },
      "prev": "watch",
@@ -6894,14 +6876,14 @@
      "id": "fast.spot.pull.f0",
      "desc": "spot pull: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
-     "n": 30403,
-     "ev": -0.000762825773772325,
-     "z": -1.1722439209086566,
-     "zTrades": -20.19321512075431,
-     "hit": 0.34095319540834784,
+     "n": 30343,
+     "ev": -0.0007566834195695877,
+     "z": -1.1557712720159456,
+     "zTrades": -19.99667422117159,
+     "hit": 0.34073756714893055,
      "days": 12,
      "older": -0.0022620728332111363,
-     "recent": 0.0007494320152163451,
+     "recent": 0.000766057716324905,
      "src": "dated.json",
      "from": "2026-11-17",
      "status": "watch",
@@ -6955,8 +6937,8 @@
        "m": 0.00037
       },
       "2026-12-03": {
-       "n": 2935,
-       "m": 0.00091
+       "n": 2875,
+       "m": 0.00101
       }
      },
      "prev": "watch",
@@ -6967,13 +6949,13 @@
      "desc": "spot rsi: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
      "n": 4845,
-     "ev": 0.0012458724458204334,
-     "z": 1.0374901237210419,
-     "zTrades": 9.136079860536771,
+     "ev": 0.0012468303405572757,
+     "z": 1.0406826902262283,
+     "zTrades": 9.141692825092678,
      "hit": 0.5067079463364293,
      "days": 12,
      "older": 0.0009193301203722189,
-     "recent": 0.0007546868149195577,
+     "recent": 0.0007595211899195576,
      "src": "dated.json",
      "from": "2026-11-17",
      "status": "watch",
@@ -7028,7 +7010,7 @@
       },
       "2026-12-03": {
        "n": 160,
-       "m": 0.00026
+       "m": 0.00029
       }
      },
      "prev": "watch",
@@ -7119,13 +7101,13 @@
      "desc": "spot twin: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
      "n": 435,
-     "ev": 0.00009445977011494256,
-     "z": 1.1159502116390698,
-     "zTrades": 0.5981065391456699,
+     "ev": 0.00009099770114942534,
+     "z": 1.1067480167244603,
+     "zTrades": 0.576379269472971,
      "hit": 0.42528735632183906,
      "days": 8,
      "older": 0.0017412361111111114,
-     "recent": 0.0005354801282051282,
+     "recent": 0.0005166551282051282,
      "src": "dated.json",
      "from": "2026-11-18",
      "status": "watch",
@@ -7164,7 +7146,7 @@
       },
       "2026-12-03": {
        "n": 20,
-       "m": 0.00119
+       "m": 0.00111
       }
      },
      "prev": "watch",
@@ -7174,14 +7156,14 @@
      "id": "fast.spot.vrev.f0",
      "desc": "spot vrev: shadow fills no fast move at the signal, all versions pooled (dated record, by day) — record only",
      "unit": "ret",
-     "n": 7410,
-     "ev": 0.0013333379217273953,
-     "z": 1.186465960662691,
-     "zTrades": 11.115518689909509,
-     "hit": 0.4807017543859649,
+     "n": 7455,
+     "ev": 0.001279323541247485,
+     "z": 1.0324819316230132,
+     "zTrades": 10.700091223722326,
+     "hit": 0.4745808182427901,
      "days": 11,
      "older": 0.0014595908580101887,
-     "recent": 0.0005946438448901089,
+     "recent": 0.00037304451155677557,
      "src": "dated.json",
      "from": "2026-11-17",
      "status": "watch",
@@ -7231,8 +7213,8 @@
        "m": 0.00254
       },
       "2026-12-03": {
-       "n": 250,
-       "m": 0.0011
+       "n": 295,
+       "m": -0.00023
       }
      },
      "prev": "watch",
@@ -7272,11 +7254,11 @@
     "caughtBt": 0
    },
    "summary": {
-    "n": 226,
+    "n": 225,
     "mute": 12,
-    "cut": 17,
+    "cut": 18,
     "back": 6,
-    "changed": 8
+    "changed": 0
    },
    "rules": {
     "bot.spot.live": 0.5,
@@ -7299,6 +7281,7 @@
     "half.spot.sqz.6": 0.5,
     "half.funds.sqz.3": 0.5,
     "half.funds.sqz.4": 0.5,
+    "half.funds.sqz.6": 0.5,
     "live.spot.late": 0.5,
     "live.letf.2": 0.5,
     "live.letf.5": 0,
@@ -8728,8 +8711,8 @@
      "status": "cut",
      "factor": 0.5,
      "why": "decay: the recent half lost",
-     "prev": "watch",
-     "changed": true
+     "prev": "cut",
+     "changed": false
     },
     {
      "id": "lab.vol-squeeze.1d",
@@ -8744,8 +8727,8 @@
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
-     "prev": "mute",
-     "changed": true
+     "prev": "cut",
+     "changed": false
     },
     {
      "id": "lab.vol-squeeze.2d",
@@ -8878,8 +8861,8 @@
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
-     "prev": "watch",
-     "changed": true
+     "prev": "cut",
+     "changed": false
     },
     {
      "id": "lab.rule.1d.cur",
@@ -9210,8 +9193,8 @@
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
-     "prev": "cut",
-     "changed": true
+     "prev": "watch",
+     "changed": false
     },
     {
      "id": "lab.pick.2d.margin",
@@ -10056,7 +10039,7 @@
     "mute": 4,
     "cut": 31,
     "back": 2,
-    "changed": 4
+    "changed": 0
    },
    "rules": {
     "outlook.mom.24h": 0.5,
@@ -10099,7 +10082,7 @@
    }
   },
   "letf": {
-   "at": "2026-12-03T21:02:10.068Z",
+   "at": "2026-12-03T21:51:57.461Z",
    "items": [
     {
      "id": "rev.all.15m",
@@ -10144,8 +10127,8 @@
        "m": -0.00086
       }
      },
-     "prev": "cut",
-     "changed": true
+     "prev": "watch",
+     "changed": false
     },
     {
      "id": "rev.hard.15m",
@@ -10214,8 +10197,8 @@
      "why": "proven negative EV",
      "trim": null,
      "nDays": 5,
-     "prev": "cut",
-     "changed": true
+     "prev": "mute",
+     "changed": false
     },
     {
      "id": "fade.rev.15m",
@@ -10267,8 +10250,8 @@
        "m": 0.00216
       }
      },
-     "prev": "back",
-     "changed": true
+     "prev": "watch",
+     "changed": false
     },
     {
      "id": "fade.fast5m.15m",
@@ -10625,8 +10608,8 @@
        }
       }
      },
-     "prev": "cut",
-     "changed": true
+     "prev": "mute",
+     "changed": false
     },
     {
      "id": "fade.15m.15m",
@@ -10729,8 +10712,8 @@
        }
       }
      },
-     "prev": "cut",
-     "changed": true
+     "prev": "watch",
+     "changed": false
     },
     {
      "id": "fast.15m.15m.tgate",
@@ -10929,8 +10912,8 @@
        }
       }
      },
-     "prev": "watch",
-     "changed": true
+     "prev": "cut",
+     "changed": false
     },
     {
      "id": "fast.15m.15m.sgate",
@@ -11003,7 +10986,7 @@
      "ev": 0.0010757421107760027,
      "z": 1.832478636633697,
      "hit": 0.5280373831775701,
-     "older": 0.0001203255114913986,
+     "older": 0.00012032551149139864,
      "recent": 0.002031158710060606,
      "status": "watch",
      "factor": 1,
@@ -12447,19 +12430,19 @@
        "drift": 0
       }
      },
-     "prev": "watch",
-     "changed": true
+     "prev": "back",
+     "changed": false
     },
     {
      "id": "plan.setup.lean.60m",
      "desc": "Fund page trade plan, only LEAN LONG / LEAN SHORT (2 of 3 filters): as plan.setup.60m",
      "unit": "ret",
      "n": 315,
-     "ev": 0.0003797509369705932,
-     "z": 0.5711564775754013,
+     "ev": 0.0003797509369705931,
+     "z": 0.5711564775754012,
      "hit": 0.5079365079365079,
      "older": -0.00012238196340832,
-     "recent": 0.0008787057810179936,
+     "recent": 0.0008787057810179935,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -12882,9 +12865,9 @@
      "unit": "ret",
      "n": 428,
      "ev": 0.0016037032408919012,
-     "z": 2.6527931352425393,
+     "z": 2.652793135242539,
      "hit": 0.5607476635514018,
-     "older": 0.0008416087259722422,
+     "older": 0.0008416087259722418,
      "recent": 0.0023657977558115594,
      "status": "back",
      "factor": 1.25,
@@ -13368,8 +13351,8 @@
       "to": "2026-12-02",
       "drift": 0
      },
-     "prev": "watch",
-     "changed": true
+     "prev": "back",
+     "changed": false
     },
     {
      "id": "plan.setup.full.60m.nostop",
@@ -13719,8 +13702,8 @@
      "ev": 0.0007646942146667553,
      "z": 1.098424167014081,
      "hit": 0.546031746031746,
-     "older": 0.00043140446340997633,
-     "recent": 0.001095874537118111,
+     "older": 0.0004314044634099764,
+     "recent": 0.0010958745371181106,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -14499,11 +14482,11 @@
      "desc": "Fund page trade plan (as plan.setup.60m), only when 3+ underlyings gave a plan on the same side at the same signal time",
      "unit": "ret",
      "n": 389,
-     "ev": 0.0013730420629784427,
-     "z": 2.1796045659738725,
+     "ev": 0.0013730420629784424,
+     "z": 2.179604565973872,
      "hit": 0.5449871465295629,
-     "older": 0.0004069860490501705,
-     "recent": 0.0023341439435019553,
+     "older": 0.0003813056703391612,
+     "recent": 0.0023596926279631637,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be back)",
@@ -14599,7 +14582,7 @@
      "ev": -0.0018896343355508981,
      "z": -1.397816566269178,
      "hit": 0.358974358974359,
-     "older": -0.0018943982073396585,
+     "older": -0.0018943982073396583,
      "recent": -0.0018851086573515754,
      "status": "watch",
      "factor": 1,
@@ -14834,8 +14817,8 @@
      "ev": 0.0006781938136376996,
      "z": 0.9450242225350453,
      "hit": 0.5265017667844523,
-     "older": 0.00006894447130174185,
-     "recent": 0.0012831526676473476,
+     "older": -0.000036841908401342424,
+     "recent": 0.0013881940728454804,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be watch)",
@@ -15018,7 +15001,7 @@
     "mute": 2,
     "cut": 2,
     "back": 3,
-    "changed": 8
+    "changed": 0
    },
    "rules": {
     "fast.1m.15m": 0,
