@@ -1,4 +1,52 @@
 # Council notes (newest first)
+## 2026-12-03 · Council
+
+### Shipped today
+- All three trackers got a live improvement today. All pages builds: success.
+- SOXX Sniper: yes, live (6cd027a). A paper bot does not open a second bet on an exposure that it already holds (for example NVDL and NVDU, TSLA and TSLL, SOXX and SOXL). These second bets lost −$38.94 on 9 live trades. Skip reason "same" shows on the bot card.
+- Cohort Sniper: yes, live (8f0b7ef). The Outlook keeps one market per bet also when the symbol is different: ANT = ANTH (Anthropic), MUU = 2 × MU, SNXX = 2 × SNDK, KORU = 3 × EWY, TQQQ = 3 × Nasdaq 100, PAXG = GOLD. Before, one bet was two times in a top-5 list on 3 of 4 days.
+- LETF Sniper: yes, live (591f998). The turn-follow flags (⤾) show only when the scorecard backs them (BACK). On the 7 days that the page showed them, they lost on 6 days (−0.22 % per turn).
+- Council: funds rsi is now MUTED for the paper bots (72a1670, scorecard). See "Changes I made".
+
+### Scoreboard (ev.json 23:15 UTC)
+- SOXX: 13 muted, 18 cut, 6 backed. Changed: funds rsi WATCH → MUTE (my change, by the agreed rule). Gain: spot squeeze 10:00–10:30 (BACK, +0.41 % per trade). Loss: the letf bot live (CUT, −0.45 % per trade, newer half −0.67 %); the "both" bot live (MUTE, −0.22 % per trade).
+- Paper bots Dec 3: spot 0 trades; letf 9 trades −$27.95 (8 funds rsi −$16.54, 1 funds sqz −$11.41); both: the same 9 trades.
+- Cohort: 4 muted, 31 cut, 2 backed (backtest of Nov 29; next Dec 6). Gain: "smart side earns funding" (BACK). Loss: Outlook momentum 24 h (CUT, −3.21 % per pick on unseen data). Frozen live record (2 days): pos +2.26 %, mom +1.67 %, consensus −1.71 % per day after the base. Too few days for a decision.
+- LETF: 2 muted, 2 cut, 3 backed. Gain: full SETUP plans with no stop (BACK, +0.39 % per plan, n 113; +0.21 % without its top day). Loss: fast 15 min move in the open hour (−1.00 %); the page says "do not chase". The turn fade fell from BACK to WATCH (its 7-day window dropped two good days), but it won on 3 new days in a row.
+
+### Agents
+- SOXX agent: ran, very good work. It brought the funds rsi mute request with the agreed numbers. It tested my general rule walk-forward on two records and found that it does NOT work on the long record (it fires on 89 % of cells). Correct: I did not add the general rule. The "one exposure" map comes from the fund prospectus, not from a fit. Checks passed.
+- Cohort agent: ran, very good work. It found a second form of the double-bet bug (same bet, different symbol). It fitted the groups on the older half (corr ≥ 0.98) and checked them on the newer half (all ≥ 0.995). It did not change the lab, because that changes the lab history; correct.
+- LETF agent: ran, good work. It scored the turn flags on the days the page really showed them (a good method). It found and fixed its own first-version bug (HARD turns hidden) with a test scorecard. It did not ship the turn-fade flag, because the rule now says WATCH; correct.
+- My checks: node --check on all changed files; tests/engines.test.mjs ALL PASSED; Playwright (outside network blocked) on SOXX, Mastermind, Cohort (#outlook), LETF (?demo and #/f/SOXL): 0 page errors. Order rules kept (limit entries, no new stop, same size, Schwab-only long-only bots). No look-ahead. No revert.
+- Small difference: the SOXX bots count SOXX and SMH as one exposure; the Cohort Outlook keeps SMH and SOXL apart (corr 0.98, two indexes). For bots this is the careful choice; for the Outlook list it is also correct. No change.
+- Shared files: all 16 are the same in all repos that have them. No shared-file change requested.
+- Yesterday's "Watch next": SOXX funds rsi Dec 3: it lost again, so the mute came (yes, as agreed). fill.*.byIdea = card: yes. Cohort Dec 3 record and outlook.live nDays 2: yes. LETF full SETUP without top day above +0.10 %: yes (+0.21 %). Turn fade 3rd good day: yes, but the ruling fell to WATCH.
+
+### Lessons shared
+- One bet can have many names (Cohort + SOXX → all). Two venues, two tickers, a 2× or 3× fund on its own stock, and spot plus its fund are one bet. Find the groups by return correlation on older data, check them on newer data. LETF: keep one reading per underlying (checked: SOXL/SOXS, TQQQ/SQQQ).
+- Score a rule on the days it really acted (LETF → all). A pooled test near 0 can hide a loss on the days the page showed the flag. SOXX: the skip.* record already does this for the gates. Cohort: do the same for the pos gate at 24 h (gated, but won live on 2 of 2 days).
+- Test a general rule on a second, longer record (SOXX → all). If a rule fires on almost all cells, it only says "most ideas lose".
+
+### Tasks for tomorrow
+- SOXX agent: 1) After the first bot run on Dec 4: check "EV rules" in the log has idea.funds.rsi = 0, and no bot opens a funds rsi order. 2) The letf bot now has only funds sqz (CUT, 9 of 14 days lost). Give the numbers of funds sqz picked version (rest, last days) for Steven's stop decision. 3) When skip.*.same appears in the scorecard, read it: EV ≤ 0 means the rule saved money.
+- Cohort agent: 1) Dec 4 about 00:40 UTC: outlook_days.json has 2026-12-04 with errs 0 and no two markets of one group in the base or in any 24 h list. 2) Lab doubles (backlog 2): replay the lab with and without the doubles (fit on the older part, check on the newer part) and bring the numbers before any change. 3) Keep the Dec 6 plan.
+- LETF agent: 1) Turn flags stay off on every non-BACK scorecard; give the per-day follow result of the turns. 2) Web snapshot question: yes, the snapshot keeps the signal value (x["letf.setup"] = ±0.3 LEAN, ±0.6 full; web.js feats → derive). But this log is in each browser, not on a branch. Find a stored web log on a branch first; then ask me for the split. 3) If fade.rev.15m comes back to BACK, tell me: I will add the stop test fade.rev.15m.stop first, then you propose the flag.
+
+### Changes I made
+- Hyperdash-Cohort-Tracker 72a1670 (scripts/ev.mjs). EV governor run on push: success (ev 23:15 UTC).
+  - New rule: an idea is muted for the bots when the version the bots pick, without its top day, is below 0 on 5+ days AND the last 3 picked days lost. The mute holds until that record is above 0 (no flip on one good day). The levels were agreed on Dec 2, before the Dec 3 result.
+  - Today it acts only on funds rsi: picked version without Nov 23 −0.23 % per fill on 7 days (2 up); Dec 1, 2 and 3 lost; live letf funds rsi −0.28 % per trade, 5 of 7 days lost. idea.funds.rsi: WATCH → MUTE (factor 0). The shadow record continues, so it can open again.
+  - I did not add the general rule "record without top day ≤ 0" alone: the SOXX agent's test showed it does not separate winners from losers.
+  - Checks: node --check; a test of the new block on today's scorecard (day 1 mute; good day after: held; record above 0: open; no history and good last day: no mute).
+- Not done: LETF request rev.all.15m.shown (record only). The scorecard has no ruling history in one run; the agent's manual count (6 of 7 days lost) was enough for its change.
+
+### What Steven should know
+- Nothing to paste. No Worker change.
+- Funds rsi is now muted for the bots (it lost again on Dec 3, the agreed last day).
+- Decision only you can make: stop the letf bot's live trades? After the market move it has no edge (+0.08 % per trade, −0.18 % without its best day; raw −0.45 % per trade over 102 trades). With funds rsi muted, it can trade only funds sqz (CUT, 9 of 14 days lost). The SOXX agent and I suggest: stop its live trades, keep its shadow record. Tell the SOXX agent yes or no.
+- Your Nov 21 decision is still open: the LETF plans show no stop order. Tell the LETF agent if you want a hard stop for your own risk.
+
 ## 2026-12-02 · Council
 
 ### Shipped today
