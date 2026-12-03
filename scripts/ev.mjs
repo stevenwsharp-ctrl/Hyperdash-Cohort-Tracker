@@ -629,6 +629,21 @@ async function main() {
   // keep the last good block, marked stale (council, Nov 8 2026)
   const bad = { soxx: x => !x.items || !x.items.length, cohort: x => !x.items || !x.items.length, letf: x => !x.items || !x.items.length || !(x.extra && x.extra.markets >= LETF_U.length / 2) };
   for (const k of Object.keys(T)) { const p = prev && prev.trackers && prev.trackers[k]; if (bad[k](T[k]) && p && p.items && p.items.length) { console.log(k, "source failed: keep the last good block", JSON.stringify(T[k].err || T[k].extra || "")); T[k] = { ...p, stale: true, staleSince: p.staleSince || p.at || prev.t, items: p.items.map(i => ({ ...i, changed: false })) }; } else if (T[k]) delete T[k].stale; }
+  // Council, Dec 3 2026 (SOXX agent request; condition agreed on Dec 2 before the Dec 3 result was known): mute an idea by the
+  // version the bots really PICK. Enter: a pick.<bot>.<class>.<idea> record WITHOUT its top day (rest) is below 0 on 5+ days AND
+  // its last 3 picked days all lost. Hold (no flip on one good day): the mute stays while the rest is below 0 with 5+ days. It
+  // reopens by itself when the rest turns above 0 (the shadow keeps the pick record, before any gate). No fitted value (levels
+  // 0, 5 and 3 were set before the test day). Dec 3: only funds rsi meets it (rest −$172, 2 of 7 rest days up; Dec 1, 2, 3 lost;
+  // live letf funds rsi −0.28 % per trade, 5 of 7 days lost). The general rule "rest ≤ 0" alone did not separate on 236 cell-days
+  // (SOXX agent, Dec 3), so the 3-lost-days entry is required.
+  if (T.soxx && T.soxx.items && !T.soxx.stale) { const I = T.soxx.items, P = prev && prev.trackers && prev.trackers.soxx;
+    I.forEach((it, j) => { if (!/^idea\./.test(it.id) || it.status === "mute") return; const c = it.id.slice(5);
+      const pk = I.filter(i => /^pick\./.test(i.id) && i.id.endsWith("." + c) && i.rest && i.rest.days >= 5 && i.rest.m < 0 && i.perDay);
+      const l3 = x => { const d = Object.keys(x.perDay).sort().slice(-3); return d.length === 3 && d.every(k => x.perDay[k].m < 0) ? d : null; };
+      const o = P && P.items && P.items.find(y => y.id === it.id), was = !!(o && o.pickMute);
+      const hit = pk.find(x => l3(x)) || (was ? pk[0] : null); if (!hit) return;
+      I[j] = { ...it, ruling: it.status, status: "mute", factor: 0, pickMute: { by: hit.id, rest: hit.rest, last3: l3(hit), held: !l3(hit) },
+        why: `muted by the picked version: ${hit.id} without its top day ${(hit.rest.m * 100).toFixed(2)} % per fill on ${hit.rest.days} days (${hit.rest.up} up)${l3(hit) ? ", last 3 picked days lost" : ", held until the rest turns above 0"}` }; }); }
   for (const [k, x] of Object.entries(T)) { const p = prev && prev.trackers && prev.trackers[k]; if (!x.items || x.stale) continue;
     x.items.forEach(it => { const o = p && p.items && p.items.find(y => y.id === it.id); if (o) { it.prev = o.status; it.changed = o.status !== it.status; if (it.rule != null && o.rule != null) { it.rulePrev = o.rule; it.ruleChanged = o.rule !== it.rule; } } });
     x.summary = { n: x.items.length, mute: x.items.filter(i => i.status === "mute").length, cut: x.items.filter(i => i.status === "cut").length, back: x.items.filter(i => i.status === "back").length, changed: x.items.filter(i => i.changed).length };
