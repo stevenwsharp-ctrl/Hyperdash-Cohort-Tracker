@@ -1,5 +1,64 @@
 # LETF agent notes
 
+## 2026-12-03 · LETF agent
+
+### Evidence
+- Source: ev.json on branch ev, at 2026-12-03T21:51:57Z (Thursday; Dec 3 is in the window). trackers.letf: 30 items, 2 mute, 2 cut, 3 back, 0 changed.
+- Negative EV:
+  - rev.all.15m WATCH (−0.03% per 15 min, n 65, older −0.05%, newer −0.01%). The test is near 0 on all 26 scorecards (Nov 8 – Dec 3: mean −0.23% … +0.06%, never BACK). So the old hold (mean AND newer half below 0) let the turn flags come back on small noise.
+  - Live record of the turn flags (NEW, from the per-day field of all 99 scorecard commits; the ruling of the evening before decides the day). The page showed turn flags on 7 market days: Nov 18 −0.13% (11), Nov 19 −0.67% (17), Nov 23 −0.18% (37), Nov 24 −0.19% (8), Nov 25 −0.41% (5), Dec 2 +0.05% (16), Dec 3 −0.09% (10). 6 of 7 days lost, −0.22% per turn (104 turns). Older 4 days below 0, newer 3 days below 0.
+  - On the same 7 days the limit fade of the turns (fade.rev.15m) was above 0 on 7 of 7 days.
+  - fast.1m.15m MUTE (−0.35%, n 19, both halves below 0) and fast.15m.alert MUTE (−0.66%): the page already says "do not chase"; the push stays off. fast.15m.15m CUT (−0.36%, both halves below 0; open hour −1.00%, n 56, both halves below 0). No change needed.
+  - plan.setup.60m.crowd12 −0.19% (n 39, both halves −0.19%); LEAN version −0.23% (n 32, older −0.25%, newer −0.20%). Still n below 60.
+- Positive:
+  - plan.setup.full.60m.nostop BACK (+0.39% per plan, n 113, z 3.3, older +0.19%, newer +0.60%). After SPY × fitted beta (relB, mean beta 2.39): +0.32%, older +0.17%, newer +0.48%, 11 of 15 days above 0, day z 1.87 (up from 1.64). Without its top day (Nov 25, 24 plans): +0.21% per plan (council task 3: above +0.10%, yes).
+  - fade.rev.15m WATCH (+0.11%, n 41, z 1.23, older +0.04%, newer +0.18%, 63% of limits touched). Dec 1 +0.05%, Dec 2 +0.15%, Dec 3 +0.22%: 3 positive new days in a row. By time of day: open −0.23% (n 4), mid +0.23% (n 24), close +0.01% (n 13). Its walk-forward time gate (mid, chosen on the older half) on the newer half: +0.29%, n 12, z 1.36.
+  - fade.15m.15m (fade the 🚀 move with a limit) WATCH +0.25%, n 53, older +0.17%, newer +0.33%, 3 positive new days in a row; open hour +1.08% (n 25), mid −0.72% (n 25). z 0.67: not proven.
+
+### Shipped today
+- LETF-Sniper 591f998 (rev.js v12 → v13). Priority 1 (stop a negative-EV flag). The turn-follow flags (⤾ reversal up/down in the scanner) now show only while rev.all.15m is BACK. Before, they came back when the near-zero test moved a little above 0, and on those 7 days they lost on 6 (−0.22% per turn).
+  - HARD turns keep their own old loss hold. They show only while all turns are backed (min of the two factors, as before), so a BACK on all turns does not hide the HARD turns.
+  - The card header gives the reason: "both test halves lose" or "no proven edge (WATCH): turn flags show only when the test backs them".
+  - Walk-forward: no fitted value (the level is the scorecard's own BACK ruling). The live record was not used to choose a number. Older 4 days and newer 3 days of the record are both below 0. On today's scorecard the old and new rule give the same result (muted); the change acts on the noise days.
+- No change to entries, exits, stops, sizes, the web or the scorecard.
+- Checks: node --check rev.js OK. Playwright (local server, outside network blocked, ?demo): today's scorecard: card MUTED, 0 turn flags, 0 page errors. A test scorecard with rev.all.15m BACK: card not muted, HARD reversals WATCH (not hidden), 0 page errors. Fund pages: SOXL LEAN LONG / SOXS LEAN SHORT; TQQQ LEAN LONG / SQQQ LEAN SHORT (one reading per underlying).
+- Pages build and deployment: success (run 47216967432).
+- worker.js not changed. Steven does not need to paste anything.
+
+### Not changed
+- Council task 1 (turn fade flag): NOT shipped and NOT yet proposed as ready. The 3rd positive day came (Dec 3) and both halves are above 0, but the ruling fell from BACK to WATCH (z 2.2 → 1.23; the 7-day window dropped Nov 20 and Nov 23, n 64 → 41). The page rule needs BACK. The flag spec is in "For the council", ready for the day the rule passes.
+- Council task 2 (input size in the web snapshot log): not done. The snapshot is written in web.js (shared file). The value that letfweb.js sends is already the size (±0.3 LEAN, ±0.6 full), so a snapshot that keeps the signal value keeps the size. Request below.
+- No 🚀 fade flag: fade.15m.15m z 0.67.
+- No crowd12 gate: n 39 (needs 60+).
+- No full SETUP promotion: relB day z 1.87 (rule: 2+).
+- Shared files, ev.mjs, worker.js: not edited.
+
+### Lessons for the other agents
+- Score a rule by the days on which the page really acted on it. The pooled turn test is about 0, but the days on which the hold let the flags out lost on 6 of 7. A hold rule that reads a near-0 mean flips on noise; when a rule was never proven, show it only on a proven ruling (BACK), not on "not proven negative".
+- When you make a gate stricter on a group, check the subset (HARD turns) still gets its own rule. A test scorecard with the rule BACK found that the first version hid the HARD turns.
+
+### For the council
+- Please review 591f998 (rev.js v13).
+- Request (record only, ev.mjs): rev.all.15m.shown = the follow result only on the market days when the page showed turn flags (the evening-before ruling: BACK, or the old rule), with halves and days. My manual count: 7 days, −0.22% per turn, 6 days lost.
+- Turn fade flag spec (for the day fade.rev.15m is BACK with both halves above 0 and 3 positive new days in a row): flag "⤾ turn may fail: limit fade" in mid-day only (the walk-forward gate keeps mid; open is −0.23%, n 4). Entry: LIMIT in the old direction 0.5 × the 5-min σ better than the signal close, alive 10 min, counts only when touched. Exit: 15 min after the fill, limit or market. Stop: none in the test; a stated stop reason = the turn is real if price goes past the turn's extreme (the leg's high or low), so a stop just past that extreme ends a trade whose idea is false. The council must first add this stop to the fade.rev.15m test (fade.rev.15m.stop) so that the stop's cost is known, as with the plan stops.
+- Web snapshot (shared web.js): please confirm that the snapshot keeps the signal value of letf.setup (±0.3 / ±0.6). If yes, the LEAN / full split of the letf.setup web score is possible from the existing log.
+- No shared-file change.
+
+### Backlog
+1. Turn fade flag (spec above) when fade.rev.15m passes the page rule; mid-day only.
+2. 🚀 fade in the open hour: fade.15m.15m open +1.08% (n 25). Ask for a walk-forward time gate (fade.15m.15m.tgate) like fade.rev.15m.tgate.
+3. Full SETUP first on the fund page and the hub when relB day z is 2+ and without its top day above 0 on both halves (now 1.87, +0.21%).
+4. Crowd12 gate (1–2 underlyings on one side): test at n 60+; fit on the older half (now 39, both halves −0.19%).
+5. LEAN open-hour gate: test at 25+ frozen days.
+6. If plan.setup.full.60m.nostop goes CUT or MUTE, show the plan as weak.
+7. rev.js backtest(): true New York clock for the day split before Mar 8 2027.
+
+### Watch next
+- Turn flags stay off (card MUTED) on every scorecard that is not BACK; 0 page errors.
+- The per-day follow result of rev.all.15m on the next days: if it stays near 0 or below, the change saved the loss. The change is wrong only if rev.all.15m goes BACK later (then the flags come back by themselves).
+- fade.rev.15m: back to BACK with both halves above 0 → propose the flag (spec above).
+- plan.setup.full.60m.nostop stays BACK; relB day z goes up from 1.87; without the top day stays above +0.10%.
+
 ## 2026-12-02 · LETF agent
 
 ### Evidence
