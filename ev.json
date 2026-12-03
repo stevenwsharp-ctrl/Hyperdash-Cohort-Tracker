@@ -1,5 +1,5 @@
 {
- "t": "2026-12-03T21:51:58.263Z",
+ "t": "2026-12-03T23:15:31.178Z",
  "note": "factor 0 = mute, 0.5 = cut, 1.25 = back; a factor acts only where a page or bot reads that item id (SOXX bots: idea.* only; bot.*, half.*, live.*, skip.*, pick.*, twin.* and fast.* are shown, not gates); agents read this file every market day",
  "trackers": {
   "soxx": {
@@ -966,11 +966,28 @@
      "zDay": 0.3129359625635577,
      "older": -0.0012285748426738008,
      "recent": 0.0018169224285660218,
-     "status": "watch",
-     "factor": 1,
-     "why": "negative, weak evidence",
+     "status": "mute",
+     "factor": 0,
+     "why": "muted by the picked version: pick.both.funds.rsi without its top day -0.23 % per fill on 7 days (2 up), last 3 picked days lost",
+     "ruling": "watch",
+     "pickMute": {
+      "by": "pick.both.funds.rsi",
+      "rest": {
+       "n": 74,
+       "m": -0.00233,
+       "usd": -172.08,
+       "days": 7,
+       "up": 2
+      },
+      "last3": [
+       "2026-12-01",
+       "2026-12-02",
+       "2026-12-03"
+      ],
+      "held": false
+     },
      "prev": "watch",
-     "changed": false
+     "changed": true
     },
     {
      "id": "idea.funds.mom",
@@ -1392,7 +1409,9 @@
      "recent": -0.0121012,
      "status": "cut",
      "factor": 0.5,
-     "why": "negative EV, not yet proven"
+     "why": "negative EV, not yet proven",
+     "prev": "cut",
+     "changed": false
     },
     {
      "id": "half.funds.sqz.7",
@@ -7255,10 +7274,10 @@
    },
    "summary": {
     "n": 225,
-    "mute": 12,
+    "mute": 13,
     "cut": 18,
     "back": 6,
-    "changed": 0
+    "changed": 1
    },
    "rules": {
     "bot.spot.live": 0.5,
@@ -7271,6 +7290,7 @@
     "idea.funds.brk": 0,
     "idea.funds.pull": 0,
     "idea.funds.vrev": 0,
+    "idea.funds.rsi": 0,
     "idea.funds.mom": 0,
     "idea.funds.sqz": 0.5,
     "half.spot.vrev.6": 0.5,
@@ -10082,7 +10102,7 @@
    }
   },
   "letf": {
-   "at": "2026-12-03T21:51:57.461Z",
+   "at": "2026-12-03T23:15:30.465Z",
    "items": [
     {
      "id": "rev.all.15m",
@@ -10261,8 +10281,8 @@
      "ev": 0.003921154052106892,
      "z": 1.8096694335205528,
      "hit": 1,
-     "older": 0.006087933232588839,
-     "recent": 0.0017543748716249453,
+     "older": 0.0017543748716249453,
+     "recent": 0.006087933232588839,
      "status": "watch",
      "factor": 1,
      "why": "too few results",
@@ -10983,10 +11003,10 @@
      "desc": "Fund page trade plan (setupOf on the underlying's 5-min bars, LONG/SHORT SETUP and LEAN): LIMIT entry 0.5 × 5-min ATR, alive 60 min, counts only when touched; exit at the plan's stop or target or 60 min after the fill; cost 0.02% of the underlying; one per underlying per hour",
      "unit": "ret",
      "n": 428,
-     "ev": 0.0010757421107760027,
-     "z": 1.832478636633697,
+     "ev": 0.001075742110776003,
+     "z": 1.8324786366336974,
      "hit": 0.5280373831775701,
-     "older": 0.00012032551149139864,
+     "older": 0.00012032551149139867,
      "recent": 0.002031158710060606,
      "status": "watch",
      "factor": 1,
@@ -12042,7 +12062,7 @@
      "z": 2.4825329687404554,
      "hit": 0.584070796460177,
      "older": 0.0008810071879731249,
-     "recent": 0.0051133276445596045,
+     "recent": 0.005113327644559604,
      "status": "back",
      "factor": 1.25,
      "why": "proven positive EV",
@@ -12438,11 +12458,11 @@
      "desc": "Fund page trade plan, only LEAN LONG / LEAN SHORT (2 of 3 filters): as plan.setup.60m",
      "unit": "ret",
      "n": 315,
-     "ev": 0.0003797509369705931,
-     "z": 0.5711564775754012,
+     "ev": 0.0003797509369705933,
+     "z": 0.5711564775754014,
      "hit": 0.5079365079365079,
-     "older": -0.00012238196340832,
-     "recent": 0.0008787057810179935,
+     "older": -0.00012238196340832002,
+     "recent": 0.0008787057810179938,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -12867,7 +12887,7 @@
      "ev": 0.0016037032408919012,
      "z": 2.652793135242539,
      "hit": 0.5607476635514018,
-     "older": 0.0008416087259722418,
+     "older": 0.0008416087259722423,
      "recent": 0.0023657977558115594,
      "status": "back",
      "factor": 1.25,
@@ -13702,8 +13722,8 @@
      "ev": 0.0007646942146667553,
      "z": 1.098424167014081,
      "hit": 0.546031746031746,
-     "older": 0.0004314044634099764,
-     "recent": 0.0010958745371181106,
+     "older": 0.00043140446340997633,
+     "recent": 0.001095874537118111,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -14485,8 +14505,8 @@
      "ev": 0.0013730420629784424,
      "z": 2.179604565973872,
      "hit": 0.5449871465295629,
-     "older": 0.0003813056703391612,
-     "recent": 0.0023596926279631637,
+     "older": 0.0004069860490501705,
+     "recent": 0.0023341439435019553,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be back)",
@@ -14582,7 +14602,7 @@
      "ev": -0.0018896343355508981,
      "z": -1.397816566269178,
      "hit": 0.358974358974359,
-     "older": -0.0018943982073396583,
+     "older": -0.0018943982073396585,
      "recent": -0.0018851086573515754,
      "status": "watch",
      "factor": 1,
@@ -14667,8 +14687,8 @@
      "ev": 0.003228155785274957,
      "z": 2.518055402981413,
      "hit": 0.5943396226415094,
-     "older": 0.0010656837826699464,
-     "recent": 0.005390627787879968,
+     "older": 0.001292470373640471,
+     "recent": 0.0051638411969094425,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be back)",
@@ -14814,11 +14834,11 @@
      "desc": "Fund page trade plan (as plan.setup.60m), only LEAN, when 3+ underlyings gave a plan on the same side at the same signal time",
      "unit": "ret",
      "n": 283,
-     "ev": 0.0006781938136376996,
-     "z": 0.9450242225350453,
+     "ev": 0.0006781938136376992,
+     "z": 0.9450242225350446,
      "hit": 0.5265017667844523,
-     "older": -0.000036841908401342424,
-     "recent": 0.0013881940728454804,
+     "older": 0.000049701282580842004,
+     "recent": 0.0013022603409547193,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be watch)",
