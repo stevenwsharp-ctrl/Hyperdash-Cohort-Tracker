@@ -1,5 +1,5 @@
 {
- "t": "2026-12-11T10:56:44.343Z",
+ "t": "2026-12-11T11:49:47.060Z",
  "note": "factor 0 = mute, 0.5 = cut, 1.25 = back; a factor acts only where a page or bot reads that item id (SOXX bots: idea.* only; bot.*, half.*, live.*, skip.*, pick.*, twin.* and fast.* are shown, not gates); agents read this file every market day",
  "trackers": {
   "soxx": {
@@ -8840,8 +8840,8 @@
      "status": "cut",
      "factor": 0.5,
      "why": "decay: the recent half lost",
-     "prev": "watch",
-     "changed": true
+     "prev": "cut",
+     "changed": false
     },
     {
      "id": "lab.stage.2d",
@@ -9670,8 +9670,8 @@
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
-     "prev": "cut",
-     "changed": true
+     "prev": "watch",
+     "changed": false
     },
     {
      "id": "lab.pick.2d.last60",
@@ -10988,7 +10988,7 @@
     "mute": 2,
     "cut": 20,
     "back": 1,
-    "changed": 2
+    "changed": 0
    },
    "rules": {
     "outlook.flow.24h": 0.5,
@@ -11017,7 +11017,7 @@
    }
   },
   "letf": {
-   "at": "2026-12-11T10:56:43.713Z",
+   "at": "2026-12-11T11:49:46.312Z",
    "items": [
     {
      "id": "rev.all.15m",
@@ -11070,8 +11070,8 @@
      "desc": "Hard reversal detector, HARD turns (score ≥ 1), on the underlying, next 15 min",
      "unit": "ret",
      "n": 39,
-     "ev": -0.0019997880021895846,
-     "z": -1.3595084460095839,
+     "ev": -0.001999788002189584,
+     "z": -1.3595084460095834,
      "hit": 0.3333333333333333,
      "older": -0.0003341484956651883,
      "recent": -0.0035821455333877607,
@@ -11336,8 +11336,8 @@
      "ev": 0.0035013555350365106,
      "z": 2.5486295575691136,
      "hit": 0.6829268292682927,
-     "older": 0.00672667197026737,
-     "recent": 0.0004296255967214061,
+     "older": 0.0066328369893492,
+     "recent": 0.0005189922452149016,
      "status": "back",
      "factor": 1.25,
      "why": "proven positive EV",
@@ -13357,8 +13357,8 @@
      "desc": "Fund page trade plan, only LEAN LONG / LEAN SHORT (2 of 3 filters): as plan.setup.60m",
      "unit": "ret",
      "n": 333,
-     "ev": 0.00087006299064543,
-     "z": 1.3386466248055178,
+     "ev": 0.0008700629906454303,
+     "z": 1.3386466248055182,
      "hit": 0.5075075075075075,
      "older": 0.001911605795812856,
      "recent": -0.00016524303125752034,
@@ -13787,11 +13787,11 @@
      "desc": "Fund page trade plan with NO stop order (as plan.setup.60m, exit at the target or at market 60 min after the fill)",
      "unit": "ret",
      "n": 436,
-     "ev": 0.002337114663947889,
-     "z": 3.8408996948594356,
+     "ev": 0.0023371146639478897,
+     "z": 3.840899694859437,
      "hit": 0.5779816513761468,
-     "older": 0.0032614333772761767,
-     "recent": 0.0014127959506196053,
+     "older": 0.003261433377276178,
+     "recent": 0.001412795950619605,
      "status": "back",
      "factor": 1.25,
      "why": "proven positive EV",
@@ -14286,7 +14286,7 @@
      "z": 4.497908861638639,
      "hit": 0.6990291262135923,
      "older": 0.006575919751455157,
-     "recent": 0.005331520960825777,
+     "recent": 0.005331520960825778,
      "status": "back",
      "factor": 1.25,
      "why": "proven positive EV",
@@ -14622,8 +14622,8 @@
      "desc": "Fund page trade plan, only LEAN LONG / LEAN SHORT, with NO stop order (as plan.setup.lean.60m, exit at the target or 60 min after the fill)",
      "unit": "ret",
      "n": 333,
-     "ev": 0.0012203333219042844,
-     "z": 1.8129243566890907,
+     "ev": 0.0012203333219042848,
+     "z": 1.8129243566890914,
      "hit": 0.5405405405405406,
      "older": 0.0021027802695271153,
      "recent": 0.0003431704877402737,
@@ -15604,8 +15604,8 @@
      "ev": 0.005269431382315367,
      "z": 3.7574127537236865,
      "hit": 0.6631578947368421,
-     "older": 0.0061652678919844215,
-     "recent": 0.004392258133264419,
+     "older": 0.006165267891984421,
+     "recent": 0.004392258133264418,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be back)",
@@ -15755,11 +15755,11 @@
      "desc": "Fund page trade plan (as plan.setup.60m), only LEAN, when 3+ underlyings gave a plan on the same side at the same signal time",
      "unit": "ret",
      "n": 302,
-     "ev": 0.0011933691451976032,
-     "z": 1.7222261393747582,
+     "ev": 0.001193369145197603,
+     "z": 1.722226139374758,
      "hit": 0.5165562913907285,
-     "older": 0.0023478324728448477,
-     "recent": 0.00003890581755036006,
+     "older": 0.0023478324728448473,
+     "recent": 0.00003890581755036002,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be watch)",
