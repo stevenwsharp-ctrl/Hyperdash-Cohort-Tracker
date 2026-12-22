@@ -1,5 +1,5 @@
 {
- "t": "2026-12-22T03:34:46.349Z",
+ "t": "2026-12-22T22:01:13.939Z",
  "note": "factor 0 = mute, 0.5 = cut, 1.25 = back; a factor acts only where a page or bot reads that item id (SOXX bots: idea.* only; bot.*, half.*, live.*, skip.*, pick.*, twin.* and fast.* are shown, not gates); agents read this file every market day",
  "trackers": {
   "soxx": {
@@ -8734,11 +8734,11 @@
      "desc": "Bet lab: Weinstein stage: long stage 2 (rising 150-day average, price above), short stage 4 (fallin · 1 d",
      "unit": "ret",
      "n": 270,
-     "ev": 0.000752353980578556,
-     "z": 0.5021812567799222,
-     "hit": 0.5222222222222223,
-     "older": 0.0013941155028686426,
-     "recent": 0.00011059245828846896,
+     "ev": 0.000695100575933546,
+     "z": 0.46228755686618483,
+     "hit": 0.5259259259259259,
+     "older": 0.0013768724084843448,
+     "recent": 0.000013328743382747097,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -8749,27 +8749,27 @@
      "id": "lab.stage.2d",
      "desc": "Bet lab: Weinstein stage: long stage 2 (rising 150-day average, price above), short stage 4 (fallin · 2 d",
      "unit": "ret",
-     "n": 134,
-     "ev": 0.0035370343891607215,
-     "z": 0.9786827329209224,
-     "hit": 0.5298507462686567,
-     "older": 0.007240691765804508,
-     "recent": -0.00016662298748306353,
-     "status": "cut",
-     "factor": 0.5,
-     "why": "decay: the recent half lost",
+     "n": 133,
+     "ev": 0.0041243162110585,
+     "z": 1.142942439643902,
+     "hit": 0.5413533834586466,
+     "older": 0.008243792059487295,
+     "recent": 0.00006632507678535994,
+     "status": "watch",
+     "factor": 1,
+     "why": "positive, not proven",
      "prev": "cut",
-     "changed": false
+     "changed": true
     },
     {
      "id": "lab.stage.7d",
      "desc": "Bet lab: Weinstein stage: long stage 2 (rising 150-day average, price above), short stage 4 (fallin · 7 d",
      "unit": "ret",
-     "n": 38,
-     "ev": 0.03467041006288287,
-     "z": 2.5920399467712554,
-     "hit": 0.6578947368421053,
-     "older": 0.05949335225449013,
+     "n": 37,
+     "ev": 0.03120134703344108,
+     "z": 2.350912120048722,
+     "hit": 0.6486486486486487,
+     "older": 0.05374155281572689,
      "recent": 0.009847467871275578,
      "status": "back",
      "factor": 1.25,
@@ -8782,11 +8782,11 @@
      "desc": "Bet lab: Relative strength vs its industry: long the leaders of their peer group, short the laggard · 1 d",
      "unit": "ret",
      "n": 270,
-     "ev": -0.0008769889382942004,
-     "z": -0.6045709523524516,
+     "ev": -0.0010354284985889496,
+     "z": -0.7072340717064183,
      "hit": 0.5037037037037037,
-     "older": -0.000698225350255082,
-     "recent": -0.001055752526333318,
+     "older": -0.0007453850615779667,
+     "recent": -0.0013254719355999328,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -8797,12 +8797,12 @@
      "id": "lab.rs-peer.2d",
      "desc": "Bet lab: Relative strength vs its industry: long the leaders of their peer group, short the laggard · 2 d",
      "unit": "ret",
-     "n": 135,
-     "ev": -0.0013794954495891967,
-     "z": -0.4548907783921894,
-     "hit": 0.4888888888888889,
-     "older": -0.0008711211726880925,
-     "recent": -0.0018803936341829331,
+     "n": 134,
+     "ev": -0.0019345358264281562,
+     "z": -0.6242517125027293,
+     "hit": 0.48507462686567165,
+     "older": -0.0008810703190558778,
+     "recent": -0.002988001333800435,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -8813,11 +8813,11 @@
      "id": "lab.rs-peer.7d",
      "desc": "Bet lab: Relative strength vs its industry: long the leaders of their peer group, short the laggard · 7 d",
      "unit": "ret",
-     "n": 38,
-     "ev": -0.002163249116669756,
-     "z": -0.19412764279024522,
-     "hit": 0.5263157894736842,
-     "older": -0.014217267790697775,
+     "n": 37,
+     "ev": -0.002529451192595001,
+     "z": -0.22105545509215913,
+     "hit": 0.5135135135135135,
+     "older": -0.015639684206434558,
      "recent": 0.009890769557358264,
      "status": "watch",
      "factor": 1,
@@ -8830,14 +8830,14 @@
      "desc": "Bet lab: Catch-up: long laggards of a rising industry, short leaders of a falling one (peers pull i · 1 d",
      "unit": "ret",
      "n": 266,
-     "ev": -0.00034076308551176813,
-     "z": -0.179112778549247,
-     "hit": 0.4699248120300752,
-     "older": -0.0005748593433342502,
-     "recent": -0.00010666682768928504,
+     "ev": 0.00005975748699947188,
+     "z": 0.03068872071985602,
+     "hit": 0.47368421052631576,
+     "older": -0.0005398848044708754,
+     "recent": 0.0006593997784698203,
      "status": "watch",
      "factor": 1,
-     "why": "negative, weak evidence",
+     "why": "positive, not proven",
      "prev": "watch",
      "changed": false
     },
@@ -8845,12 +8845,12 @@
      "id": "lab.laggard.2d",
      "desc": "Bet lab: Catch-up: long laggards of a rising industry, short leaders of a falling one (peers pull i · 2 d",
      "unit": "ret",
-     "n": 131,
-     "ev": 0.00215206314070904,
-     "z": 0.4351998957585854,
-     "hit": 0.4961832061068702,
-     "older": 0.001921394088375858,
-     "recent": 0.00237923720740081,
+     "n": 130,
+     "ev": 0.0034806581142186473,
+     "z": 0.68835806968807,
+     "hit": 0.5,
+     "older": 0.0023104333249138083,
+     "recent": 0.0046508829035234855,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -8861,12 +8861,12 @@
      "id": "lab.laggard.7d",
      "desc": "Bet lab: Catch-up: long laggards of a rising industry, short leaders of a falling one (peers pull i · 7 d",
      "unit": "ret",
-     "n": 35,
-     "ev": -0.02539206188343177,
-     "z": -1.6390980288339339,
-     "hit": 0.34285714285714286,
-     "older": -0.0062338504875045515,
-     "recent": -0.04348592820180749,
+     "n": 34,
+     "ev": -0.02300047809916343,
+     "z": -1.459166292774455,
+     "hit": 0.35294117647058826,
+     "older": -0.001987469760807208,
+     "recent": -0.04401348643751965,
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
@@ -8878,11 +8878,11 @@
      "desc": "Bet lab: Sector rotation: long the strongest industries, short the weakest (30-day median move vs a · 1 d",
      "unit": "ret",
      "n": 270,
-     "ev": 0.0008673515842225657,
-     "z": 0.7198426910479334,
+     "ev": 0.0008307470593565177,
+     "z": 0.6877780493442568,
      "hit": 0.5185185185185185,
-     "older": -0.0011823786788942112,
-     "recent": 0.0029170818473393434,
+     "older": -0.0009970608137708091,
+     "recent": 0.0026585549324838445,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -8893,12 +8893,12 @@
      "id": "lab.group-mom.2d",
      "desc": "Bet lab: Sector rotation: long the strongest industries, short the weakest (30-day median move vs a · 2 d",
      "unit": "ret",
-     "n": 135,
-     "ev": 0.0009622155111052057,
-     "z": 0.32116834801004224,
-     "hit": 0.5185185185185185,
-     "older": -0.004189048150321608,
-     "recent": 0.006037725295158095,
+     "n": 134,
+     "ev": 0.001116967590391201,
+     "z": 0.3698413604697486,
+     "hit": 0.5223880597014925,
+     "older": -0.0039668424727723655,
+     "recent": 0.006200777653554765,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -8909,15 +8909,15 @@
      "id": "lab.group-mom.7d",
      "desc": "Bet lab: Sector rotation: long the strongest industries, short the weakest (30-day median move vs a · 7 d",
      "unit": "ret",
-     "n": 37,
-     "ev": -0.0007352271340408939,
-     "z": -0.085724373506314,
-     "hit": 0.5945945945945946,
-     "older": -0.013736486564410037,
-     "recent": 0.011581755484203558,
+     "n": 36,
+     "ev": 0.00017646261866144567,
+     "z": 0.02012501900581601,
+     "hit": 0.6111111111111112,
+     "older": -0.017622523228515548,
+     "recent": 0.017975448465838442,
      "status": "watch",
      "factor": 1,
-     "why": "negative, weak evidence",
+     "why": "positive, not proven",
      "prev": "watch",
      "changed": false
     },
@@ -8926,11 +8926,11 @@
      "desc": "Bet lab: Young listings: short markets listed on Hyperliquid in the last 90 days (supply unlocks, h · 1 d",
      "unit": "ret",
      "n": 251,
-     "ev": -0.0003373336606178866,
-     "z": -0.14404657084623868,
-     "hit": 0.47410358565737054,
-     "older": -0.0022132490770457127,
-     "recent": 0.0015236935382192398,
+     "ev": -0.0001186823020024439,
+     "z": -0.05083974520074526,
+     "hit": 0.47808764940239046,
+     "older": -0.0020498203379872406,
+     "recent": 0.001797129241633264,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -8942,11 +8942,11 @@
      "desc": "Bet lab: Young listings: short markets listed on Hyperliquid in the last 90 days (supply unlocks, h · 2 d",
      "unit": "ret",
      "n": 120,
-     "ev": 0.0021546515747607117,
-     "z": 0.3439191909195372,
+     "ev": 0.0018701616452230611,
+     "z": 0.29799782871695935,
      "hit": 0.4666666666666667,
-     "older": -0.0016542810345814046,
-     "recent": 0.005963584184102829,
+     "older": -0.001266409861109837,
+     "recent": 0.005006733151555959,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -8957,12 +8957,12 @@
      "id": "lab.new-listing.7d",
      "desc": "Bet lab: Young listings: short markets listed on Hyperliquid in the last 90 days (supply unlocks, h · 7 d",
      "unit": "ret",
-     "n": 27,
-     "ev": -0.014015606925968559,
-     "z": -0.7081372489407559,
-     "hit": 0.4444444444444444,
-     "older": -0.04076127539973186,
-     "recent": 0.010819656656811649,
+     "n": 26,
+     "ev": -0.008786598544197187,
+     "z": -0.4429207798544533,
+     "hit": 0.46153846153846156,
+     "older": -0.03474118522828554,
+     "recent": 0.017167988139891163,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -8974,11 +8974,11 @@
      "desc": "Bet lab: Life cycle: long near all-time highs (within 10%: nothing overhead), short broken charts ( · 1 d",
      "unit": "ret",
      "n": 270,
-     "ev": -0.00040298988767240566,
-     "z": -0.3441782287431579,
+     "ev": -0.0004209285105223704,
+     "z": -0.35873107651060343,
      "hit": 0.46296296296296297,
-     "older": 0.000027341578889203718,
-     "recent": -0.000833321354234015,
+     "older": -0.00017114702293997413,
+     "recent": -0.0006707099981047653,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -8989,17 +8989,17 @@
      "id": "lab.ath.2d",
      "desc": "Bet lab: Life cycle: long near all-time highs (within 10%: nothing overhead), short broken charts ( · 2 d",
      "unit": "ret",
-     "n": 135,
-     "ev": 0.00014605734895992793,
-     "z": 0.0480842886136791,
-     "hit": 0.5037037037037037,
-     "older": 0.0011176388025472808,
-     "recent": -0.0008112361420746701,
-     "status": "cut",
-     "factor": 0.5,
-     "why": "decay: the recent half lost",
+     "n": 134,
+     "ev": -0.000041173742248376925,
+     "z": -0.01351226022733887,
+     "hit": 0.5074626865671642,
+     "older": 0.001096000724058596,
+     "recent": -0.0011783482085553497,
+     "status": "watch",
+     "factor": 1,
+     "why": "negative, weak evidence",
      "prev": "cut",
-     "changed": false
+     "changed": true
     },
     {
      "id": "lab.ath.7d",
@@ -9022,14 +9022,14 @@
      "desc": "Bet lab: Fade the extreme: after a 14-day move over ±50%, bet on part of it coming back · 1 d",
      "unit": "ret",
      "n": 270,
-     "ev": -0.00010745683253123004,
-     "z": -0.048423692765036504,
+     "ev": 0.0000950945569447312,
+     "z": 0.04264743471980974,
      "hit": 0.48148148148148145,
-     "older": -0.0020526300071168776,
-     "recent": 0.0018377163420544179,
+     "older": -0.0021552301693239877,
+     "recent": 0.002345419283213451,
      "status": "watch",
      "factor": 1,
-     "why": "negative, weak evidence",
+     "why": "positive, not proven",
      "prev": "watch",
      "changed": false
     },
@@ -9037,12 +9037,12 @@
      "id": "lab.pump-fade.2d",
      "desc": "Bet lab: Fade the extreme: after a 14-day move over ±50%, bet on part of it coming back · 2 d",
      "unit": "ret",
-     "n": 134,
-     "ev": 0.003077210130754736,
-     "z": 0.5921565736380182,
-     "hit": 0.5597014925373134,
-     "older": 0.002263389009590284,
-     "recent": 0.0038910312519191913,
+     "n": 133,
+     "ev": 0.0034320496347892584,
+     "z": 0.6557412370879719,
+     "hit": 0.5714285714285714,
+     "older": 0.002436407016611293,
+     "recent": 0.004412831915382482,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -9053,11 +9053,11 @@
      "id": "lab.pump-fade.7d",
      "desc": "Bet lab: Fade the extreme: after a 14-day move over ±50%, bet on part of it coming back · 7 d",
      "unit": "ret",
-     "n": 36,
-     "ev": -0.026125812847872413,
-     "z": -1.6158195309853622,
-     "hit": 0.3888888888888889,
-     "older": -0.039113134443379494,
+     "n": 35,
+     "ev": -0.027208655129210522,
+     "z": -1.6390584968436557,
+     "hit": 0.37142857142857144,
+     "older": -0.04210647570469367,
      "recent": -0.013138491252365311,
      "status": "cut",
      "factor": 0.5,
@@ -9070,11 +9070,11 @@
      "desc": "Bet lab: Tide: when its market (Bitcoin or the S&P 500) is above its 50-day average, long the high- · 1 d",
      "unit": "ret",
      "n": 269,
-     "ev": -0.002333646503622679,
-     "z": -1.6087822414001833,
-     "hit": 0.44609665427509293,
-     "older": -0.0006361756535326498,
-     "recent": -0.004018543495563893,
+     "ev": -0.0024758838447123447,
+     "z": -1.7074657974393794,
+     "hit": 0.4423791821561338,
+     "older": -0.0007665028121184583,
+     "recent": -0.004172602795583314,
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
@@ -9085,12 +9085,12 @@
      "id": "lab.beta-tide.2d",
      "desc": "Bet lab: Tide: when its market (Bitcoin or the S&P 500) is above its 50-day average, long the high- · 2 d",
      "unit": "ret",
-     "n": 133,
-     "ev": -0.000967687278419925,
-     "z": -0.30430215805281813,
-     "hit": 0.45112781954887216,
-     "older": 0.0004633672561155017,
-     "recent": -0.0023773827900518377,
+     "n": 132,
+     "ev": -0.0023653498086107587,
+     "z": -0.7622720450195025,
+     "hit": 0.4393939393939394,
+     "older": -0.0004418863701921505,
+     "recent": -0.004288813247029367,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -9101,11 +9101,11 @@
      "id": "lab.beta-tide.7d",
      "desc": "Bet lab: Tide: when its market (Bitcoin or the S&P 500) is above its 50-day average, long the high- · 7 d",
      "unit": "ret",
-     "n": 38,
-     "ev": 0.011210886251979498,
-     "z": 1.1533488569755064,
-     "hit": 0.5263157894736842,
-     "older": 0.02370033399384922,
+     "n": 37,
+     "ev": 0.011803280403026029,
+     "z": 1.184106991926573,
+     "hit": 0.5405405405405406,
+     "older": 0.02561189128999318,
      "recent": -0.0012785614898902322,
      "status": "cut",
      "factor": 0.5,
@@ -9118,11 +9118,11 @@
      "desc": "Bet lab: Coiled spring: volatility at under 60% of its own normal; bet in the direction of the last · 1 d",
      "unit": "ret",
      "n": 268,
-     "ev": -0.0007663529688918296,
-     "z": -0.6113794024807584,
-     "hit": 0.44402985074626866,
-     "older": -0.0017764308394188025,
-     "recent": 0.00024372490163514362,
+     "ev": -0.0007885770409451537,
+     "z": -0.6287195994554095,
+     "hit": 0.44029850746268656,
+     "older": -0.001824100503291447,
+     "recent": 0.0002469464214011398,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -9133,12 +9133,12 @@
      "id": "lab.vol-squeeze.2d",
      "desc": "Bet lab: Coiled spring: volatility at under 60% of its own normal; bet in the direction of the last · 2 d",
      "unit": "ret",
-     "n": 132,
-     "ev": -0.0007311944496588701,
-     "z": -0.20041040136722554,
-     "hit": 0.49242424242424243,
-     "older": 0.0009239320692001528,
-     "recent": -0.0023863209685178926,
+     "n": 131,
+     "ev": -0.0008139415934709943,
+     "z": -0.22109742112104497,
+     "hit": 0.48854961832061067,
+     "older": 0.0008890999228882639,
+     "recent": -0.002491179450491475,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -9149,11 +9149,11 @@
      "id": "lab.vol-squeeze.7d",
      "desc": "Bet lab: Coiled spring: volatility at under 60% of its own normal; bet in the direction of the last · 7 d",
      "unit": "ret",
-     "n": 36,
-     "ev": 0.013279320401000584,
-     "z": 1.3474291817013844,
-     "hit": 0.4444444444444444,
-     "older": -0.004100854630357535,
+     "n": 35,
+     "ev": 0.012043769353960917,
+     "z": 1.1970735648628859,
+     "hit": 0.42857142857142855,
+     "older": -0.007666999434930854,
      "recent": 0.03065949543235871,
      "status": "watch",
      "factor": 1,
@@ -9166,11 +9166,11 @@
      "desc": "Bet lab: Life stage of the company or coin: young (listed 2021 or later) and small or mid size = lo · 1 d",
      "unit": "ret",
      "n": 270,
-     "ev": -0.0017763624202419678,
-     "z": -1.995142796084573,
+     "ev": -0.0017671317696239535,
+     "z": -1.985191467548831,
      "hit": 0.4777777777777778,
-     "older": -0.003173983630235558,
-     "recent": -0.000378741210248377,
+     "older": -0.003183861252523492,
+     "recent": -0.0003504022867244158,
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
@@ -9181,12 +9181,12 @@
      "id": "lab.young-small.2d",
      "desc": "Bet lab: Life stage of the company or coin: young (listed 2021 or later) and small or mid size = lo · 2 d",
      "unit": "ret",
-     "n": 135,
-     "ev": -0.003455197221850309,
-     "z": -1.9765555493583529,
-     "hit": 0.4148148148148148,
-     "older": -0.005567936963114795,
-     "recent": -0.0013735271826632424,
+     "n": 134,
+     "ev": -0.0032804082567025336,
+     "z": -1.8695354158245399,
+     "hit": 0.417910447761194,
+     "older": -0.005484878049299721,
+     "recent": -0.0010759384641053447,
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
@@ -9197,12 +9197,12 @@
      "id": "lab.young-small.7d",
      "desc": "Bet lab: Life stage of the company or coin: young (listed 2021 or later) and small or mid size = lo · 7 d",
      "unit": "ret",
-     "n": 37,
-     "ev": -0.010482585394158755,
-     "z": -1.3181594126889076,
-     "hit": 0.40540540540540543,
-     "older": -0.01913880322486364,
-     "recent": -0.002281957975596233,
+     "n": 36,
+     "ev": -0.009553924453447231,
+     "z": -1.1765111982812542,
+     "hit": 0.4166666666666667,
+     "older": -0.013136410474035552,
+     "recent": -0.005971438432858914,
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
@@ -9214,13 +9214,13 @@
      "desc": "Bet lab: the blended setups shown on the sites (top 6 long + 6 short, limit entry, vs the same order on every market), walk-forward, 1 d",
      "unit": "ret",
      "n": 230,
-     "ev": -0.0004244836220596563,
-     "z": -0.3448619101060984,
+     "ev": -0.0005487781486688244,
+     "z": -0.44443227084171527,
      "hit": 0.4826086956521739,
-     "older": -0.001310561069452005,
-     "recent": 0.0004615938253326916,
-     "fill": 0.7080459770114943,
-     "gated": false,
+     "older": -0.0012942585461730304,
+     "recent": 0.0001967022488353812,
+     "fill": 0.6957831325301205,
+     "gated": true,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -9231,13 +9231,13 @@
      "id": "lab.setup.2d",
      "desc": "Bet lab: the blended setups shown on the sites (top 6 long + 6 short, limit entry, vs the same order on every market), walk-forward, 2 d",
      "unit": "ret",
-     "n": 104,
-     "ev": -0.003676721460067186,
-     "z": -0.903987827646391,
-     "hit": 0.46153846153846156,
-     "older": -0.0026874059251063005,
-     "recent": -0.004666036995028073,
-     "fill": 0.5950184501845018,
+     "n": 103,
+     "ev": -0.002989094212827519,
+     "z": -0.7204212075769717,
+     "hit": 0.46601941747572817,
+     "older": -0.002267512967123886,
+     "recent": -0.0036967988961137755,
+     "fill": 0.5892040256175664,
      "gated": true,
      "status": "watch",
      "factor": 1,
@@ -9249,13 +9249,13 @@
      "id": "lab.setup.7d",
      "desc": "Bet lab: the blended setups shown on the sites (top 6 long + 6 short, limit entry, vs the same order on every market), walk-forward, 7 d",
      "unit": "ret",
-     "n": 17,
-     "ev": -0.010878831312050972,
-     "z": -0.6690491728393724,
-     "hit": 0.29411764705882354,
-     "older": -0.0112923412910757,
-     "recent": -0.01051126688625121,
-     "fill": 0.5023923444976076,
+     "n": 16,
+     "ev": -0.004687104442671755,
+     "z": -0.29283241283359446,
+     "hit": 0.3125,
+     "older": -0.006892628661731642,
+     "recent": -0.0024815802236118644,
+     "fill": 0.48947368421052634,
      "gated": true,
      "status": "watch",
      "factor": 1,
@@ -9268,11 +9268,11 @@
      "desc": "Bet lab idea rule \"cur\" (walk-forward, past bets only), 1 d, per step",
      "unit": "ret",
      "n": 250,
-     "ev": -0.00039052493229488377,
-     "z": -0.34491497763009804,
+     "ev": -0.0005048758967753184,
+     "z": -0.44449455877054433,
      "hit": 0.444,
-     "older": -0.0010836937867601372,
-     "recent": 0.0003026439221703686,
+     "older": -0.0014466546871812556,
+     "recent": 0.00043690289363061886,
      "live": false,
      "status": "watch",
      "factor": 1,
@@ -9285,12 +9285,12 @@
      "desc": "Bet lab idea rule \"strict\" (walk-forward, past bets only), 1 d, per step",
      "unit": "ret",
      "n": 250,
-     "ev": 0.0011118705997641063,
-     "z": 1.092039517782258,
-     "hit": 0.368,
-     "older": 0.00013625259069339034,
-     "recent": 0.002087488608834822,
-     "live": true,
+     "ev": 0.0009075886646749826,
+     "z": 0.8886734506133195,
+     "hit": 0.364,
+     "older": -0.00004860201465742392,
+     "recent": 0.0018637793440073895,
+     "live": false,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -9302,11 +9302,11 @@
      "desc": "Bet lab idea rule \"recent\" (walk-forward, past bets only), 1 d, per step",
      "unit": "ret",
      "n": 250,
-     "ev": 0.0014167932686119397,
-     "z": 1.0735996303040574,
+     "ev": 0.0015221948618798218,
+     "z": 1.1175450981976596,
      "hit": 0.512,
-     "older": -0.001321356754693904,
-     "recent": 0.004154943291917785,
+     "older": -0.0005806020983078758,
+     "recent": 0.00362499182206752,
      "live": false,
      "status": "watch",
      "factor": 1,
@@ -9319,11 +9319,11 @@
      "desc": "Bet lab idea rule \"gate\" (walk-forward, past bets only), 1 d, per step",
      "unit": "ret",
      "n": 250,
-     "ev": 0.0004222977581525042,
-     "z": 0.4898873439968005,
-     "hit": 0.224,
-     "older": -0.000558498209538919,
-     "recent": 0.0014030937258439275,
+     "ev": 0.0003590086740974719,
+     "z": 0.41330789467046974,
+     "hit": 0.228,
+     "older": -0.00047315552919859424,
+     "recent": 0.0011911728773935381,
      "live": false,
      "status": "watch",
      "factor": 1,
@@ -9333,32 +9333,32 @@
     },
     {
      "id": "lab.setup.1d.chosen",
-     "desc": "Bet lab: the setups with the rule picked on the older half (\"strict\"), 1 d, scored on the newer half only (from 2026-08-18)",
+     "desc": "Bet lab: the setups with the rule picked on the older half (\"none\"), 1 d, scored on the newer half only (from 2026-08-19)",
      "unit": "ret",
      "n": 125,
-     "ev": 0.002087488608834822,
-     "z": 1.5312149738703447,
-     "hit": 0.32,
-     "rule": "strict",
-     "gated": false,
+     "ev": 0,
+     "z": 0,
+     "hit": 0,
+     "rule": "none",
+     "gated": true,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
      "prev": "watch",
      "changed": false,
      "rulePrev": "strict",
-     "ruleChanged": false
+     "ruleChanged": true
     },
     {
      "id": "lab.rule.2d.cur",
      "desc": "Bet lab idea rule \"cur\" (walk-forward, past bets only), 2 d, per step",
      "unit": "ret",
-     "n": 115,
-     "ev": -0.0033250350595390205,
-     "z": -0.9040644989405929,
-     "hit": 0.41739130434782606,
-     "older": -0.0033879262469518816,
-     "recent": -0.0032632282029436198,
+     "n": 114,
+     "ev": -0.0027006728414143374,
+     "z": -0.7205850101130484,
+     "hit": 0.42105263157894735,
+     "older": -0.002965085075334172,
+     "recent": -0.0024362606074945,
      "live": false,
      "status": "watch",
      "factor": 1,
@@ -9370,12 +9370,12 @@
      "id": "lab.rule.2d.strict",
      "desc": "Bet lab idea rule \"strict\" (walk-forward, past bets only), 2 d, per step",
      "unit": "ret",
-     "n": 115,
-     "ev": -0.0010402615261857354,
-     "z": -0.34719823213455875,
-     "hit": 0.3565217391304348,
-     "older": 0.00018261122838442387,
-     "recent": -0.0022420502677460642,
+     "n": 114,
+     "ev": -0.000837966041483773,
+     "z": -0.2778714099886964,
+     "hit": 0.35964912280701755,
+     "older": 0.0006054524000021336,
+     "recent": -0.002281384482969679,
      "live": false,
      "status": "watch",
      "factor": 1,
@@ -9387,12 +9387,12 @@
      "id": "lab.rule.2d.recent",
      "desc": "Bet lab idea rule \"recent\" (walk-forward, past bets only), 2 d, per step",
      "unit": "ret",
-     "n": 115,
-     "ev": 0.0018874214996043395,
-     "z": 0.5705756226458432,
-     "hit": 0.5304347826086957,
-     "older": -0.0007485112427415484,
-     "recent": 0.004477907125702883,
+     "n": 114,
+     "ev": 0.0023739839822433913,
+     "z": 0.7101055752332307,
+     "hit": 0.5350877192982456,
+     "older": -0.00021756948099360652,
+     "recent": 0.004965537445480388,
      "live": false,
      "status": "watch",
      "factor": 1,
@@ -9404,12 +9404,12 @@
      "id": "lab.rule.2d.gate",
      "desc": "Bet lab idea rule \"gate\" (walk-forward, past bets only), 2 d, per step",
      "unit": "ret",
-     "n": 115,
-     "ev": 0.000053956550652295974,
-     "z": 0.02932822333970528,
-     "hit": 0.16521739130434782,
-     "older": 0.0024608091860864635,
-     "recent": -0.002311398625550248,
+     "n": 114,
+     "ev": 0.00026585043953704807,
+     "z": 0.14420126828565416,
+     "hit": 0.16666666666666666,
+     "older": 0.002883650357704173,
+     "recent": -0.002351949478630077,
      "live": true,
      "status": "cut",
      "factor": 0.5,
@@ -9419,12 +9419,12 @@
     },
     {
      "id": "lab.setup.2d.chosen",
-     "desc": "Bet lab: the setups with the rule picked on the older half (\"gate\"), 2 d, scored on the newer half only (from 2026-08-27)",
+     "desc": "Bet lab: the setups with the rule picked on the older half (\"gate\"), 2 d, scored on the newer half only (from 2026-08-29)",
      "unit": "ret",
-     "n": 58,
-     "ev": -0.002311398625550248,
-     "z": -2.0156645364259944,
-     "hit": 0.017241379310344827,
+     "n": 57,
+     "ev": -0.002351949478630077,
+     "z": -2.01661560722515,
+     "hit": 0.017543859649122806,
      "rule": "gate",
      "gated": true,
      "status": "mute",
@@ -9440,15 +9440,15 @@
      "desc": "Bet lab pick procedure \"half\" (walk-forward, each pick from ended steps only), 1 d, per step",
      "unit": "ret",
      "n": 210,
-     "ev": 0.0005748715919300333,
-     "z": 0.5149347731689907,
-     "hit": 0.319047619047619,
-     "older": -0.0010687299739019715,
-     "recent": 0.002218473157762039,
-     "switches": 4,
+     "ev": 0.00011061177932516213,
+     "z": 0.1018154612654554,
+     "hit": 0.3047619047619048,
+     "older": -0.0013988050290214534,
+     "recent": 0.0016200285876717783,
+     "switches": 6,
      "live": true,
-     "from": "2026-05-25",
-     "split": "2026-09-07",
+     "from": "2026-05-26",
+     "split": "2026-09-08",
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -9460,15 +9460,15 @@
      "desc": "Bet lab pick procedure \"best\" (walk-forward, each pick from ended steps only), 1 d, per step",
      "unit": "ret",
      "n": 210,
-     "ev": 0.00032032725778764455,
-     "z": 0.25068902704808216,
+     "ev": 0.0005146715600409234,
+     "z": 0.3846774853764809,
      "hit": 0.3952380952380952,
-     "older": -0.0009257339372093153,
-     "recent": 0.001566388452784605,
-     "switches": 14,
+     "older": -0.0012802432173525866,
+     "recent": 0.0023095863374344335,
+     "switches": 13,
      "live": false,
-     "from": "2026-05-25",
-     "split": "2026-09-07",
+     "from": "2026-05-26",
+     "split": "2026-09-08",
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -9480,15 +9480,15 @@
      "desc": "Bet lab pick procedure \"last60\" (walk-forward, each pick from ended steps only), 1 d, per step",
      "unit": "ret",
      "n": 210,
-     "ev": 0.0008891260479111203,
-     "z": 0.8132451625752273,
-     "hit": 0.319047619047619,
-     "older": 0.0003544510102783755,
-     "recent": 0.0014238010855438655,
-     "switches": 23,
+     "ev": 0.0006010190768438234,
+     "z": 0.5455181739169757,
+     "hit": 0.3142857142857143,
+     "older": 0.00009651681338885378,
+     "recent": 0.0011055213402987926,
+     "switches": 24,
      "live": false,
-     "from": "2026-05-25",
-     "split": "2026-09-07",
+     "from": "2026-05-26",
+     "split": "2026-09-08",
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -9500,15 +9500,15 @@
      "desc": "Bet lab pick procedure \"margin\" (walk-forward, each pick from ended steps only), 1 d, per step",
      "unit": "ret",
      "n": 210,
-     "ev": -0.0010815283009274089,
-     "z": -0.7840210371783747,
-     "hit": 0.4523809523809524,
-     "older": -0.0038291611863429473,
-     "recent": 0.0016661045844881294,
-     "switches": 21,
+     "ev": -0.00022983186117272436,
+     "z": -0.158803196951726,
+     "hit": 0.44761904761904764,
+     "older": -0.002682203182606965,
+     "recent": 0.002222539460261517,
+     "switches": 13,
      "live": false,
-     "from": "2026-05-25",
-     "split": "2026-09-07",
+     "from": "2026-05-26",
+     "split": "2026-09-08",
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -9520,15 +9520,15 @@
      "desc": "Bet lab pick procedure \"cur\" (walk-forward, each pick from ended steps only), 1 d, per step",
      "unit": "ret",
      "n": 210,
-     "ev": -0.0009652812138134986,
-     "z": -0.7946663061262473,
-     "hit": 0.4142857142857143,
-     "older": -0.0025959783397045333,
-     "recent": 0.0006654159120775355,
+     "ev": -0.00116768550894476,
+     "z": -0.9572574102488355,
+     "hit": 0.4095238095238095,
+     "older": -0.002368008464127797,
+     "recent": 0.000032637446238275375,
      "switches": 0,
      "live": false,
-     "from": "2026-05-25",
-     "split": "2026-09-07",
+     "from": "2026-05-26",
+     "split": "2026-09-08",
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -9539,36 +9539,36 @@
      "id": "lab.pick.2d.half",
      "desc": "Bet lab pick procedure \"half\" (walk-forward, each pick from ended steps only), 2 d, per step",
      "unit": "ret",
-     "n": 75,
-     "ev": -0.0033487280952375926,
-     "z": -1.080708418877411,
-     "hit": 0.28,
-     "older": -0.007227589100646939,
-     "recent": 0.0004280576205557175,
+     "n": 74,
+     "ev": -0.001539528262617721,
+     "z": -0.46914637966217587,
+     "hit": 0.3108108108108108,
+     "older": -0.004168055811791224,
+     "recent": 0.0010889992865557815,
      "switches": 5,
      "live": true,
-     "from": "2026-07-24",
-     "split": "2026-10-06",
-     "status": "cut",
-     "factor": 0.5,
-     "why": "negative EV, not yet proven",
+     "from": "2026-07-26",
+     "split": "2026-10-08",
+     "status": "watch",
+     "factor": 1,
+     "why": "negative, weak evidence",
      "prev": "cut",
-     "changed": false
+     "changed": true
     },
     {
      "id": "lab.pick.2d.best",
      "desc": "Bet lab pick procedure \"best\" (walk-forward, each pick from ended steps only), 2 d, per step",
      "unit": "ret",
-     "n": 75,
-     "ev": -0.0016959243413148181,
-     "z": -0.4336183029729738,
-     "hit": 0.24,
+     "n": 74,
+     "ev": -0.00132048068729153,
+     "z": -0.3303350696982208,
+     "hit": 0.24324324324324326,
      "older": -0.0007693541723516833,
-     "recent": -0.002598111084778922,
+     "recent": -0.0018716072022313755,
      "switches": 6,
      "live": false,
-     "from": "2026-07-24",
-     "split": "2026-10-06",
+     "from": "2026-07-26",
+     "split": "2026-10-08",
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -9579,16 +9579,16 @@
      "id": "lab.pick.2d.last60",
      "desc": "Bet lab pick procedure \"last60\" (walk-forward, each pick from ended steps only), 2 d, per step",
      "unit": "ret",
-     "n": 75,
-     "ev": 0.00014561380750753418,
-     "z": 0.04481014648852944,
-     "hit": 0.2,
+     "n": 74,
+     "ev": 0.000545943112190584,
+     "z": 0.16391957517205696,
+     "hit": 0.20270270270270271,
      "older": -0.0007693541723516833,
-     "recent": 0.0010365036826336142,
+     "recent": 0.0018612403967328513,
      "switches": 13,
      "live": false,
-     "from": "2026-07-24",
-     "split": "2026-10-06",
+     "from": "2026-07-26",
+     "split": "2026-10-08",
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -9599,16 +9599,16 @@
      "id": "lab.pick.2d.margin",
      "desc": "Bet lab pick procedure \"margin\" (walk-forward, each pick from ended steps only), 2 d, per step",
      "unit": "ret",
-     "n": 75,
-     "ev": -0.0018487623241312907,
-     "z": -0.4724438300353823,
-     "hit": 0.24,
-     "older": -0.0010791608942769678,
-     "recent": -0.002598111084778922,
-     "switches": 7,
+     "n": 74,
+     "ev": -0.00132048068729153,
+     "z": -0.3303350696982208,
+     "hit": 0.24324324324324326,
+     "older": -0.0007693541723516833,
+     "recent": -0.0018716072022313755,
+     "switches": 6,
      "live": false,
-     "from": "2026-07-24",
-     "split": "2026-10-06",
+     "from": "2026-07-26",
+     "split": "2026-10-08",
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -9619,31 +9619,31 @@
      "id": "lab.pick.2d.cur",
      "desc": "Bet lab pick procedure \"cur\" (walk-forward, each pick from ended steps only), 2 d, per step",
      "unit": "ret",
-     "n": 75,
-     "ev": -0.0055073945752773116,
-     "z": -1.1879177944008141,
-     "hit": 0.3333333333333333,
-     "older": -0.006411857079749201,
-     "recent": -0.004626733715659944,
+     "n": 74,
+     "ev": -0.0047458292336624245,
+     "z": -0.9924633766071941,
+     "hit": 0.33783783783783783,
+     "older": -0.005814863096274009,
+     "recent": -0.0036767953710508373,
      "switches": 0,
      "live": false,
-     "from": "2026-07-24",
-     "split": "2026-10-06",
-     "status": "cut",
-     "factor": 0.5,
-     "why": "negative EV, not yet proven",
+     "from": "2026-07-26",
+     "split": "2026-10-08",
+     "status": "watch",
+     "factor": 1,
+     "why": "negative, weak evidence",
      "prev": "cut",
-     "changed": false
+     "changed": true
     },
     {
      "id": "lab.pickday.1d.half",
      "desc": "Bet lab pick procedure \"half\", 1 d, DATED record (one closed step per date, from Nov 15 2026)",
      "unit": "ret",
-     "n": 37,
-     "ev": 0.000019216216216216305,
-     "z": 0.009913711883066698,
-     "hit": 0.21621621621621623,
-     "older": 0.0019113333333333335,
+     "n": 38,
+     "ev": 0.00001871052631578956,
+     "z": 0.009917334297590202,
+     "hit": 0.21052631578947367,
+     "older": 0.0018107368421052634,
      "recent": -0.0017733157894736843,
      "status": "cut",
      "factor": 0.5,
@@ -9685,11 +9685,12 @@
       "2026-12-16": 9,
       "2026-12-17": 8,
       "2026-12-18": 5,
-      "2026-12-19": 5
+      "2026-12-19": 5,
+      "2026-12-20": 0
      },
      "live": true,
      "from": "2026-11-13",
-     "to": "2026-12-19",
+     "to": "2026-12-20",
      "vsHalf": null,
      "vsHalfOf": null,
      "prev": "cut",
@@ -9699,15 +9700,15 @@
      "id": "lab.pickday.1d.best",
      "desc": "Bet lab pick procedure \"best\", 1 d, DATED record (one closed step per date, from Nov 15 2026)",
      "unit": "ret",
-     "n": 37,
-     "ev": 0.002530972972972973,
-     "z": 0.5277257053412163,
-     "hit": 0.43243243243243246,
-     "older": 0.005548277777777779,
-     "recent": -0.00032752631578947364,
-     "status": "cut",
-     "factor": 0.5,
-     "why": "decay: the recent half lost",
+     "n": 38,
+     "ev": 0.005417342105263158,
+     "z": 0.9870595436842652,
+     "hit": 0.4473684210526316,
+     "older": 0.006665000000000002,
+     "recent": 0.004169684210526315,
+     "status": "watch",
+     "factor": 1,
+     "why": "positive, not proven",
      "bets": {
       "2026-11-13": null,
       "2026-11-14": null,
@@ -9745,26 +9746,27 @@
       "2026-12-16": 9,
       "2026-12-17": 9,
       "2026-12-18": 4,
-      "2026-12-19": 7
+      "2026-12-19": 7,
+      "2026-12-20": 7
      },
      "live": false,
      "from": "2026-11-13",
-     "to": "2026-12-19",
-     "vsHalf": 24,
-     "vsHalfOf": 37,
+     "to": "2026-12-20",
+     "vsHalf": 25,
+     "vsHalfOf": 38,
      "prev": "cut",
-     "changed": false
+     "changed": true
     },
     {
      "id": "lab.pickday.1d.last60",
      "desc": "Bet lab pick procedure \"last60\", 1 d, DATED record (one closed step per date, from Nov 15 2026)",
      "unit": "ret",
-     "n": 37,
-     "ev": 0.0010528918918918917,
-     "z": 0.2615707165148448,
-     "hit": 0.2702702702702703,
-     "older": 0.006008388888888889,
-     "recent": -0.0036417894736842107,
+     "n": 38,
+     "ev": 0.0010760789473684208,
+     "z": 0.2746517799970196,
+     "hit": 0.2894736842105263,
+     "older": 0.005692157894736842,
+     "recent": -0.00354,
      "status": "cut",
      "factor": 0.5,
      "why": "decay: the recent half lost",
@@ -9805,13 +9807,14 @@
       "2026-12-16": 9,
       "2026-12-17": 9,
       "2026-12-18": 4,
-      "2026-12-19": 7
+      "2026-12-19": 7,
+      "2026-12-20": 4
      },
      "live": false,
      "from": "2026-11-13",
-     "to": "2026-12-19",
-     "vsHalf": 29,
-     "vsHalfOf": 37,
+     "to": "2026-12-20",
+     "vsHalf": 30,
+     "vsHalfOf": 38,
      "prev": "cut",
      "changed": false
     },
@@ -9819,15 +9822,15 @@
      "id": "lab.pickday.1d.margin",
      "desc": "Bet lab pick procedure \"margin\", 1 d, DATED record (one closed step per date, from Nov 15 2026)",
      "unit": "ret",
-     "n": 37,
-     "ev": 0.0021366486486486475,
-     "z": 0.44584512526855846,
-     "hit": 0.43243243243243246,
-     "older": 0.004737722222222222,
-     "recent": -0.00032752631578947364,
-     "status": "cut",
-     "factor": 0.5,
-     "why": "decay: the recent half lost",
+     "n": 38,
+     "ev": 0.005033394736842105,
+     "z": 0.9166936500188885,
+     "hit": 0.4473684210526316,
+     "older": 0.0058971052631578945,
+     "recent": 0.004169684210526315,
+     "status": "watch",
+     "factor": 1,
+     "why": "positive, not proven",
      "bets": {
       "2026-11-13": null,
       "2026-11-14": null,
@@ -9865,26 +9868,27 @@
       "2026-12-16": 9,
       "2026-12-17": 9,
       "2026-12-18": 4,
-      "2026-12-19": 7
+      "2026-12-19": 7,
+      "2026-12-20": 7
      },
      "live": false,
      "from": "2026-11-13",
-     "to": "2026-12-19",
-     "vsHalf": 23,
-     "vsHalfOf": 37,
+     "to": "2026-12-20",
+     "vsHalf": 24,
+     "vsHalfOf": 38,
      "prev": "cut",
-     "changed": false
+     "changed": true
     },
     {
      "id": "lab.pickday.1d.cur",
      "desc": "Bet lab pick procedure \"cur\", 1 d, DATED record (one closed step per date, from Nov 15 2026)",
      "unit": "ret",
-     "n": 37,
-     "ev": -0.0006182702702702703,
-     "z": -0.16375985129869502,
-     "hit": 0.2702702702702703,
-     "older": 0.0035177777777777777,
-     "recent": -0.0045366315789473685,
+     "n": 38,
+     "ev": -0.0005511052631578948,
+     "z": -0.14994488304782372,
+     "hit": 0.2894736842105263,
+     "older": 0.0033326315789473683,
+     "recent": -0.004434842105263157,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
@@ -9925,13 +9929,14 @@
       "2026-12-16": 9,
       "2026-12-17": 8,
       "2026-12-18": 5,
-      "2026-12-19": 5
+      "2026-12-19": 5,
+      "2026-12-20": 4
      },
      "live": false,
      "from": "2026-11-13",
-     "to": "2026-12-19",
-     "vsHalf": 27,
-     "vsHalfOf": 37,
+     "to": "2026-12-20",
+     "vsHalf": 28,
+     "vsHalfOf": 38,
      "prev": "watch",
      "changed": false
     },
@@ -9939,12 +9944,12 @@
      "id": "lab.pickday.2d.half",
      "desc": "Bet lab pick procedure \"half\", 2 d, DATED record (one closed step per date, from Nov 15 2026)",
      "unit": "ret",
-     "n": 21,
-     "ev": -0.010548666666666666,
-     "z": -2.0989840612631068,
-     "hit": 0.14285714285714285,
-     "older": -0.014501200000000002,
-     "recent": -0.006955454545454545,
+     "n": 22,
+     "ev": -0.010069181818181817,
+     "z": -2.0909257379044206,
+     "hit": 0.13636363636363635,
+     "older": -0.012590181818181822,
+     "recent": -0.007548181818181818,
      "status": "mute",
      "factor": 0,
      "why": "proven negative EV",
@@ -9969,11 +9974,12 @@
       "2026-12-11": 0,
       "2026-12-13": 0,
       "2026-12-15": 7,
-      "2026-12-17": 0
+      "2026-12-17": 0,
+      "2026-12-19": 0
      },
      "live": true,
      "from": "2026-11-11",
-     "to": "2026-12-17",
+     "to": "2026-12-19",
      "vsHalf": null,
      "vsHalfOf": null,
      "prev": "mute",
@@ -9983,12 +9989,12 @@
      "id": "lab.pickday.2d.best",
      "desc": "Bet lab pick procedure \"best\", 2 d, DATED record (one closed step per date, from Nov 15 2026)",
      "unit": "ret",
-     "n": 21,
-     "ev": 0.00019176190476190497,
-     "z": 0.01976835183264614,
-     "hit": 0.3333333333333333,
-     "older": -0.0099566,
-     "recent": 0.009417545454545458,
+     "n": 22,
+     "ev": 0.0018831818181818184,
+     "z": 0.20028727210703032,
+     "hit": 0.36363636363636365,
+     "older": -0.010003272727272727,
+     "recent": 0.013769636363636366,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -10013,13 +10019,14 @@
       "2026-12-11": 0,
       "2026-12-13": 8,
       "2026-12-15": 9,
-      "2026-12-17": 6
+      "2026-12-17": 6,
+      "2026-12-19": 7
      },
      "live": false,
      "from": "2026-11-11",
-     "to": "2026-12-17",
-     "vsHalf": 13,
-     "vsHalfOf": 21,
+     "to": "2026-12-19",
+     "vsHalf": 14,
+     "vsHalfOf": 22,
      "prev": "watch",
      "changed": false
     },
@@ -10027,12 +10034,12 @@
      "id": "lab.pickday.2d.last60",
      "desc": "Bet lab pick procedure \"last60\", 2 d, DATED record (one closed step per date, from Nov 15 2026)",
      "unit": "ret",
-     "n": 21,
-     "ev": 0.0040998095238095255,
-     "z": 0.46497203721234903,
-     "hit": 0.3333333333333333,
-     "older": -0.0017496999999999994,
-     "recent": 0.009417545454545458,
+     "n": 22,
+     "ev": 0.00561359090909091,
+     "z": 0.6571606443828025,
+     "hit": 0.36363636363636365,
+     "older": -0.0025424545454545452,
+     "recent": 0.013769636363636366,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -10057,13 +10064,14 @@
       "2026-12-11": 0,
       "2026-12-13": 8,
       "2026-12-15": 9,
-      "2026-12-17": 6
+      "2026-12-17": 6,
+      "2026-12-19": 7
      },
      "live": false,
      "from": "2026-11-11",
-     "to": "2026-12-17",
-     "vsHalf": 13,
-     "vsHalfOf": 21,
+     "to": "2026-12-19",
+     "vsHalf": 14,
+     "vsHalfOf": 22,
      "prev": "watch",
      "changed": false
     },
@@ -10071,12 +10079,12 @@
      "id": "lab.pickday.2d.margin",
      "desc": "Bet lab pick procedure \"margin\", 2 d, DATED record (one closed step per date, from Nov 15 2026)",
      "unit": "ret",
-     "n": 21,
-     "ev": 0.0016131904761904757,
-     "z": 0.170104233322206,
-     "hit": 0.38095238095238093,
-     "older": -0.0069716,
-     "recent": 0.009417545454545458,
+     "n": 22,
+     "ev": 0.0032399999999999994,
+     "z": 0.3526577352815101,
+     "hit": 0.4090909090909091,
+     "older": -0.0072896363636363645,
+     "recent": 0.013769636363636366,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -10101,13 +10109,14 @@
       "2026-12-11": 0,
       "2026-12-13": 8,
       "2026-12-15": 9,
-      "2026-12-17": 6
+      "2026-12-17": 6,
+      "2026-12-19": 7
      },
      "live": false,
      "from": "2026-11-11",
-     "to": "2026-12-17",
-     "vsHalf": 13,
-     "vsHalfOf": 21,
+     "to": "2026-12-19",
+     "vsHalf": 14,
+     "vsHalfOf": 22,
      "prev": "watch",
      "changed": false
     },
@@ -10115,15 +10124,15 @@
      "id": "lab.pickday.2d.cur",
      "desc": "Bet lab pick procedure \"cur\", 2 d, DATED record (one closed step per date, from Nov 15 2026)",
      "unit": "ret",
-     "n": 21,
-     "ev": -0.001803761904761904,
-     "z": -0.16152777336577132,
-     "hit": 0.38095238095238093,
-     "older": 0.006301300000000001,
-     "recent": -0.009172000000000001,
-     "status": "watch",
-     "factor": 1,
-     "why": "negative, weak evidence",
+     "n": 22,
+     "ev": 0.001116681818181819,
+     "z": 0.10114440457599241,
+     "hit": 0.4090909090909091,
+     "older": 0.0063211818181818195,
+     "recent": -0.004087818181818181,
+     "status": "cut",
+     "factor": 0.5,
+     "why": "decay: the recent half lost",
      "bets": {
       "2026-11-11": null,
       "2026-11-12": null,
@@ -10145,25 +10154,26 @@
       "2026-12-11": 0,
       "2026-12-13": 5,
       "2026-12-15": 7,
-      "2026-12-17": 3
+      "2026-12-17": 3,
+      "2026-12-19": 4
      },
      "live": false,
      "from": "2026-11-11",
-     "to": "2026-12-17",
-     "vsHalf": 17,
-     "vsHalfOf": 21,
+     "to": "2026-12-19",
+     "vsHalf": 18,
+     "vsHalfOf": 22,
      "prev": "watch",
-     "changed": false
+     "changed": true
     },
     {
      "id": "lab.drift.1d",
      "desc": "Bet lab: closed 1 d steps whose value a full replay today would change (record of the replay fault; the step log keeps the first value)",
      "unit": "ret",
-     "n": 996,
-     "ev": 0.010106,
+     "n": 992,
+     "ev": 0.010263,
      "z": null,
      "changed": false,
-     "logged": 249,
+     "logged": 248,
      "max": 0.081926,
      "seeded": false,
      "status": "watch",
@@ -10175,11 +10185,11 @@
      "id": "lab.drift.2d",
      "desc": "Bet lab: closed 2 d steps whose value a full replay today would change (record of the replay fault; the step log keeps the first value)",
      "unit": "ret",
-     "n": 456,
-     "ev": 0.016691,
+     "n": 452,
+     "ev": 0.017613,
      "z": null,
      "changed": false,
-     "logged": 114,
+     "logged": 113,
      "max": 0.207096,
      "seeded": false,
      "status": "watch",
@@ -10191,12 +10201,12 @@
      "id": "lab.drift.7d",
      "desc": "Bet lab: closed 7 d steps whose value a full replay today would change (record of the replay fault; the step log keeps the first value)",
      "unit": "ret",
-     "n": 18,
-     "ev": 0.052306,
+     "n": 17,
+     "ev": 0.050458,
      "z": null,
      "changed": false,
-     "logged": 18,
-     "max": 0.163399,
+     "logged": 17,
+     "max": 0.162081,
      "seeded": false,
      "status": "watch",
      "factor": 1,
@@ -11474,9 +11484,9 @@
    "summary": {
     "n": 126,
     "mute": 3,
-    "cut": 19,
+    "cut": 14,
     "back": 3,
-    "changed": 0
+    "changed": 7
    },
    "rules": {
     "outlook.mom.24h": 0.5,
@@ -11484,10 +11494,8 @@
     "cond.trend_up": 1.25,
     "cond.fools_adding": 1.25,
     "cond.mom_with": 0,
-    "lab.stage.2d": 0.5,
     "lab.stage.7d": 1.25,
     "lab.laggard.7d": 0.5,
-    "lab.ath.2d": 0.5,
     "lab.ath.7d": 0.5,
     "lab.pump-fade.7d": 0.5,
     "lab.beta-tide.1d": 0.5,
@@ -11497,59 +11505,56 @@
     "lab.young-small.7d": 0.5,
     "lab.rule.2d.gate": 0.5,
     "lab.setup.2d.chosen": 0,
-    "lab.pick.2d.half": 0.5,
-    "lab.pick.2d.cur": 0.5,
     "lab.pickday.1d.half": 0.5,
-    "lab.pickday.1d.best": 0.5,
     "lab.pickday.1d.last60": 0.5,
-    "lab.pickday.1d.margin": 0.5,
-    "lab.pickday.2d.half": 0
+    "lab.pickday.2d.half": 0,
+    "lab.pickday.2d.cur": 0.5
    }
   },
   "letf": {
-   "at": "2026-12-22T03:34:45.187Z",
+   "at": "2026-12-22T22:01:13.323Z",
    "items": [
     {
      "id": "rev.all.15m",
      "desc": "Hard reversal detector, all turns (score ≥ 0.6), on the underlying: trade the new direction, next 15 min",
      "unit": "ret",
-     "n": 115,
-     "ev": 0.00019533941217709128,
-     "z": 0.35764395379357217,
-     "hit": 0.5478260869565217,
-     "older": 0.00024803077696063157,
-     "recent": 0.00014355651920016412,
+     "n": 110,
+     "ev": 0.0006519755877218594,
+     "z": 1.2035416375376589,
+     "hit": 0.5545454545454546,
+     "older": 0.000291951762359805,
+     "recent": 0.0010119994130839136,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
      "days": {
-      "2026-12-11": {
-       "n": 18,
-       "m": -0.00066
-      },
       "2026-12-14": {
        "n": 13,
        "m": 0.00193
       },
       "2026-12-15": {
-       "n": 27,
-       "m": -0.00007
+       "n": 26,
+       "m": -0.00008
       },
       "2026-12-16": {
-       "n": 11,
-       "m": -0.00081
+       "n": 12,
+       "m": -0.00098
       },
       "2026-12-17": {
-       "n": 20,
-       "m": -0.00016
+       "n": 21,
+       "m": 0.00018
       },
       "2026-12-18": {
        "n": 17,
-       "m": -0.00159
+       "m": -0.00084
       },
       "2026-12-21": {
        "n": 9,
-       "m": 0.00557
+       "m": 0.0051
+      },
+      "2026-12-22": {
+       "n": 12,
+       "m": 0.00209
       }
      },
      "prev": "watch",
@@ -11559,20 +11564,16 @@
      "id": "rev.hard.15m",
      "desc": "Hard reversal detector, HARD turns (score ≥ 1), on the underlying, next 15 min",
      "unit": "ret",
-     "n": 20,
-     "ev": -0.0026769589026942875,
-     "z": -1.8341620231118319,
-     "hit": 0.3,
-     "older": -0.0016763941440343442,
-     "recent": -0.0036775236613542303,
+     "n": 18,
+     "ev": -0.00206901969288643,
+     "z": -1.3091280385864326,
+     "hit": 0.2777777777777778,
+     "older": -0.0030093405517535804,
+     "recent": -0.0011286988340192805,
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
      "days": {
-      "2026-12-11": {
-       "n": 3,
-       "m": -0.00544
-      },
       "2026-12-14": {
        "n": 2,
        "m": 0.00174
@@ -11594,45 +11595,49 @@
        "m": -0.0001
       },
       "2026-12-21": {
+       "n": 1,
+       "m": -0.00149
+      },
+      "2026-12-22": {
        "n": 2,
-       "m": 0.00131
+       "m": 0.00205
       }
      },
-     "prev": "mute",
-     "changed": true
+     "prev": "cut",
+     "changed": false
     },
     {
      "id": "fast.5m.15m",
      "desc": "Fast 5-minute move (4σ+) of the underlying: follow it, next 15 min (negative EV = fade it)",
      "unit": "ret",
-     "n": 22,
-     "ev": -0.00092841963643412,
-     "z": -0.5248088088785384,
-     "hit": 0.3181818181818182,
-     "older": 0.0012821366836112185,
-     "recent": -0.0031389759564794586,
-     "status": "watch",
-     "factor": 1,
-     "why": "negative, weak evidence",
-     "trim": -0.00186,
-     "nDays": 5,
+     "n": 24,
+     "ev": 0.00018091468916430747,
+     "z": 0.10016337665734582,
+     "hit": 0.375,
+     "older": 0.0008816149953323661,
+     "recent": -0.0005197856170037512,
+     "status": "cut",
+     "factor": 0.5,
+     "why": "decay: the recent half lost",
+     "trim": -0.00056,
+     "nDays": 6,
      "prev": "watch",
-     "changed": false
+     "changed": true
     },
     {
      "id": "fast.1m.15m",
      "desc": "Fast 1-minute move (4σ+) of the underlying: follow it, next 15 min (negative EV = fade it)",
      "unit": "ret",
-     "n": 27,
-     "ev": 0.0015255492751587996,
-     "z": 1.3191097857466088,
-     "hit": 0.6296296296296297,
-     "older": 0.0010978429792062626,
-     "recent": 0.0019227051214004407,
+     "n": 41,
+     "ev": 0.0021038164043113055,
+     "z": 1.8752904052990307,
+     "hit": 0.6341463414634146,
+     "older": 0.002580262596115418,
+     "recent": 0.0016500581264026278,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
-     "trim": 0.00146,
+     "trim": 0.00198,
      "nDays": 7,
      "prev": "watch",
      "changed": false
@@ -11641,89 +11646,89 @@
      "id": "fade.rev.15m",
      "desc": "Fade a turn (score ≥ 0.6): LIMIT entry in the old direction 0.5 × 5-min σ better than the signal close, alive 10 min, counts only when touched; exit 15 min after the fill; cost 0.02% of the underlying",
      "unit": "ret",
-     "n": 86,
-     "ev": -0.00047077364605238,
-     "z": -0.6122579021017436,
-     "hit": 0.5,
-     "older": -0.0010526820324761174,
-     "recent": 0.0001111347403713573,
-     "status": "watch",
-     "factor": 1,
-     "why": "negative, weak evidence",
-     "fill": 0.748,
+     "n": 83,
+     "ev": -0.0008429672615232185,
+     "z": -1.0996490669854202,
+     "hit": 0.4578313253012048,
+     "older": -0.0010278912171015992,
+     "recent": -0.0006624462572681324,
+     "status": "cut",
+     "factor": 0.5,
+     "why": "negative EV, not yet proven",
+     "fill": 0.755,
      "tod": {
       "open": {
-       "n": 7,
-       "m": -0.00158
+       "n": 4,
+       "m": -0.00209
       },
       "mid": {
        "n": 53,
-       "m": -0.00016
+       "m": -0.0006
       },
       "close": {
        "n": 26,
-       "m": -0.00081
+       "m": -0.00114
       }
      },
      "days": {
-      "2026-12-11": {
-       "n": 13,
-       "m": 0.00055
-      },
       "2026-12-14": {
        "n": 11,
        "m": -0.00271
       },
       "2026-12-15": {
-       "n": 21,
-       "m": -0.00002
+       "n": 20,
+       "m": 0.00004
       },
       "2026-12-16": {
        "n": 6,
        "m": -0.00301
       },
       "2026-12-17": {
-       "n": 17,
-       "m": 0.00167
+       "n": 18,
+       "m": 0.00141
       },
       "2026-12-18": {
        "n": 10,
        "m": 0.00073
       },
       "2026-12-21": {
-       "n": 8,
-       "m": -0.00438
+       "n": 9,
+       "m": -0.00331
+      },
+      "2026-12-22": {
+       "n": 9,
+       "m": -0.00285
       }
      },
      "prev": "watch",
-     "changed": false
+     "changed": true
     },
     {
      "id": "fade.fast5m.15m",
      "desc": "Fade a fast 5-minute move (4σ+): LIMIT entry against the move 0.5 × 5-min σ past the close, alive 5 min, counts only when touched; exit 15 min after the fill; cost 0.02% of the underlying",
      "unit": "ret",
-     "n": 17,
-     "ev": 0.0004030716874612632,
-     "z": 0.232802647241968,
-     "hit": 0.6470588235294118,
-     "older": -0.0013315995388022773,
-     "recent": 0.0019450016663621883,
+     "n": 19,
+     "ev": -0.0005756777610501146,
+     "z": -0.3352427047997449,
+     "hit": 0.5789473684210527,
+     "older": -0.00130191285306741,
+     "recent": 0.00007793382176545152,
      "status": "watch",
      "factor": 1,
-     "why": "positive, not proven",
-     "fill": 0.773,
+     "why": "negative, weak evidence",
+     "fill": 0.792,
      "tod": {
       "open": {
        "n": 1,
-       "m": -0.00791
+       "m": -0.00797
       },
       "mid": {
        "n": 14,
        "m": 0.00051
       },
       "close": {
-       "n": 2,
-       "m": 0.00379
+       "n": 4,
+       "m": -0.00253
       }
      },
      "days": {
@@ -11741,7 +11746,11 @@
       },
       "2026-12-18": {
        "n": 3,
-       "m": -0.00011
+       "m": -0.00013
+      },
+      "2026-12-22": {
+       "n": 2,
+       "m": -0.00886
       }
      },
      "prev": "watch",
@@ -11751,36 +11760,31 @@
      "id": "fade.fast1m.15m",
      "desc": "Fade a fast 1-minute move (4σ+): LIMIT entry against the move 0.5 × 5-min σ past the close, alive 5 min, counts only when touched; exit 15 min after the fill; cost 0.02% of the underlying",
      "unit": "ret",
-     "n": 23,
-     "ev": -0.0004381559791030981,
-     "z": -0.32822554035928664,
-     "hit": 0.5217391304347826,
-     "older": 0.0008877589047703416,
-     "recent": -0.0016535779559870851,
-     "status": "watch",
-     "factor": 1,
-     "why": "negative, weak evidence",
-     "fill": 0.852,
+     "n": 34,
+     "ev": -0.0017569311497074528,
+     "z": -1.227795299237078,
+     "hit": 0.4411764705882353,
+     "older": -0.0012965237776541058,
+     "recent": -0.0022173385217607996,
+     "status": "cut",
+     "factor": 0.5,
+     "why": "negative EV, not yet proven",
+     "fill": 0.829,
      "tod": {
       "open": {
        "n": 1,
        "m": -0.01242
       },
       "mid": {
-       "n": 14,
-       "m": -0.00141
+       "n": 22,
+       "m": -0.00097
       },
       "close": {
-       "n": 8,
-       "m": 0.00277
+       "n": 11,
+       "m": -0.00236
       }
      },
      "days": {
-      "2026-12-11": {
-       "n": 1,
-       "m": 0.00628,
-       "fill": 0.5
-      },
       "2026-12-14": {
        "n": 3,
        "m": 0.00153,
@@ -11810,36 +11814,60 @@
        "n": 3,
        "m": 0.00011,
        "fill": 0.6
+      },
+      "2026-12-22": {
+       "n": 12,
+       "m": -0.00361,
+       "fill": 0.75
       }
      },
      "tried": {
+      "2026-12-22": 16,
       "2026-12-18": 5,
       "2026-12-15": 4,
       "2026-12-16": 7,
-      "2026-12-11": 2,
       "2026-12-21": 5,
       "2026-12-14": 3,
       "2026-12-17": 1
      },
      "prev": "watch",
-     "changed": false
+     "changed": true
     },
     {
      "id": "fade.rev.15m.tgate",
-     "desc": "Fade a turn (as fade.rev.15m), only in the times of day that won on the older half (none won); scored on the newer half only; n 0, so the values 0 are not a result",
+     "desc": "Fade a turn (as fade.rev.15m), only in the times of day that won on the older half (close); scored on the newer half only",
      "unit": "ret",
-     "n": 0,
-     "ev": 0,
-     "z": 0,
-     "hit": 0,
-     "older": 0,
-     "recent": 0,
-     "status": "watch",
-     "factor": 1,
-     "why": "no time of day won on the older half (n 8+ and mean above 0)",
-     "keep": [],
-     "of": 43,
-     "days": {},
+     "n": 18,
+     "ev": -0.0027165142666787196,
+     "z": -1.5278335529089102,
+     "hit": 0.2222222222222222,
+     "older": -0.0008663662318497468,
+     "recent": -0.004566662301507693,
+     "status": "cut",
+     "factor": 0.5,
+     "why": "negative EV, not yet proven",
+     "keep": [
+      "close"
+     ],
+     "of": 42,
+     "days": {
+      "2026-12-17": {
+       "n": 7,
+       "m": -0.0013
+      },
+      "2026-12-18": {
+       "n": 1,
+       "m": 0.00599
+      },
+      "2026-12-21": {
+       "n": 6,
+       "m": -0.0059
+      },
+      "2026-12-22": {
+       "n": 4,
+       "m": -0.0026
+      }
+     },
      "daysTod": {
       "open": {
        "2026-12-18": {
@@ -11848,13 +11876,9 @@
        }
       },
       "mid": {
-       "2026-12-16": {
-        "n": 5,
-        "m": -0.00391
-       },
        "2026-12-17": {
-        "n": 10,
-        "m": 0.00375
+        "n": 7,
+        "m": 0.00421
        },
        "2026-12-18": {
         "n": 8,
@@ -11862,18 +11886,14 @@
        },
        "2026-12-21": {
         "n": 3,
-        "m": 0.00186
+        "m": 0.00187
+       },
+       "2026-12-22": {
+        "n": 5,
+        "m": -0.00306
        }
       },
       "close": {
-       "2026-12-15": {
-        "n": 2,
-        "m": 0.01106
-       },
-       "2026-12-16": {
-        "n": 1,
-        "m": 0.00151
-       },
        "2026-12-17": {
         "n": 7,
         "m": -0.0013
@@ -11883,76 +11903,83 @@
         "m": 0.00599
        },
        "2026-12-21": {
-        "n": 5,
-        "m": -0.00812
+        "n": 6,
+        "m": -0.0059
+       },
+       "2026-12-22": {
+        "n": 4,
+        "m": -0.0026
        }
       }
      },
-     "prev": "cut",
+     "prev": "watch",
      "changed": true
     },
     {
      "id": "fast.15m.15m",
      "desc": "🚀 rule: the fund moved 4%+ (single-stock fund) or 2%+ (index fund) in 15 min: follow it, next 15 min, cost 0.05% (one long fund per underlying)",
      "unit": "ret",
-     "n": 57,
-     "ev": -0.002612475738301735,
-     "z": -1.3163990726338843,
-     "hit": 0.40350877192982454,
-     "older": -0.0040544490746824615,
-     "recent": -0.0012202256204168916,
+     "n": 54,
+     "ev": -0.002221304944894126,
+     "z": -1.0332966334412217,
+     "hit": 0.42592592592592593,
+     "older": -0.00580468306902725,
+     "recent": 0.0013620731792390003,
      "status": "cut",
      "factor": 0.5,
      "why": "negative EV, not yet proven",
-     "trim": -0.00259,
+     "trim": -0.00237,
      "nDays": 7,
      "tod": {
       "open": {
-       "n": 31,
-       "m": -0.00288
+       "n": 30,
+       "m": -0.00388
       },
       "mid": {
-       "n": 25,
-       "m": -0.00246
+       "n": 22,
+       "m": -0.00232
       },
       "close": {
-       "n": 1,
-       "m": 0.00177
+       "n": 2,
+       "m": 0.02381
       }
      },
      "todH": {
       "open": {
-       "n": 31,
-       "m": -0.00288,
+       "n": 30,
+       "m": -0.00388,
        "o": {
-        "n": 14,
-        "m": -0.00783
+        "n": 15,
+        "m": -0.00976
        },
        "r": {
-        "n": 17,
-        "m": 0.0012
+        "n": 15,
+        "m": 0.00199
        }
       },
       "mid": {
-       "n": 25,
-       "m": -0.00246,
+       "n": 22,
+       "m": -0.00232,
        "o": {
-        "n": 13,
-        "m": -0.00044
+        "n": 11,
+        "m": -0.00111
        },
        "r": {
-        "n": 12,
-        "m": -0.00465
+        "n": 11,
+        "m": -0.00354
        }
       },
       "close": {
-       "n": 1,
-       "m": 0.00177,
+       "n": 2,
+       "m": 0.02381,
        "o": {
         "n": 1,
         "m": 0.00177
        },
-       "r": null
+       "r": {
+        "n": 1,
+        "m": 0.04586
+       }
       }
      },
      "open10": {
@@ -11962,52 +11989,52 @@
       },
       "10:10": {
        "n": 8,
-       "m": -0.00965
+       "m": -0.00975
       },
       "10:20": {
        "n": 2,
        "m": -0.00919
       },
       "9:40": {
-       "n": 11,
-       "m": -0.0004
+       "n": 10,
+       "m": -0.00396
       },
       "9:50": {
        "n": 4,
-       "m": 0.01115
+       "m": 0.01335
       }
      },
      "state": {
       "d0o0": {
-       "n": 24,
-       "m": -0.00127,
+       "n": 21,
+       "m": -0.00096,
        "o": {
-        "n": 12,
-        "m": -0.00189
+        "n": 13,
+        "m": -0.00196
        },
        "r": {
-        "n": 12,
-        "m": -0.00064
+        "n": 8,
+        "m": 0.00066
        }
       },
       "d0o1": {
-       "n": 19,
-       "m": -0.00219,
+       "n": 18,
+       "m": -0.00331,
        "o": {
         "n": 8,
-        "m": -0.00876
+        "m": -0.01255
        },
        "r": {
-        "n": 11,
-        "m": 0.00259
+        "n": 10,
+        "m": 0.00408
        }
       },
       "d1o0": {
-       "n": 4,
-       "m": -0.00158,
+       "n": 3,
+       "m": -0.00168,
        "o": {
-        "n": 3,
-        "m": -0.00077
+        "n": 2,
+        "m": -0.00052
        },
        "r": {
         "n": 1,
@@ -12015,15 +12042,15 @@
        }
       },
       "d1o1": {
-       "n": 10,
-       "m": -0.00706,
+       "n": 12,
+       "m": -0.00292,
        "o": {
-        "n": 5,
-        "m": -0.00368
+        "n": 4,
+        "m": -0.00744
        },
        "r": {
-        "n": 5,
-        "m": -0.01044
+        "n": 8,
+        "m": -0.00066
        }
       }
      },
@@ -12034,54 +12061,65 @@
      "id": "fast.15m.alert",
      "desc": "🚀 ALERT level: the fund moved 5%+ (single-stock fund) or 2.5%+ (index fund) in 15 min with $1M+ traded today: follow it, next 15 min, cost 0.05%",
      "unit": "ret",
-     "n": 30,
-     "ev": -0.0006660004326644949,
-     "z": -0.26541111806438233,
-     "hit": 0.43333333333333335,
-     "older": -0.001380453287739312,
-     "recent": 0.000048452422410322334,
+     "n": 27,
+     "ev": -0.0003540498521272351,
+     "z": -0.11967536441760081,
+     "hit": 0.4444444444444444,
+     "older": -0.003954213476280907,
+     "recent": 0.002988959227444032,
      "status": "watch",
      "factor": 1,
      "why": "negative, weak evidence",
-     "trim": -0.00116,
+     "trim": -0.00131,
      "nDays": 7,
      "tod": {
       "open": {
-       "n": 17,
-       "m": 0.00052
+       "n": 15,
+       "m": -0.00161
       },
       "mid": {
-       "n": 13,
-       "m": -0.00222
+       "n": 11,
+       "m": -0.00284
       },
-      "close": null
+      "close": {
+       "n": 1,
+       "m": 0.04586
+      }
      },
      "todH": {
       "open": {
-       "n": 17,
-       "m": 0.00052,
+       "n": 15,
+       "m": -0.00161,
        "o": {
         "n": 8,
-        "m": -0.00063
+        "m": -0.00417
        },
        "r": {
-        "n": 9,
-        "m": 0.00154
+        "n": 7,
+        "m": 0.00131
        }
       },
       "mid": {
-       "n": 13,
-       "m": -0.00222,
+       "n": 11,
+       "m": -0.00284,
        "o": {
-        "n": 7,
-        "m": -0.00223
+        "n": 5,
+        "m": -0.00361
        },
        "r": {
         "n": 6,
         "m": -0.00219
        }
       },
-      "close": null
+      "close": {
+       "n": 1,
+       "m": 0.04586,
+       "o": null,
+       "r": {
+        "n": 1,
+        "m": 0.04586
+       }
+      }
      },
      "prev": "watch",
      "changed": false
@@ -12090,23 +12128,23 @@
      "id": "fade.15m.15m",
      "desc": "Fade the 🚀 move: LIMIT entry against the move 0.5 × the fund's 5-min σ past the close, alive 5 min, counts only when touched; exit 15 min after the fill; cost 0.05%",
      "unit": "ret",
-     "n": 33,
-     "ev": 0.0011162811888458116,
-     "z": 0.47179054185875274,
-     "hit": 0.5757575757575758,
-     "older": 0.0030057472702127866,
-     "recent": -0.0006620398289113412,
+     "n": 29,
+     "ev": 0.0017991503102852144,
+     "z": 0.7274477602228804,
+     "hit": 0.5862068965517241,
+     "older": 0.0054189474016087215,
+     "recent": -0.0015793269749500604,
      "status": "cut",
      "factor": 0.5,
      "why": "decay: the recent half lost",
-     "fill": 0.579,
+     "fill": 0.537,
      "tod": {
       "open": {
-       "n": 17,
-       "m": -0.00024
+       "n": 16,
+       "m": 0.00125
       },
       "mid": {
-       "n": 15,
+       "n": 12,
        "m": 0.0029
       },
       "close": {
@@ -12115,10 +12153,6 @@
       }
      },
      "days": {
-      "2026-12-11": {
-       "n": 5,
-       "m": -0.00205
-      },
       "2026-12-14": {
        "n": 6,
        "m": 0.00242
@@ -12133,64 +12167,65 @@
       },
       "2026-12-17": {
        "n": 1,
-       "m": -0.01073
+       "m": -0.01093
       },
       "2026-12-18": {
        "n": 8,
-       "m": 0.00229
+       "m": 0.0022
       },
       "2026-12-21": {
        "n": 4,
-       "m": -0.00734
+       "m": -0.00636
+      },
+      "2026-12-22": {
+       "n": 1,
+       "m": 0.00209
       }
      },
      "state": {
       "d0o0": {
-       "n": 10,
-       "m": -0.00157,
+       "n": 9,
+       "m": -0.00251,
        "o": {
         "n": 4,
-        "m": 0.00778
+        "m": 0.0069
        },
        "r": {
-        "n": 6,
-        "m": -0.0078
+        "n": 5,
+        "m": -0.01004
        }
       },
       "d0o1": {
-       "n": 14,
-       "m": 0.00015,
+       "n": 12,
+       "m": 0.00155,
        "o": {
-        "n": 6,
-        "m": 0.00107
+        "n": 4,
+        "m": 0.00478
        },
        "r": {
         "n": 8,
-        "m": -0.00053
+        "m": -0.00007
        }
       },
       "d1o0": {
-       "n": 3,
-       "m": 0.00381,
+       "n": 2,
+       "m": 0.00432,
        "o": {
         "n": 2,
-        "m": 0.00336
+        "m": 0.00432
        },
-       "r": {
-        "n": 1,
-        "m": 0.00471
-       }
+       "r": null
       },
       "d1o1": {
        "n": 6,
-       "m": 0.00648,
+       "m": 0.00793,
        "o": {
         "n": 4,
-        "m": 0.00095
+        "m": 0.00514
        },
        "r": {
         "n": 2,
-        "m": 0.01755
+        "m": 0.01351
        }
       }
      },
@@ -12211,17 +12246,13 @@
      "factor": 1,
      "why": "no time of day won on the older half (n 8+ and mean above 0)",
      "keep": [],
-     "of": 29,
+     "of": 27,
      "days": {},
      "daysTod": {
       "open": {
-       "2026-12-16": {
-        "n": 4,
-        "m": 0.00036
-       },
        "2026-12-17": {
         "n": 3,
-        "m": -0.00858
+        "m": -0.0085
        },
        "2026-12-18": {
         "n": 6,
@@ -12230,23 +12261,32 @@
        "2026-12-21": {
         "n": 4,
         "m": 0.01118
+       },
+       "2026-12-22": {
+        "n": 2,
+        "m": 0.00532
        }
       },
       "mid": {
-       "2026-12-15": {
-        "n": 1,
-        "m": -0.01402
-       },
        "2026-12-16": {
-        "n": 8,
-        "m": -0.00414
+        "n": 7,
+        "m": -0.0041
        },
        "2026-12-18": {
         "n": 3,
         "m": -0.00286
+       },
+       "2026-12-22": {
+        "n": 1,
+        "m": -0.00162
        }
       },
-      "close": {}
+      "close": {
+       "2026-12-22": {
+        "n": 1,
+        "m": 0.04586
+       }
+      }
      },
      "prev": "watch",
      "changed": false
@@ -12265,14 +12305,10 @@
      "factor": 1,
      "why": "no time of day won on the older half (n 8+ and mean above 0)",
      "keep": [],
-     "of": 15,
+     "of": 14,
      "days": {},
      "daysTod": {
       "open": {
-       "2026-12-16": {
-        "n": 3,
-        "m": 0.00247
-       },
        "2026-12-17": {
         "n": 1,
         "m": 0.0092
@@ -12284,6 +12320,10 @@
        "2026-12-21": {
         "n": 2,
         "m": 0.00737
+       },
+       "2026-12-22": {
+        "n": 1,
+        "m": 0.00269
        }
       },
       "mid": {
@@ -12296,7 +12336,12 @@
         "m": 0.00032
        }
       },
-      "close": {}
+      "close": {
+       "2026-12-22": {
+        "n": 1,
+        "m": 0.04586
+       }
+      }
      },
      "prev": "watch",
      "changed": false
@@ -12315,7 +12360,7 @@
      "factor": 1,
      "why": "no state won on the older half (n 8+ and mean above 0)",
      "keep": [],
-     "of": 29,
+     "of": 27,
      "days": {},
      "prev": "watch",
      "changed": false
@@ -12334,7 +12379,7 @@
      "factor": 1,
      "why": "no state won on the older half (n 8+ and mean above 0)",
      "keep": [],
-     "of": 17,
+     "of": 15,
      "days": {},
      "prev": "watch",
      "changed": false
@@ -12343,23 +12388,23 @@
      "id": "plan.setup.60m",
      "desc": "Fund page trade plan (setupOf on the underlying's 5-min bars, LONG/SHORT SETUP and LEAN): LIMIT entry 0.5 × 5-min ATR, alive 60 min, counts only when touched; exit at the plan's stop or target or 60 min after the fill; cost 0.02% of the underlying; one per underlying per hour",
      "unit": "ret",
-     "n": 422,
-     "ev": 0.00035325452506918724,
-     "z": 0.674374532441969,
-     "hit": 0.4976303317535545,
-     "older": 0.0007932298579722177,
-     "recent": -0.0000867208078338442,
+     "n": 445,
+     "ev": 0.00019330160085018777,
+     "z": 0.36903612439537803,
+     "hit": 0.48314606741573035,
+     "older": 0.0005359807275392011,
+     "recent": -0.00014784084814066804,
      "status": "cut",
      "factor": 0.5,
      "why": "decay: the recent half lost",
      "tod": {
       "open": {
-       "n": 150,
-       "m": 0.0023
+       "n": 153,
+       "m": 0.00246
       },
       "mid": {
-       "n": 272,
-       "m": -0.00072
+       "n": 292,
+       "m": -0.00099
       },
       "close": null
      },
@@ -12369,16 +12414,16 @@
        "m": 0.00256
       },
       "2026-12-02": {
-       "n": 33,
-       "m": 0.00094
+       "n": 32,
+       "m": 0.00068
       },
       "2026-12-03": {
-       "n": 34,
-       "m": 0.00268
+       "n": 35,
+       "m": 0.00388
       },
       "2026-12-04": {
        "n": 27,
-       "m": -0.00809
+       "m": -0.00824
       },
       "2026-12-07": {
        "n": 32,
@@ -12386,15 +12431,15 @@
       },
       "2026-12-08": {
        "n": 30,
-       "m": 0.00757
+       "m": 0.00716
       },
       "2026-12-09": {
        "n": 22,
-       "m": -0.00201
+       "m": -0.00329
       },
       "2026-12-10": {
-       "n": 30,
-       "m": 0.00165
+       "n": 29,
+       "m": 0.00216
       },
       "2026-12-11": {
        "n": 44,
@@ -12402,15 +12447,15 @@
       },
       "2026-12-14": {
        "n": 35,
-       "m": -0.00609
+       "m": -0.00623
       },
       "2026-12-15": {
        "n": 33,
-       "m": 0.00004
+       "m": -0.0003
       },
       "2026-12-16": {
        "n": 25,
-       "m": 0.00195
+       "m": 0.00154
       },
       "2026-12-17": {
        "n": 19,
@@ -12421,72 +12466,76 @@
        "m": 0.00228
       },
       "2026-12-21": {
-       "n": 15,
-       "m": 0.00291
+       "n": 16,
+       "m": 0.00263
+      },
+      "2026-12-22": {
+       "n": 23,
+       "m": -0.00167
       }
      },
      "byExit": {
       "tgt": {
        "n": 15,
-       "m": 0.00754
+       "m": 0.00837
       },
       "stop": {
-       "n": 54,
-       "m": -0.00931
+       "n": 59,
+       "m": -0.00987
       },
       "time": {
-       "n": 353,
-       "m": 0.00153
+       "n": 371,
+       "m": 0.00146
       }
      },
      "nostop": {
-      "n": 422,
-      "m": 0.00065,
-      "older": 0.00161,
-      "recent": -0.0003,
+      "n": 445,
+      "m": 0.00051,
+      "older": 0.00124,
+      "recent": -0.00023,
       "mae": {
        "q01": -0.03416,
        "q05": -0.02491,
-       "q50": -0.00546,
+       "q50": -0.00567,
        "min": -0.04015
       },
       "far": {
        "3": {
-        "n": 422,
-        "m": 0.00028,
-        "older": 0.00098,
-        "recent": -0.00042,
-        "stops": 35
+        "n": 445,
+        "m": 0.00013,
+        "older": 0.00064,
+        "recent": -0.00037,
+        "stops": 42
        },
        "4": {
-        "n": 422,
-        "m": 0.00043,
-        "older": 0.00125,
-        "recent": -0.00038,
-        "stops": 11
+        "n": 445,
+        "m": 0.00027,
+        "older": 0.00088,
+        "recent": -0.00034,
+        "stops": 14
        },
        "6": {
-        "n": 422,
-        "m": 0.00065,
-        "older": 0.00161,
-        "recent": -0.00031,
+        "n": 445,
+        "m": 0.0005,
+        "older": 0.00124,
+        "recent": -0.00024,
         "stops": 1
        },
        "8": {
-        "n": 422,
-        "m": 0.00065,
-        "older": 0.00161,
-        "recent": -0.0003,
+        "n": 445,
+        "m": 0.00051,
+        "older": 0.00124,
+        "recent": -0.00023,
         "stops": 0
        }
       }
      },
      "cutByClose": {
-      "n": 9,
-      "m": -0.00134,
-      "nRest": 413,
-      "mRest": 0.00039,
-      "nDays": 5,
+      "n": 12,
+      "m": 0.00241,
+      "nRest": 433,
+      "mRest": 0.00013,
+      "nDays": 6,
       "days": {
        "2026-12-02": {
         "n": 2,
@@ -12494,7 +12543,7 @@
        },
        "2026-12-04": {
         "n": 1,
-        "m": -0.00179
+        "m": -0.00751
        },
        "2026-12-07": {
         "n": 3,
@@ -12507,46 +12556,50 @@
        "2026-12-21": {
         "n": 1,
         "m": 0.00107
+       },
+       "2026-12-22": {
+        "n": 3,
+        "m": 0.0156
        }
       }
      },
      "mktSplit": {
-      "n": 422,
-      "ret": 0.00035,
-      "own": -0.00304,
-      "entry": 0.00339,
-      "nMkt": 422,
-      "mkt": -0.0001,
-      "rel": 0.00045,
-      "relOlder": 0.00042,
-      "relRecent": 0.00048,
-      "relDayZ": 0.77,
-      "nDays": 15,
+      "n": 445,
+      "ret": 0.00019,
+      "own": -0.00314,
+      "entry": 0.00333,
+      "nMkt": 445,
+      "mkt": -0.00022,
+      "rel": 0.00041,
+      "relOlder": 0.00051,
+      "relRecent": 0.00031,
+      "relDayZ": 0.68,
+      "nDays": 16,
       "relDayUp": 10,
-      "nB": 422,
-      "beta": 2.30524,
-      "mktB": -0.00032,
-      "relB": 0.00068,
-      "relBOlder": -0.00001,
-      "relBRecent": 0.00136,
-      "relBDayZ": 0.79,
-      "relBDayUp": 9,
+      "nB": 445,
+      "beta": 2.30964,
+      "mktB": -0.00055,
+      "relB": 0.00074,
+      "relBOlder": 0.00036,
+      "relBRecent": 0.00112,
+      "relBDayZ": 0.91,
+      "relBDayUp": 10,
       "daysB": {
        "2026-12-01": {
         "n": 6,
         "relB": 0.00012
        },
        "2026-12-02": {
-        "n": 33,
-        "relB": 0.00159
+        "n": 32,
+        "relB": 0.0013
        },
        "2026-12-03": {
-        "n": 34,
-        "relB": 0.0017
+        "n": 35,
+        "relB": 0.00256
        },
        "2026-12-04": {
         "n": 27,
-        "relB": -0.00444
+        "relB": -0.00467
        },
        "2026-12-07": {
         "n": 32,
@@ -12554,31 +12607,31 @@
        },
        "2026-12-08": {
         "n": 30,
-        "relB": 0.0047
+        "relB": 0.00445
        },
        "2026-12-09": {
         "n": 22,
-        "relB": 0.00008
+        "relB": -0.00033
        },
        "2026-12-10": {
-        "n": 30,
-        "relB": -0.00291
+        "n": 29,
+        "relB": -0.0029
        },
        "2026-12-11": {
         "n": 44,
-        "relB": 0.00422
+        "relB": 0.00423
        },
        "2026-12-14": {
         "n": 35,
-        "relB": 0.0016
+        "relB": 0.00158
        },
        "2026-12-15": {
         "n": 33,
-        "relB": 0
+        "relB": 0.00012
        },
        "2026-12-16": {
         "n": 25,
-        "relB": 0.00526
+        "relB": 0.00454
        },
        "2026-12-17": {
         "n": 19,
@@ -12586,11 +12639,15 @@
        },
        "2026-12-18": {
         "n": 37,
-        "relB": -0.00277
+        "relB": -0.00278
        },
        "2026-12-21": {
-        "n": 15,
-        "relB": 0.00397
+        "n": 16,
+        "relB": 0.00422
+       },
+       "2026-12-22": {
+        "n": 23,
+        "relB": 0.00216
        }
       },
       "days": {
@@ -12601,22 +12658,22 @@
         "rel": 0.00152
        },
        "2026-12-02": {
-        "n": 33,
-        "ret": 0.00094,
-        "mkt": -0.00022,
-        "rel": 0.00116
+        "n": 32,
+        "ret": 0.00068,
+        "mkt": -0.00021,
+        "rel": 0.00089
        },
        "2026-12-03": {
-        "n": 34,
-        "ret": 0.00268,
-        "mkt": 0.00045,
-        "rel": 0.00224
+        "n": 35,
+        "ret": 0.00388,
+        "mkt": 0.00055,
+        "rel": 0.00333
        },
        "2026-12-04": {
         "n": 27,
-        "ret": -0.00809,
-        "mkt": -0.0016,
-        "rel": -0.00649
+        "ret": -0.00824,
+        "mkt": -0.00155,
+        "rel": -0.00669
        },
        "2026-12-07": {
         "n": 32,
@@ -12626,21 +12683,21 @@
        },
        "2026-12-08": {
         "n": 30,
-        "ret": 0.00757,
-        "mkt": 0.00099,
-        "rel": 0.00658
+        "ret": 0.00716,
+        "mkt": 0.00092,
+        "rel": 0.00624
        },
        "2026-12-09": {
         "n": 22,
-        "ret": -0.00201,
-        "mkt": -0.00041,
-        "rel": -0.0016
+        "ret": -0.00329,
+        "mkt": -0.00108,
+        "rel": -0.00221
        },
        "2026-12-10": {
-        "n": 30,
-        "ret": 0.00165,
-        "mkt": 0.00232,
-        "rel": -0.00067
+        "n": 29,
+        "ret": 0.00216,
+        "mkt": 0.00254,
+        "rel": -0.00038
        },
        "2026-12-11": {
         "n": 44,
@@ -12650,21 +12707,21 @@
        },
        "2026-12-14": {
         "n": 35,
-        "ret": -0.00609,
-        "mkt": -0.00329,
-        "rel": -0.00279
+        "ret": -0.00623,
+        "mkt": -0.0034,
+        "rel": -0.00283
        },
        "2026-12-15": {
         "n": 33,
-        "ret": 0.00004,
-        "mkt": 0.00017,
-        "rel": -0.00012
+        "ret": -0.0003,
+        "mkt": -0.00012,
+        "rel": -0.00019
        },
        "2026-12-16": {
         "n": 25,
-        "ret": 0.00195,
-        "mkt": -0.00144,
-        "rel": 0.00339
+        "ret": 0.00154,
+        "mkt": -0.00133,
+        "rel": 0.00287
        },
        "2026-12-17": {
         "n": 19,
@@ -12676,34 +12733,40 @@
         "n": 37,
         "ret": 0.00228,
         "mkt": 0.00224,
-        "rel": 0.00004
+        "rel": 0.00003
        },
        "2026-12-21": {
-        "n": 15,
-        "ret": 0.00291,
-        "mkt": -0.0004,
-        "rel": 0.00331
+        "n": 16,
+        "ret": 0.00263,
+        "mkt": -0.00058,
+        "rel": 0.00322
+       },
+       "2026-12-22": {
+        "n": 23,
+        "ret": -0.00167,
+        "mkt": -0.00148,
+        "rel": -0.00019
        }
       }
      },
      "fill": 0.766,
-     "tried": 551,
+     "tried": 581,
      "exits": {
       "tgt": 15,
-      "stop": 54,
-      "time": 353
+      "stop": 59,
+      "time": 371
      },
      "markets": 24,
      "frozen": {
-      "n": 920,
-      "ev": 0.000199,
-      "days": 33,
-      "z": 0.38,
-      "older": -0.000601,
-      "recent": 0.001191,
+      "n": 936,
+      "ev": 0.00024,
+      "days": 34,
+      "z": 0.48,
+      "older": -0.000253,
+      "recent": 0.001034,
       "from": "2026-11-03",
-      "to": "2026-12-18",
-      "drift": 4
+      "to": "2026-12-21",
+      "drift": 1
      },
      "hour": {
       "2026-12-01 13:25": {
@@ -12728,9 +12791,9 @@
        "L": 2,
        "S": 6,
        "fill": 8,
-       "stop": 2,
+       "stop": 1,
        "mL": 0.00406,
-       "mS": -0.003,
+       "mS": -0.00261,
        "fL": 2,
        "fS": 6
       },
@@ -12747,19 +12810,19 @@
        "L": 12,
        "S": 0,
        "fill": 6,
-       "stop": 2,
-       "mL": -0.00196,
+       "stop": 1,
+       "mL": -0.00134,
        "fL": 6,
        "fS": 0
       },
       "2026-12-02 13:25": {
-       "L": 9,
+       "L": 8,
        "S": 1,
-       "fill": 10,
+       "fill": 9,
        "stop": 0,
-       "mL": 0.006,
+       "mL": 0.00591,
        "mS": -0.01686,
-       "fL": 9,
+       "fL": 8,
        "fS": 1
       },
       "2026-12-02 14:25": {
@@ -12767,7 +12830,7 @@
        "S": 0,
        "fill": 6,
        "stop": 1,
-       "mL": -0.00127,
+       "mL": -0.00269,
        "fL": 6,
        "fS": 0
       },
@@ -12775,14 +12838,14 @@
        "L": 14,
        "S": 3,
        "fill": 14,
-       "stop": 3,
-       "mL": 0.01422,
-       "mS": -0.0059,
+       "stop": 2,
+       "mL": 0.01844,
+       "mS": -0.0061,
        "fL": 11,
        "fS": 3
       },
       "2026-12-03 11:25": {
-       "L": 6,
+       "L": 5,
        "S": 0,
        "fill": 3,
        "stop": 0,
@@ -12791,13 +12854,13 @@
        "fS": 0
       },
       "2026-12-03 12:25": {
-       "L": 8,
+       "L": 9,
        "S": 1,
-       "fill": 9,
+       "fill": 10,
        "stop": 1,
-       "mL": -0.00768,
+       "mL": -0.00893,
        "mS": 0.01513,
-       "fL": 8,
+       "fL": 9,
        "fS": 1
       },
       "2026-12-03 13:25": {
@@ -12806,7 +12869,7 @@
        "fill": 6,
        "stop": 0,
        "mL": -0.00616,
-       "mS": 0.00301,
+       "mS": 0.00286,
        "fL": 2,
        "fS": 4
       },
@@ -12815,7 +12878,7 @@
        "S": 2,
        "fill": 2,
        "stop": 0,
-       "mS": -0.00433,
+       "mS": 0.00477,
        "fL": 0,
        "fS": 2
       },
@@ -12823,8 +12886,8 @@
        "L": 2,
        "S": 17,
        "fill": 17,
-       "stop": 2,
-       "mS": -0.00921,
+       "stop": 1,
+       "mS": -0.00911,
        "fL": 0,
        "fS": 17
       },
@@ -12859,7 +12922,7 @@
        "S": 0,
        "fill": 1,
        "stop": 1,
-       "mL": -0.00179,
+       "mL": -0.00751,
        "fL": 1,
        "fS": 0
       },
@@ -12868,7 +12931,7 @@
        "S": 12,
        "fill": 8,
        "stop": 1,
-       "mS": 0.01099,
+       "mS": 0.01098,
        "fL": 0,
        "fS": 8
       },
@@ -12914,8 +12977,8 @@
        "L": 0,
        "S": 5,
        "fill": 5,
-       "stop": 1,
-       "mS": -0.00569,
+       "stop": 0,
+       "mS": -0.00634,
        "fL": 0,
        "fS": 5
       },
@@ -12933,8 +12996,8 @@
        "L": 2,
        "S": 2,
        "fill": 2,
-       "stop": 0,
-       "mS": 0.00319,
+       "stop": 1,
+       "mS": -0.0014,
        "fL": 0,
        "fS": 2
       },
@@ -12954,7 +13017,7 @@
        "fill": 5,
        "stop": 1,
        "mL": -0.00907,
-       "mS": 0.01034,
+       "mS": 0.01039,
        "fL": 4,
        "fS": 1
       },
@@ -12963,13 +13026,13 @@
        "S": 2,
        "fill": 1,
        "stop": 0,
-       "mS": 0.0023,
+       "mS": 0.00166,
        "fL": 0,
        "fS": 1
       },
       "2026-12-09 12:25": {
        "L": 0,
-       "S": 6,
+       "S": 7,
        "fill": 5,
        "stop": 1,
        "mS": -0.00433,
@@ -12978,22 +13041,21 @@
       },
       "2026-12-09 13:25": {
        "L": 4,
-       "S": 1,
-       "fill": 4,
+       "S": 0,
+       "fill": 3,
        "stop": 0,
-       "mL": 0.00402,
-       "mS": 0.00773,
+       "mL": 0.00381,
        "fL": 3,
-       "fS": 1
+       "fS": 0
       },
       "2026-12-09 14:25": {
        "L": 0,
-       "S": 7,
-       "fill": 7,
-       "stop": 4,
-       "mS": -0.00266,
+       "S": 8,
+       "fill": 8,
+       "stop": 6,
+       "mS": -0.00474,
        "fL": 0,
-       "fS": 7
+       "fS": 8
       },
       "2026-12-10 10:25": {
        "L": 0,
@@ -13019,25 +13081,25 @@
        "fill": 5,
        "stop": 1,
        "mL": -0.01376,
-       "mS": 0.00898,
+       "mS": 0.01116,
        "fL": 1,
        "fS": 4
       },
       "2026-12-10 13:25": {
        "L": 0,
-       "S": 16,
-       "fill": 10,
+       "S": 15,
+       "fill": 9,
        "stop": 1,
-       "mS": -0.00235,
+       "mS": -0.00236,
        "fL": 0,
-       "fS": 10
+       "fS": 9
       },
       "2026-12-10 14:25": {
        "L": 1,
-       "S": 3,
+       "S": 4,
        "fill": 3,
        "stop": 0,
-       "mL": 0.0035,
+       "mL": 0.0057,
        "mS": 0.00163,
        "fL": 1,
        "fS": 2
@@ -13047,7 +13109,7 @@
        "S": 15,
        "fill": 15,
        "stop": 2,
-       "mS": -0.00598,
+       "mS": -0.00599,
        "fL": 0,
        "fS": 15
       },
@@ -13092,8 +13154,8 @@
        "L": 13,
        "S": 0,
        "fill": 11,
-       "stop": 4,
-       "mL": -0.01226,
+       "stop": 3,
+       "mL": -0.01265,
        "fL": 11,
        "fS": 0
       },
@@ -13128,9 +13190,9 @@
        "L": 3,
        "S": 4,
        "fill": 7,
-       "stop": 2,
+       "stop": 3,
        "mL": -0.00453,
-       "mS": 0.00513,
+       "mS": 0.00496,
        "fL": 3,
        "fS": 4
       },
@@ -13147,8 +13209,8 @@
        "L": 3,
        "S": 1,
        "fill": 3,
-       "stop": 1,
-       "mL": -0.00387,
+       "stop": 0,
+       "mL": -0.00376,
        "fL": 3,
        "fS": 0
       },
@@ -13156,9 +13218,9 @@
        "L": 3,
        "S": 8,
        "fill": 11,
-       "stop": 1,
+       "stop": 2,
        "mL": -0.00063,
-       "mS": -0.00146,
+       "mS": -0.00253,
        "fL": 3,
        "fS": 8
       },
@@ -13176,8 +13238,8 @@
        "L": 3,
        "S": 2,
        "fill": 4,
-       "stop": 1,
-       "mL": 0.00812,
+       "stop": 0,
+       "mL": 0.00704,
        "mS": -0.00026,
        "fL": 3,
        "fS": 1
@@ -13187,7 +13249,7 @@
        "S": 8,
        "fill": 7,
        "stop": 1,
-       "mL": -0.00077,
+       "mL": -0.00053,
        "mS": 0.00284,
        "fL": 6,
        "fS": 1
@@ -13196,8 +13258,8 @@
        "L": 0,
        "S": 6,
        "fill": 6,
-       "stop": 1,
-       "mS": -0.00821,
+       "stop": 2,
+       "mS": -0.01018,
        "fL": 0,
        "fS": 6
       },
@@ -13322,20 +13384,21 @@
        "L": 8,
        "S": 4,
        "fill": 7,
-       "stop": 0,
-       "mL": -0.00107,
-       "mS": 0.0087,
+       "stop": 1,
+       "mL": -0.00109,
+       "mS": 0.00862,
        "fL": 3,
        "fS": 4
       },
       "2026-12-21 11:25": {
        "L": 2,
-       "S": 0,
-       "fill": 1,
+       "S": 1,
+       "fill": 2,
        "stop": 0,
        "mL": 0.01653,
+       "mS": -0.00113,
        "fL": 1,
-       "fS": 0
+       "fS": 1
       },
       "2026-12-21 12:25": {
        "L": 3,
@@ -13365,6 +13428,52 @@
        "mS": -0.00009,
        "fL": 1,
        "fS": 1
+      },
+      "2026-12-22 10:25": {
+       "L": 2,
+       "S": 6,
+       "fill": 3,
+       "stop": 1,
+       "mL": -0.01441,
+       "mS": 0.01264,
+       "fL": 2,
+       "fS": 1
+      },
+      "2026-12-22 11:25": {
+       "L": 0,
+       "S": 3,
+       "fill": 2,
+       "stop": 0,
+       "mS": 0.00519,
+       "fL": 0,
+       "fS": 2
+      },
+      "2026-12-22 12:25": {
+       "L": 0,
+       "S": 12,
+       "fill": 12,
+       "stop": 4,
+       "mS": -0.00477,
+       "fL": 0,
+       "fS": 12
+      },
+      "2026-12-22 13:25": {
+       "L": 0,
+       "S": 2,
+       "fill": 2,
+       "stop": 0,
+       "mS": -0.00839,
+       "fL": 0,
+       "fS": 2
+      },
+      "2026-12-22 14:25": {
+       "L": 4,
+       "S": 0,
+       "fill": 4,
+       "stop": 1,
+       "mL": 0.01035,
+       "fL": 4,
+       "fS": 0
       }
      },
      "prev": "cut",
@@ -13374,34 +13483,34 @@
      "id": "plan.setup.full.60m",
      "desc": "Fund page trade plan, only LONG / SHORT SETUP (all three filters agree): as plan.setup.60m",
      "unit": "ret",
-     "n": 106,
-     "ev": 0.0011803781891270052,
-     "z": 0.961083745485597,
-     "hit": 0.49056603773584906,
-     "older": 0.002856097003265499,
-     "recent": -0.0004953406250114876,
+     "n": 108,
+     "ev": 0.0008093020515218186,
+     "z": 0.6538172140097595,
+     "hit": 0.5,
+     "older": 0.0026469710957001125,
+     "recent": -0.0010283669926564743,
      "status": "cut",
      "factor": 0.5,
      "why": "decay: the recent half lost",
      "tod": {
       "open": {
-       "n": 55,
-       "m": 0.00437
+       "n": 56,
+       "m": 0.0038
       },
       "mid": {
-       "n": 51,
-       "m": -0.00226
+       "n": 52,
+       "m": -0.00241
       },
       "close": null
      },
      "days": {
       "2026-12-02": {
        "n": 6,
-       "m": 0.0004
+       "m": 0.00102
       },
       "2026-12-03": {
        "n": 12,
-       "m": 0.00614
+       "m": 0.00609
       },
       "2026-12-04": {
        "n": 3,
@@ -13417,11 +13526,11 @@
       },
       "2026-12-09": {
        "n": 5,
-       "m": 0.0009
+       "m": 0.00091
       },
       "2026-12-10": {
-       "n": 7,
-       "m": 0.00159
+       "n": 6,
+       "m": 0.00223
       },
       "2026-12-11": {
        "n": 7,
@@ -13429,15 +13538,15 @@
       },
       "2026-12-14": {
        "n": 17,
-       "m": -0.00496
+       "m": -0.00521
       },
       "2026-12-15": {
        "n": 8,
-       "m": 0.00043
+       "m": 0.00047
       },
       "2026-12-16": {
        "n": 8,
-       "m": -0.00061
+       "m": -0.00208
       },
       "2026-12-17": {
        "n": 7,
@@ -13449,7 +13558,11 @@
       },
       "2026-12-21": {
        "n": 3,
-       "m": -0.00548
+       "m": -0.0055
+      },
+      "2026-12-22": {
+       "n": 3,
+       "m": -0.0091
       }
      },
      "byExit": {
@@ -13459,97 +13572,101 @@
       },
       "stop": {
        "n": 14,
-       "m": -0.00927
+       "m": -0.01197
       },
       "time": {
-       "n": 91,
-       "m": 0.00276
+       "n": 93,
+       "m": 0.0027
       }
      },
      "nostop": {
-      "n": 106,
-      "m": 0.00165,
-      "older": 0.00431,
-      "recent": -0.00101,
+      "n": 108,
+      "m": 0.00133,
+      "older": 0.00366,
+      "recent": -0.001,
       "mae": {
        "q01": -0.03511,
-       "q05": -0.02665,
+       "q05": -0.02734,
        "q50": -0.00644,
        "min": -0.04015
       },
       "far": {
        "3": {
-        "n": 106,
-        "m": 0.00117,
-        "older": 0.00333,
-        "recent": -0.00099,
-        "stops": 6
+        "n": 108,
+        "m": 0.00089,
+        "older": 0.0027,
+        "recent": -0.00093,
+        "stops": 7
        },
        "4": {
-        "n": 106,
-        "m": 0.00163,
-        "older": 0.00428,
-        "recent": -0.00101,
-        "stops": 1
+        "n": 108,
+        "m": 0.00133,
+        "older": 0.00363,
+        "recent": -0.00098,
+        "stops": 2
        },
        "6": {
-        "n": 106,
-        "m": 0.00165,
-        "older": 0.00431,
-        "recent": -0.00101,
+        "n": 108,
+        "m": 0.00133,
+        "older": 0.00366,
+        "recent": -0.001,
         "stops": 0
        },
        "8": {
-        "n": 106,
-        "m": 0.00165,
-        "older": 0.00431,
-        "recent": -0.00101,
+        "n": 108,
+        "m": 0.00133,
+        "older": 0.00366,
+        "recent": -0.001,
         "stops": 0
        }
       }
      },
      "cutByClose": {
-      "n": 1,
-      "m": 0.01193,
-      "nRest": 105,
-      "mRest": 0.00108,
-      "nDays": 1,
+      "n": 2,
+      "m": 0.00686,
+      "nRest": 106,
+      "mRest": 0.0007,
+      "nDays": 2,
       "days": {
        "2026-12-07": {
         "n": 1,
         "m": 0.01193
+       },
+       "2026-12-22": {
+        "n": 1,
+        "m": 0.00178
        }
       }
      },
      "mktSplit": {
-      "n": 106,
-      "ret": 0.00118,
-      "own": -0.00292,
-      "entry": 0.0041,
-      "nMkt": 106,
-      "mkt": 0.00014,
-      "rel": 0.00104,
-      "relOlder": 0.00262,
-      "relRecent": -0.00054,
-      "relDayZ": 0.32,
-      "nDays": 14,
-      "relDayUp": 7,
-      "nB": 106,
-      "beta": 2.33639,
-      "mktB": 0.0002,
-      "relB": 0.00098,
-      "relBOlder": 0.0024,
-      "relBRecent": -0.00043,
-      "relBDayZ": 0.22,
-      "relBDayUp": 7,
+      "n": 108,
+      "ret": 0.00081,
+      "own": -0.00326,
+      "entry": 0.00407,
+      "nMkt": 108,
+      "mkt": 0.00007,
+      "rel": 0.00074,
+      "relOlder": 0.00259,
+      "relRecent": -0.00111,
+      "relDayZ": 0.03,
+      "nDays": 15,
+      "relDayUp": 9,
+      "nB": 108,
+      "beta": 2.31704,
+      "mktB": 0.00006,
+      "relB": 0.00075,
+      "relBOlder": 0.00255,
+      "relBRecent": -0.00106,
+      "relBDayZ": -0.05,
+      "relBDayUp": 9,
       "daysB": {
        "2026-12-02": {
         "n": 6,
-        "relB": -0.00103
+        "relB": 0.00023
        },
        "2026-12-03": {
         "n": 12,
-        "relB": 0.00348
+        "relB": 0.00342
        },
        "2026-12-04": {
         "n": 3,
@@ -13565,11 +13682,11 @@
        },
        "2026-12-09": {
         "n": 5,
-        "relB": 0.0033
+        "relB": 0.00331
        },
        "2026-12-10": {
-        "n": 7,
-        "relB": -0.00271
+        "n": 6,
+        "relB": -0.0029
        },
        "2026-12-11": {
         "n": 7,
@@ -13577,15 +13694,15 @@
        },
        "2026-12-14": {
         "n": 17,
-        "relB": 0.00397
+        "relB": 0.00393
        },
        "2026-12-15": {
         "n": 8,
-        "relB": -0.00046
+        "relB": 0.00052
        },
        "2026-12-16": {
         "n": 8,
-        "relB": 0.0053
+        "relB": 0.00285
        },
        "2026-12-17": {
         "n": 7,
@@ -13597,21 +13714,25 @@
        },
        "2026-12-21": {
         "n": 3,
-        "relB": -0.0036
+        "relB": -0.00363
+       },
+       "2026-12-22": {
+        "n": 3,
+        "relB": -0.00658
        }
       },
       "days": {
        "2026-12-02": {
         "n": 6,
-        "ret": 0.0004,
-        "mkt": 0.00059,
-        "rel": -0.00019
+        "ret": 0.00102,
+        "mkt": 0.00037,
+        "rel": 0.00065
        },
        "2026-12-03": {
         "n": 12,
-        "ret": 0.00614,
+        "ret": 0.00609,
         "mkt": 0.00106,
-        "rel": 0.00508
+        "rel": 0.00503
        },
        "2026-12-04": {
         "n": 3,
@@ -13633,15 +13754,15 @@
        },
        "2026-12-09": {
         "n": 5,
-        "ret": 0.0009,
+        "ret": 0.00091,
         "mkt": -0.00058,
-        "rel": 0.00148
+        "rel": 0.00149
        },
        "2026-12-10": {
-        "n": 7,
-        "ret": 0.00159,
-        "mkt": 0.00203,
-        "rel": -0.00044
+        "n": 6,
+        "ret": 0.00223,
+        "mkt": 0.00242,
+        "rel": -0.00019
        },
        "2026-12-11": {
         "n": 7,
@@ -13651,21 +13772,21 @@
        },
        "2026-12-14": {
         "n": 17,
-        "ret": -0.00496,
-        "mkt": -0.00397,
-        "rel": -0.00098
+        "ret": -0.00521,
+        "mkt": -0.00413,
+        "rel": -0.00108
        },
        "2026-12-15": {
         "n": 8,
-        "ret": 0.00043,
-        "mkt": 0.00058,
-        "rel": -0.00015
+        "ret": 0.00047,
+        "mkt": 0.00026,
+        "rel": 0.00021
        },
        "2026-12-16": {
         "n": 8,
-        "ret": -0.00061,
-        "mkt": -0.0025,
-        "rel": 0.00189
+        "ret": -0.00208,
+        "mkt": -0.00217,
+        "rel": 0.00009
        },
        "2026-12-17": {
         "n": 7,
@@ -13681,72 +13802,78 @@
        },
        "2026-12-21": {
         "n": 3,
-        "ret": -0.00548,
+        "ret": -0.0055,
         "mkt": -0.00109,
-        "rel": -0.00439
+        "rel": -0.00442
+       },
+       "2026-12-22": {
+        "n": 3,
+        "ret": -0.0091,
+        "mkt": -0.00123,
+        "rel": -0.00787
        }
       }
      },
      "todH": {
       "open": {
-       "n": 55,
-       "m": 0.00437,
+       "n": 56,
+       "m": 0.0038,
        "o": {
-        "n": 24,
-        "m": 0.00795
+        "n": 26,
+        "m": 0.00678
        },
        "r": {
-        "n": 31,
-        "m": 0.0016
+        "n": 30,
+        "m": 0.00121
        }
       },
       "mid": {
-       "n": 51,
-       "m": -0.00226,
+       "n": 52,
+       "m": -0.00241,
        "o": {
-        "n": 29,
-        "m": -0.00136
+        "n": 28,
+        "m": -0.00119
        },
        "r": {
-        "n": 22,
-        "m": -0.00344
+        "n": 24,
+        "m": -0.00382
        }
       },
       "close": null
      },
      "frozen": {
-      "n": 230,
-      "ev": 0.001581,
-      "days": 32,
-      "z": 0.92,
+      "n": 233,
+      "ev": 0.00149,
+      "days": 33,
+      "z": 0.8,
       "older": 0.001048,
-      "recent": 0.001669,
+      "recent": 0.001247,
       "from": "2026-11-03",
-      "to": "2026-12-18",
-      "drift": 3
+      "to": "2026-12-21",
+      "drift": 0
      },
      "frozenTod": {
       "open": {
-       "n": 117,
-       "ev": 0.003865,
-       "days": 26,
-       "z": 0.89,
+       "n": 119,
+       "ev": 0.003707,
+       "days": 27,
+       "z": 0.81,
        "older": 0.000978,
-       "recent": 0.004103,
+       "recent": 0.003415,
        "from": "2026-11-04",
-       "to": "2026-12-18",
-       "drift": 1
+       "to": "2026-12-21",
+       "drift": 0
       },
       "mid": {
-       "n": 113,
-       "ev": -0.000784,
-       "days": 30,
-       "z": -1.25,
+       "n": 114,
+       "ev": -0.000825,
+       "days": 31,
+       "z": -1.42,
        "older": 0.000135,
-       "recent": -0.002583,
+       "recent": -0.002762,
        "from": "2026-11-03",
-       "to": "2026-12-18",
-       "drift": 2
+       "to": "2026-12-21",
+       "drift": 0
       }
      },
      "prev": "cut",
@@ -13756,23 +13883,23 @@
      "id": "plan.setup.lean.60m",
      "desc": "Fund page trade plan, only LEAN LONG / LEAN SHORT (2 of 3 filters): as plan.setup.60m",
      "unit": "ret",
-     "n": 316,
-     "ev": 0.00007580165041688095,
-     "z": 0.133976612484004,
-     "hit": 0.5,
-     "older": 0.00018128917753811342,
-     "recent": -0.00002968587670435195,
-     "status": "cut",
-     "factor": 0.5,
-     "why": "decay: the recent half lost",
+     "n": 337,
+     "ev": -0.000004111006486714433,
+     "z": -0.007245795236410481,
+     "hit": 0.47774480712166173,
+     "older": -0.000052750597537649015,
+     "recent": 0.00004424077633315009,
+     "status": "watch",
+     "factor": 1,
+     "why": "negative, weak evidence",
      "tod": {
       "open": {
-       "n": 95,
-       "m": 0.00111
+       "n": 97,
+       "m": 0.00168
       },
       "mid": {
-       "n": 221,
-       "m": -0.00037
+       "n": 240,
+       "m": -0.00069
       },
       "close": null
      },
@@ -13782,16 +13909,16 @@
        "m": 0.00256
       },
       "2026-12-02": {
-       "n": 27,
-       "m": 0.00106
+       "n": 26,
+       "m": 0.0006
       },
       "2026-12-03": {
-       "n": 22,
-       "m": 0.0008
+       "n": 23,
+       "m": 0.00273
       },
       "2026-12-04": {
        "n": 24,
-       "m": -0.00678
+       "m": -0.00695
       },
       "2026-12-07": {
        "n": 25,
@@ -13799,31 +13926,31 @@
       },
       "2026-12-08": {
        "n": 25,
-       "m": 0.0044
+       "m": 0.0039
       },
       "2026-12-09": {
        "n": 17,
-       "m": -0.00286
+       "m": -0.00453
       },
       "2026-12-10": {
        "n": 23,
-       "m": 0.00167
+       "m": 0.00214
       },
       "2026-12-11": {
        "n": 37,
-       "m": -0.00158
+       "m": -0.00159
       },
       "2026-12-14": {
        "n": 18,
-       "m": -0.00716
+       "m": -0.00719
       },
       "2026-12-15": {
        "n": 25,
-       "m": -0.00008
+       "m": -0.00055
       },
       "2026-12-16": {
        "n": 17,
-       "m": 0.00315
+       "m": 0.00324
       },
       "2026-12-17": {
        "n": 12,
@@ -13834,72 +13961,76 @@
        "m": 0.00232
       },
       "2026-12-21": {
-       "n": 12,
-       "m": 0.00501
+       "n": 13,
+       "m": 0.00451
+      },
+      "2026-12-22": {
+       "n": 20,
+       "m": -0.00056
       }
      },
      "byExit": {
       "tgt": {
        "n": 14,
-       "m": 0.00781
+       "m": 0.0087
       },
       "stop": {
-       "n": 40,
-       "m": -0.00932
+       "n": 45,
+       "m": -0.00922
       },
       "time": {
-       "n": 262,
-       "m": 0.0011
+       "n": 278,
+       "m": 0.00105
       }
      },
      "nostop": {
-      "n": 316,
-      "m": 0.00032,
-      "older": 0.0009,
-      "recent": -0.00026,
+      "n": 337,
+      "m": 0.00024,
+      "older": 0.00045,
+      "recent": 0.00003,
       "mae": {
        "q01": -0.03359,
-       "q05": -0.0236,
-       "q50": -0.00508,
+       "q05": -0.02221,
+       "q50": -0.00535,
        "min": -0.03908
       },
       "far": {
        "3": {
-        "n": 316,
-        "m": -0.00002,
-        "older": 0.00034,
-        "recent": -0.00037,
-        "stops": 29
+        "n": 337,
+        "m": -0.00011,
+        "older": -0.00004,
+        "recent": -0.00018,
+        "stops": 35
        },
        "4": {
-        "n": 316,
-        "m": 0.00003,
-        "older": 0.00043,
-        "recent": -0.00037,
-        "stops": 10
+        "n": 337,
+        "m": -0.00007,
+        "older": -0.00002,
+        "recent": -0.00012,
+        "stops": 12
        },
        "6": {
-        "n": 316,
-        "m": 0.00031,
-        "older": 0.0009,
-        "recent": -0.00028,
+        "n": 337,
+        "m": 0.00023,
+        "older": 0.00045,
+        "recent": 0.00001,
         "stops": 1
        },
        "8": {
-        "n": 316,
-        "m": 0.00032,
-        "older": 0.0009,
-        "recent": -0.00026,
+        "n": 337,
+        "m": 0.00024,
+        "older": 0.00045,
+        "recent": 0.00003,
         "stops": 0
        }
       }
      },
      "cutByClose": {
-      "n": 8,
-      "m": -0.003,
-      "nRest": 308,
-      "mRest": 0.00016,
-      "nDays": 5,
+      "n": 10,
+      "m": 0.00153,
+      "nRest": 327,
+      "mRest": -0.00005,
+      "nDays": 6,
       "days": {
        "2026-12-02": {
         "n": 2,
@@ -13907,7 +14038,7 @@
        },
        "2026-12-04": {
         "n": 1,
-        "m": -0.00179
+        "m": -0.00751
        },
        "2026-12-07": {
         "n": 2,
@@ -13920,29 +14051,33 @@
        "2026-12-21": {
         "n": 1,
         "m": 0.00107
+       },
+       "2026-12-22": {
+        "n": 2,
+        "m": 0.02251
        }
       }
      },
      "mktSplit": {
-      "n": 316,
-      "ret": 0.00008,
-      "own": -0.00307,
-      "entry": 0.00315,
-      "nMkt": 316,
-      "mkt": -0.00018,
-      "rel": 0.00025,
-      "relOlder": -0.00008,
-      "relRecent": 0.00059,
-      "relDayZ": 0.55,
-      "nDays": 15,
-      "relDayUp": 9,
-      "nB": 316,
-      "beta": 2.29479,
-      "mktB": -0.0005,
-      "relB": 0.00057,
-      "relBOlder": -0.00032,
-      "relBRecent": 0.00146,
-      "relBDayZ": 0.81,
+      "n": 337,
+      "ret": 0,
+      "own": -0.0031,
+      "entry": 0.0031,
+      "nMkt": 337,
+      "mkt": -0.00031,
+      "rel": 0.0003,
+      "relOlder": -0.00026,
+      "relRecent": 0.00086,
+      "relDayZ": 0.6,
+      "nDays": 16,
+      "relDayUp": 10,
+      "nB": 337,
+      "beta": 2.30727,
+      "mktB": -0.00074,
+      "relB": 0.00074,
+      "relBOlder": -0.0005,
+      "relBRecent": 0.00198,
+      "relBDayZ": 1.05,
       "relBDayUp": 8,
       "daysB": {
        "2026-12-01": {
@@ -13950,32 +14085,32 @@
         "relB": 0.00012
        },
        "2026-12-02": {
-        "n": 27,
-        "relB": 0.00217
+        "n": 26,
+        "relB": 0.00155
        },
        "2026-12-03": {
-        "n": 22,
-        "relB": 0.00073
+        "n": 23,
+        "relB": 0.00211
        },
        "2026-12-04": {
         "n": 24,
-        "relB": -0.00331
+        "relB": -0.00357
        },
        "2026-12-07": {
         "n": 25,
-        "relB": -0.00193
+        "relB": -0.00194
        },
        "2026-12-08": {
         "n": 25,
-        "relB": 0.00264
+        "relB": 0.00234
        },
        "2026-12-09": {
         "n": 17,
-        "relB": -0.00087
+        "relB": -0.00141
        },
        "2026-12-10": {
         "n": 23,
-        "relB": -0.00297
+        "relB": -0.0029
        },
        "2026-12-11": {
         "n": 37,
@@ -13983,15 +14118,15 @@
        },
        "2026-12-14": {
         "n": 18,
-        "relB": -0.00064
+        "relB": -0.00063
        },
        "2026-12-15": {
         "n": 25,
-        "relB": 0.00014
+        "relB": -0.00001
        },
        "2026-12-16": {
         "n": 17,
-        "relB": 0.00524
+        "relB": 0.00533
        },
        "2026-12-17": {
         "n": 12,
@@ -13999,11 +14134,15 @@
        },
        "2026-12-18": {
         "n": 26,
-        "relB": -0.00061
+        "relB": -0.00062
        },
        "2026-12-21": {
-        "n": 12,
-        "relB": 0.00586
+        "n": 13,
+        "relB": 0.00604
+       },
+       "2026-12-22": {
+        "n": 20,
+        "relB": 0.00347
        }
       },
       "days": {
@@ -14014,22 +14153,22 @@
         "rel": 0.00152
        },
        "2026-12-02": {
-        "n": 27,
-        "ret": 0.00106,
-        "mkt": -0.0004,
-        "rel": 0.00146
+        "n": 26,
+        "ret": 0.0006,
+        "mkt": -0.00034,
+        "rel": 0.00094
        },
        "2026-12-03": {
-        "n": 22,
-        "ret": 0.0008,
-        "mkt": 0.00011,
-        "rel": 0.00069
+        "n": 23,
+        "ret": 0.00273,
+        "mkt": 0.00029,
+        "rel": 0.00244
        },
        "2026-12-04": {
         "n": 24,
-        "ret": -0.00678,
-        "mkt": -0.00158,
-        "rel": -0.0052
+        "ret": -0.00695,
+        "mkt": -0.00153,
+        "rel": -0.00542
        },
        "2026-12-07": {
         "n": 25,
@@ -14039,45 +14178,45 @@
        },
        "2026-12-08": {
         "n": 25,
-        "ret": 0.0044,
-        "mkt": 0.00062,
-        "rel": 0.00377
+        "ret": 0.0039,
+        "mkt": 0.00054,
+        "rel": 0.00336
        },
        "2026-12-09": {
         "n": 17,
-        "ret": -0.00286,
-        "mkt": -0.00035,
-        "rel": -0.00251
+        "ret": -0.00453,
+        "mkt": -0.00123,
+        "rel": -0.0033
        },
        "2026-12-10": {
         "n": 23,
-        "ret": 0.00167,
-        "mkt": 0.0024,
-        "rel": -0.00074
+        "ret": 0.00214,
+        "mkt": 0.00257,
+        "rel": -0.00043
        },
        "2026-12-11": {
         "n": 37,
-        "ret": -0.00158,
-        "mkt": -0.00223,
+        "ret": -0.00159,
+        "mkt": -0.00224,
         "rel": 0.00065
        },
        "2026-12-14": {
         "n": 18,
-        "ret": -0.00716,
-        "mkt": -0.00265,
-        "rel": -0.0045
+        "ret": -0.00719,
+        "mkt": -0.00271,
+        "rel": -0.00448
        },
        "2026-12-15": {
         "n": 25,
-        "ret": -0.00008,
-        "mkt": 0.00004,
-        "rel": -0.00012
+        "ret": -0.00055,
+        "mkt": -0.00023,
+        "rel": -0.00032
        },
        "2026-12-16": {
         "n": 17,
-        "ret": 0.00315,
+        "ret": 0.00324,
         "mkt": -0.00094,
-        "rel": 0.00409
+        "rel": 0.00418
        },
        "2026-12-17": {
         "n": 12,
@@ -14088,118 +14227,124 @@
        "2026-12-18": {
         "n": 26,
         "ret": 0.00232,
-        "mkt": 0.00093,
+        "mkt": 0.00094,
         "rel": 0.00138
        },
        "2026-12-21": {
-        "n": 12,
-        "ret": 0.00501,
-        "mkt": -0.00022,
-        "rel": 0.00523
+        "n": 13,
+        "ret": 0.00451,
+        "mkt": -0.00046,
+        "rel": 0.00498
+       },
+       "2026-12-22": {
+        "n": 20,
+        "ret": -0.00056,
+        "mkt": -0.00151,
+        "rel": 0.00096
        }
       }
      },
      "todH": {
       "open": {
-       "n": 95,
-       "m": 0.00111,
+       "n": 97,
+       "m": 0.00168,
        "o": {
         "n": 54,
-        "m": 0.00276
+        "m": 0.00369
        },
        "r": {
-        "n": 41,
-        "m": -0.00106
+        "n": 43,
+        "m": -0.00084
        }
       },
       "mid": {
-       "n": 221,
-       "m": -0.00037,
+       "n": 240,
+       "m": -0.00069,
        "o": {
-        "n": 104,
-        "m": -0.00116
+        "n": 114,
+        "m": -0.00183
        },
        "r": {
-        "n": 117,
-        "m": 0.00033
+        "n": 126,
+        "m": 0.00034
        }
       },
       "close": null
      },
      "frozen": {
-      "n": 690,
-      "ev": -0.000262,
-      "days": 33,
-      "z": -0.18,
-      "older": -0.001082,
-      "recent": 0.000729,
+      "n": 703,
+      "ev": -0.000174,
+      "days": 34,
+      "z": -0.01,
+      "older": -0.00081,
+      "recent": 0.000786,
       "from": "2026-11-03",
-      "to": "2026-12-18",
-      "drift": 3
+      "to": "2026-12-21",
+      "drift": 1
      },
      "frozenTod": {
       "open": {
-       "n": 192,
-       "ev": -0.000669,
-       "days": 32,
-       "z": 0.86,
+       "n": 197,
+       "ev": -0.000438,
+       "days": 33,
+       "z": 1.01,
        "older": 0.000592,
-       "recent": 0.002344,
+       "recent": 0.002703,
        "from": "2026-11-03",
-       "to": "2026-12-18",
-       "drift": 1
+       "to": "2026-12-21",
+       "drift": 0
       },
       "mid": {
-       "n": 498,
-       "ev": -0.000105,
-       "days": 33,
-       "z": -0.53,
-       "older": -0.000841,
-       "recent": 0.000155,
+       "n": 506,
+       "ev": -0.000071,
+       "days": 34,
+       "z": -0.43,
+       "older": -0.000549,
+       "recent": 0.000033,
        "from": "2026-11-03",
-       "to": "2026-12-18",
+       "to": "2026-12-21",
        "drift": 4
       }
      },
      "prev": "cut",
-     "changed": false
+     "changed": true
     },
     {
      "id": "plan.setup.60m.nostop",
      "desc": "Fund page trade plan with NO stop order (as plan.setup.60m, exit at the target or at market 60 min after the fill)",
      "unit": "ret",
-     "n": 422,
-     "ev": 0.0006542220898705087,
-     "z": 1.216583687337128,
-     "hit": 0.523696682464455,
-     "older": 0.001605845343170752,
-     "recent": -0.00029740116342973473,
+     "n": 445,
+     "ev": 0.0005051164887520065,
+     "z": 0.9569621922767464,
+     "hit": 0.5123595505617977,
+     "older": 0.0012448531614538344,
+     "recent": -0.00023130297913949956,
      "status": "cut",
      "factor": 0.5,
      "why": "decay: the recent half lost",
      "todH": {
       "open": {
-       "n": 150,
-       "m": 0.00282,
+       "n": 153,
+       "m": 0.00262,
        "o": {
-        "n": 74,
-        "m": 0.00629
+        "n": 83,
+        "m": 0.00487
        },
        "r": {
-        "n": 76,
-        "m": -0.00056
+        "n": 70,
+        "m": -0.00006
        }
       },
       "mid": {
-       "n": 272,
-       "m": -0.00054,
+       "n": 292,
+       "m": -0.0006,
        "o": {
-        "n": 137,
+        "n": 139,
         "m": -0.00092
        },
        "r": {
-        "n": 135,
-        "m": -0.00015
+        "n": 153,
+        "m": -0.00031
        }
       },
       "close": null
@@ -14210,12 +14355,12 @@
        "m": 0.00424
       },
       "2026-12-02": {
-       "n": 33,
-       "m": 0.00127
+       "n": 32,
+       "m": 0.0011
       },
       "2026-12-03": {
-       "n": 34,
-       "m": 0.00495
+       "n": 35,
+       "m": 0.00477
       },
       "2026-12-04": {
        "n": 27,
@@ -14227,15 +14372,15 @@
       },
       "2026-12-08": {
        "n": 30,
-       "m": 0.00747
+       "m": 0.0074
       },
       "2026-12-09": {
        "n": 22,
-       "m": 0.00034
+       "m": -0.00019
       },
       "2026-12-10": {
-       "n": 30,
-       "m": 0.00236
+       "n": 29,
+       "m": 0.00289
       },
       "2026-12-11": {
        "n": 44,
@@ -14262,14 +14407,18 @@
        "m": 0.00287
       },
       "2026-12-21": {
-       "n": 15,
-       "m": 0.00291
+       "n": 16,
+       "m": 0.00265
+      },
+      "2026-12-22": {
+       "n": 23,
+       "m": -0.00179
       }
      },
      "mae": {
       "q01": -0.03416,
       "q05": -0.02491,
-      "q50": -0.00546,
+      "q50": -0.00567,
       "min": -0.04015
      },
      "maeBy": {
@@ -14280,97 +14429,97 @@
        "min": -0.03028
       },
       "APLD": {
-       "n": 20,
+       "n": 21,
        "q05": -0.02179,
        "q01": -0.0236,
        "min": -0.0236
       },
       "AVGO": {
        "n": 13,
-       "q05": -0.01124,
-       "q01": -0.01124,
-       "min": -0.01124
+       "q05": -0.01125,
+       "q01": -0.01125,
+       "min": -0.01125
       },
       "AXTI": {
-       "n": 17,
-       "q05": -0.03278,
+       "n": 20,
+       "q05": -0.03007,
        "q01": -0.03278,
        "min": -0.03278
       },
       "BE": {
-       "n": 17,
+       "n": 18,
        "q05": -0.03908,
        "q01": -0.03908,
        "min": -0.03908
       },
       "COIN": {
-       "n": 14,
+       "n": 16,
        "q05": -0.02138,
        "q01": -0.02138,
        "min": -0.02138
       },
       "CRWV": {
-       "n": 16,
+       "n": 18,
        "q05": -0.03416,
        "q01": -0.03416,
        "min": -0.03416
       },
       "HOOD": {
-       "n": 24,
+       "n": 25,
        "q05": -0.01944,
        "q01": -0.01992,
        "min": -0.01992
       },
       "IONQ": {
-       "n": 18,
+       "n": 19,
        "q05": -0.03511,
        "q01": -0.03511,
        "min": -0.03511
       },
       "IREN": {
-       "n": 17,
+       "n": 18,
        "q05": -0.03441,
        "q01": -0.03441,
        "min": -0.03441
       },
       "IWM": {
-       "n": 20,
-       "q05": -0.00456,
-       "q01": -0.00582,
-       "min": -0.00582
+       "n": 21,
+       "q05": -0.00582,
+       "q01": -0.00899,
+       "min": -0.00899
       },
       "MSTR": {
-       "n": 20,
+       "n": 21,
        "q05": -0.02982,
        "q01": -0.03359,
        "min": -0.03359
       },
       "MU": {
-       "n": 16,
-       "q05": -0.02155,
-       "q01": -0.02155,
-       "min": -0.02155
+       "n": 18,
+       "q05": -0.02157,
+       "q01": -0.02157,
+       "min": -0.02157
       },
       "NBIS": {
-       "n": 16,
+       "n": 17,
        "q05": -0.02901,
        "q01": -0.02901,
        "min": -0.02901
       },
       "NVDA": {
-       "n": 21,
-       "q05": -0.01576,
-       "q01": -0.01851,
-       "min": -0.01851
+       "n": 20,
+       "q05": -0.01583,
+       "q01": -0.01853,
+       "min": -0.01853
       },
       "OKLO": {
-       "n": 16,
+       "n": 17,
        "q05": -0.02734,
        "q01": -0.02734,
        "min": -0.02734
       },
       "PLTR": {
-       "n": 15,
+       "n": 18,
        "q05": -0.01701,
        "q01": -0.01701,
        "min": -0.01701
@@ -14400,30 +14549,30 @@
        "min": -0.01204
       },
       "SPY": {
-       "n": 19,
-       "q05": -0.00722,
+       "n": 20,
+       "q05": -0.00626,
        "q01": -0.00722,
        "min": -0.00722
       },
       "TSLA": {
-       "n": 19,
-       "q05": -0.01495,
+       "n": 20,
+       "q05": -0.00862,
        "q01": -0.01495,
        "min": -0.01495
       },
       "XBI": {
-       "n": 20,
-       "q05": -0.00675,
+       "n": 21,
+       "q05": -0.00723,
        "q01": -0.00827,
        "min": -0.00827
       }
      },
      "cutByClose": {
-      "n": 9,
-      "m": -0.004,
-      "nRest": 413,
-      "mRest": 0.00076,
-      "nDays": 5,
+      "n": 12,
+      "m": 0.0009,
+      "nRest": 433,
+      "mRest": 0.00049,
+      "nDays": 6,
       "days": {
        "2026-12-02": {
         "n": 2,
@@ -14444,42 +14593,46 @@
        "2026-12-21": {
         "n": 1,
         "m": 0.00107
+       },
+       "2026-12-22": {
+        "n": 3,
+        "m": 0.0156
        }
       }
      },
      "mktSplit": {
-      "n": 422,
-      "ret": 0.00065,
-      "own": -0.00273,
-      "entry": 0.00339,
-      "nMkt": 422,
-      "mkt": -0.00005,
-      "rel": 0.0007,
-      "relOlder": 0.00103,
-      "relRecent": 0.00038,
-      "relDayZ": 1.11,
-      "nDays": 15,
-      "relDayUp": 10,
-      "nB": 422,
-      "beta": 2.30524,
-      "mktB": -0.00019,
-      "relB": 0.00085,
-      "relBOlder": 0.0003,
-      "relBRecent": 0.0014,
-      "relBDayZ": 1.01,
-      "relBDayUp": 9,
+      "n": 445,
+      "ret": 0.00051,
+      "own": -0.00283,
+      "entry": 0.00333,
+      "nMkt": 445,
+      "mkt": -0.00013,
+      "rel": 0.00064,
+      "relOlder": 0.00101,
+      "relRecent": 0.00027,
+      "relDayZ": 1.05,
+      "nDays": 16,
+      "relDayUp": 11,
+      "nB": 445,
+      "beta": 2.30964,
+      "mktB": -0.00038,
+      "relB": 0.00089,
+      "relBOlder": 0.00059,
+      "relBRecent": 0.00119,
+      "relBDayZ": 1.12,
+      "relBDayUp": 10,
       "daysB": {
        "2026-12-01": {
         "n": 6,
         "relB": 0.00134
        },
        "2026-12-02": {
-        "n": 33,
-        "relB": 0.00193
+        "n": 32,
+        "relB": 0.00172
        },
        "2026-12-03": {
-        "n": 34,
-        "relB": 0.00358
+        "n": 35,
+        "relB": 0.00344
        },
        "2026-12-04": {
         "n": 27,
@@ -14491,14 +14644,14 @@
        },
        "2026-12-08": {
         "n": 30,
-        "relB": 0.00468
+        "relB": 0.00467
        },
        "2026-12-09": {
         "n": 22,
-        "relB": 0.00035
+        "relB": 0.00001
        },
        "2026-12-10": {
-        "n": 30,
+        "n": 29,
         "relB": -0.00308
        },
        "2026-12-11": {
@@ -14507,11 +14660,11 @@
        },
        "2026-12-14": {
         "n": 35,
-        "relB": 0.00164
+        "relB": 0.00163
        },
        "2026-12-15": {
         "n": 33,
-        "relB": -0.00014
+        "relB": -0.00015
        },
        "2026-12-16": {
         "n": 25,
@@ -14526,8 +14679,12 @@
         "relB": -0.00219
        },
        "2026-12-21": {
-        "n": 15,
-        "relB": 0.00397
+        "n": 16,
+        "relB": 0.00363
+       },
+       "2026-12-22": {
+        "n": 23,
+        "relB": 0.00229
        }
       },
       "days": {
@@ -14538,16 +14695,16 @@
         "rel": 0.00301
        },
        "2026-12-02": {
-        "n": 33,
-        "ret": 0.00127,
-        "mkt": -0.00021,
-        "rel": 0.00148
+        "n": 32,
+        "ret": 0.0011,
+        "mkt": -0.0002,
+        "rel": 0.0013
        },
        "2026-12-03": {
-        "n": 34,
-        "ret": 0.00495,
-        "mkt": 0.00056,
-        "rel": 0.00439
+        "n": 35,
+        "ret": 0.00477,
+        "mkt": 0.00054,
+        "rel": 0.00423
        },
        "2026-12-04": {
         "n": 27,
@@ -14563,21 +14720,21 @@
        },
        "2026-12-08": {
         "n": 30,
-        "ret": 0.00747,
-        "mkt": 0.00095,
-        "rel": 0.00651
+        "ret": 0.0074,
+        "mkt": 0.00093,
+        "rel": 0.00647
        },
        "2026-12-09": {
         "n": 22,
-        "ret": 0.00034,
-        "mkt": 0.00045,
-        "rel": -0.00011
+        "ret": -0.00019,
+        "mkt": 0.00021,
+        "rel": -0.0004
        },
        "2026-12-10": {
-        "n": 30,
-        "ret": 0.00236,
-        "mkt": 0.00262,
-        "rel": -0.00027
+        "n": 29,
+        "ret": 0.00289,
+        "mkt": 0.00285,
+        "rel": 0.00004
        },
        "2026-12-11": {
         "n": 44,
@@ -14601,7 +14758,7 @@
         "n": 25,
         "ret": 0.00121,
         "mkt": -0.00161,
-        "rel": 0.00281
+        "rel": 0.00282
        },
        "2026-12-17": {
         "n": 19,
@@ -14616,23 +14773,29 @@
         "rel": 0.00063
        },
        "2026-12-21": {
-        "n": 15,
-        "ret": 0.00291,
-        "mkt": -0.0004,
-        "rel": 0.00331
+        "n": 16,
+        "ret": 0.00265,
+        "mkt": -0.00037,
+        "rel": 0.00302
+       },
+       "2026-12-22": {
+        "n": 23,
+        "ret": -0.00179,
+        "mkt": -0.0016,
+        "rel": -0.00019
        }
       }
      },
      "frozen": {
-      "n": 920,
-      "ev": 0.000797,
-      "days": 33,
-      "z": 1.16,
-      "older": 0.000457,
-      "recent": 0.001533,
+      "n": 936,
+      "ev": 0.000828,
+      "days": 34,
+      "z": 1.25,
+      "older": 0.000768,
+      "recent": 0.001351,
       "from": "2026-11-03",
-      "to": "2026-12-18",
-      "drift": 3
+      "to": "2026-12-21",
+      "drift": 1
      },
      "prev": "cut",
      "changed": false
@@ -14641,38 +14804,38 @@
      "id": "plan.setup.full.60m.nostop",
      "desc": "Fund page trade plan, only LONG / SHORT SETUP, with NO stop order (as plan.setup.full.60m, exit at the target or 60 min after the fill)",
      "unit": "ret",
-     "n": 106,
-     "ev": 0.001649462864253183,
-     "z": 1.3566133586477498,
-     "hit": 0.5283018867924528,
-     "older": 0.004313096100691694,
-     "recent": -0.0010141703721853294,
+     "n": 108,
+     "ev": 0.0013300242242743952,
+     "z": 1.0840294556649093,
+     "hit": 0.5277777777777778,
+     "older": 0.0036642903711309794,
+     "recent": -0.001004241922582189,
      "status": "cut",
      "factor": 0.5,
      "why": "decay: the recent half lost",
      "todH": {
       "open": {
-       "n": 55,
-       "m": 0.00457,
+       "n": 56,
+       "m": 0.00398,
        "o": {
-        "n": 24,
-        "m": 0.0093
+        "n": 26,
+        "m": 0.00732
        },
        "r": {
-        "n": 31,
-        "m": 0.0009
+        "n": 30,
+        "m": 0.00109
        }
       },
       "mid": {
-       "n": 51,
-       "m": -0.0015,
+       "n": 52,
+       "m": -0.00152,
        "o": {
-        "n": 29,
-        "m": 0.00019
+        "n": 28,
+        "m": 0.00027
        },
        "r": {
-        "n": 22,
-        "m": -0.00372
+        "n": 24,
+        "m": -0.00362
        }
       },
       "close": null
@@ -14700,11 +14863,11 @@
       },
       "2026-12-09": {
        "n": 5,
-       "m": 0.00328
+       "m": 0.00329
       },
       "2026-12-10": {
-       "n": 7,
-       "m": 0.00636
+       "n": 6,
+       "m": 0.00779
       },
       "2026-12-11": {
        "n": 7,
@@ -14732,49 +14895,57 @@
       },
       "2026-12-21": {
        "n": 3,
-       "m": -0.00548
+       "m": -0.0055
+      },
+      "2026-12-22": {
+       "n": 3,
+       "m": -0.01113
       }
      },
      "mae": {
       "q01": -0.03511,
-      "q05": -0.02665,
+      "q05": -0.02734,
       "q50": -0.00644,
       "min": -0.04015
      },
      "maeBy": {},
      "cutByClose": {
-      "n": 1,
-      "m": 0.01193,
-      "nRest": 105,
-      "mRest": 0.00155,
-      "nDays": 1,
+      "n": 2,
+      "m": 0.00686,
+      "nRest": 106,
+      "mRest": 0.00123,
+      "nDays": 2,
       "days": {
        "2026-12-07": {
         "n": 1,
         "m": 0.01193
+       },
+       "2026-12-22": {
+        "n": 1,
+        "m": 0.00178
        }
       }
      },
      "mktSplit": {
-      "n": 106,
-      "ret": 0.00165,
-      "own": -0.00245,
-      "entry": 0.0041,
-      "nMkt": 106,
-      "mkt": 0.00017,
-      "rel": 0.00148,
-      "relOlder": 0.00387,
-      "relRecent": -0.0009,
-      "relDayZ": 0.55,
-      "nDays": 14,
+      "n": 108,
+      "ret": 0.00133,
+      "own": -0.00274,
+      "entry": 0.00407,
+      "nMkt": 108,
+      "mkt": 0.00013,
+      "rel": 0.0012,
+      "relOlder": 0.00345,
+      "relRecent": -0.00104,
+      "relDayZ": 0.24,
+      "nDays": 15,
       "relDayUp": 10,
-      "nB": 106,
-      "beta": 2.33639,
-      "mktB": 0.00031,
-      "relB": 0.00134,
-      "relBOlder": 0.00322,
-      "relBRecent": -0.00054,
-      "relBDayZ": 0.41,
+      "nB": 108,
+      "beta": 2.31704,
+      "mktB": 0.00025,
+      "relB": 0.00108,
+      "relBOlder": 0.00306,
+      "relBRecent": -0.0009,
+      "relBDayZ": 0.07,
       "relBDayUp": 9,
       "daysB": {
        "2026-12-02": {
@@ -14799,11 +14970,11 @@
        },
        "2026-12-09": {
         "n": 5,
-        "relB": 0.00284
+        "relB": 0.00285
        },
        "2026-12-10": {
-        "n": 7,
-        "relB": -0.00081
+        "n": 6,
+        "relB": -0.00068
        },
        "2026-12-11": {
         "n": 7,
@@ -14819,7 +14990,7 @@
        },
        "2026-12-16": {
         "n": 8,
-        "relB": 0.00559
+        "relB": 0.0056
        },
        "2026-12-17": {
         "n": 7,
@@ -14831,7 +15002,11 @@
        },
        "2026-12-21": {
         "n": 3,
-        "relB": -0.0036
+        "relB": -0.00363
+       },
+       "2026-12-22": {
+        "n": 3,
+        "relB": -0.00883
        }
       },
       "days": {
@@ -14857,7 +15032,7 @@
         "n": 7,
         "ret": 0.00258,
         "mkt": 0.00085,
-        "rel": 0.00173
+        "rel": 0.00174
        },
        "2026-12-08": {
         "n": 5,
@@ -14867,15 +15042,15 @@
        },
        "2026-12-09": {
         "n": 5,
-        "ret": 0.00328,
+        "ret": 0.00329,
         "mkt": 0.00037,
-        "rel": 0.00292
+        "rel": 0.00293
        },
        "2026-12-10": {
-        "n": 7,
-        "ret": 0.00636,
-        "mkt": 0.00299,
-        "rel": 0.00336
+        "n": 6,
+        "ret": 0.00779,
+        "mkt": 0.00354,
+        "rel": 0.00425
        },
        "2026-12-11": {
         "n": 7,
@@ -14886,8 +15061,8 @@
        "2026-12-14": {
         "n": 17,
         "ret": -0.00654,
-        "mkt": -0.00428,
-        "rel": -0.00226
+        "mkt": -0.00427,
+        "rel": -0.00227
        },
        "2026-12-15": {
         "n": 8,
@@ -14915,45 +15090,51 @@
        },
        "2026-12-21": {
         "n": 3,
-        "ret": -0.00548,
+        "ret": -0.0055,
         "mkt": -0.00109,
-        "rel": -0.00439
+        "rel": -0.00442
+       },
+       "2026-12-22": {
+        "n": 3,
+        "ret": -0.01113,
+        "mkt": -0.00143,
+        "rel": -0.00971
        }
       }
      },
      "frozen": {
-      "n": 230,
-      "ev": 0.002187,
-      "days": 32,
-      "z": 1.46,
+      "n": 233,
+      "ev": 0.002088,
+      "days": 33,
+      "z": 1.33,
       "older": 0.002154,
-      "recent": 0.002344,
+      "recent": 0.001882,
       "from": "2026-11-03",
-      "to": "2026-12-18",
-      "drift": 1
+      "to": "2026-12-21",
+      "drift": 0
      },
      "frozenTod": {
       "open": {
-       "n": 117,
-       "ev": 0.004167,
-       "days": 26,
-       "z": 0.89,
+       "n": 119,
+       "ev": 0.004004,
+       "days": 27,
+       "z": 0.82,
        "older": 0.001063,
-       "recent": 0.004148,
+       "recent": 0.003456,
        "from": "2026-11-04",
-       "to": "2026-12-18",
+       "to": "2026-12-21",
        "drift": 0
       },
       "mid": {
-       "n": 113,
-       "ev": 0.000137,
-       "days": 30,
-       "z": -0.1,
+       "n": 114,
+       "ev": 0.000087,
+       "days": 31,
+       "z": -0.25,
        "older": 0.001475,
-       "recent": -0.001696,
+       "recent": -0.001931,
        "from": "2026-11-03",
-       "to": "2026-12-18",
-       "drift": 1
+       "to": "2026-12-21",
+       "drift": 0
       }
      },
      "prev": "cut",
@@ -14963,38 +15144,38 @@
      "id": "plan.setup.lean.60m.nostop",
      "desc": "Fund page trade plan, only LEAN LONG / LEAN SHORT, with NO stop order (as plan.setup.lean.60m, exit at the target or 60 min after the fill)",
      "unit": "ret",
-     "n": 316,
-     "ev": 0.0003203755009953077,
-     "z": 0.5419769931777965,
-     "hit": 0.5221518987341772,
-     "older": 0.0009000061944633451,
-     "recent": -0.00025925519247272966,
-     "status": "cut",
-     "factor": 0.5,
-     "why": "decay: the recent half lost",
+     "n": 337,
+     "ev": 0.00024075436579527662,
+     "z": 0.4180494658329476,
+     "hit": 0.5074183976261127,
+     "older": 0.0004526366505137299,
+     "recent": 0.00003012582240651765,
+     "status": "watch",
+     "factor": 1,
+     "why": "positive, not proven",
      "todH": {
       "open": {
-       "n": 95,
-       "m": 0.0018,
+       "n": 97,
+       "m": 0.00183,
        "o": {
         "n": 54,
         "m": 0.00403
        },
        "r": {
-        "n": 41,
-        "m": -0.00113
+        "n": 43,
+        "m": -0.00093
        }
       },
       "mid": {
-       "n": 221,
-       "m": -0.00032,
+       "n": 240,
+       "m": -0.0004,
        "o": {
-        "n": 104,
-        "m": -0.00073
+        "n": 114,
+        "m": -0.00124
        },
        "r": {
-        "n": 117,
-        "m": 0.00005
+        "n": 126,
+        "m": 0.00036
        }
       },
       "close": null
@@ -15005,12 +15186,12 @@
        "m": 0.00424
       },
       "2026-12-02": {
-       "n": 27,
-       "m": 0.00132
+       "n": 26,
+       "m": 0.00111
       },
       "2026-12-03": {
-       "n": 22,
-       "m": 0.00283
+       "n": 23,
+       "m": 0.00265
       },
       "2026-12-04": {
        "n": 24,
@@ -15022,19 +15203,19 @@
       },
       "2026-12-08": {
        "n": 25,
-       "m": 0.00427
+       "m": 0.00419
       },
       "2026-12-09": {
        "n": 17,
-       "m": -0.00052
+       "m": -0.00122
       },
       "2026-12-10": {
        "n": 23,
-       "m": 0.00114
+       "m": 0.00162
       },
       "2026-12-11": {
        "n": 37,
-       "m": -0.00182
+       "m": -0.00183
       },
       "2026-12-14": {
        "n": 18,
@@ -15042,7 +15223,7 @@
       },
       "2026-12-15": {
        "n": 25,
-       "m": 0.00001
+       "m": 0
       },
       "2026-12-16": {
        "n": 17,
@@ -15057,14 +15238,18 @@
        "m": 0.00316
       },
       "2026-12-21": {
-       "n": 12,
-       "m": 0.00501
+       "n": 13,
+       "m": 0.00454
+      },
+      "2026-12-22": {
+       "n": 20,
+       "m": -0.00039
       }
      },
      "mae": {
       "q01": -0.03359,
-      "q05": -0.0236,
-      "q50": -0.00508,
+      "q05": -0.02221,
+      "q50": -0.00535,
       "min": -0.03908
      },
      "maeBy": {
@@ -15075,7 +15260,7 @@
        "min": -0.03028
       },
       "APLD": {
-       "n": 15,
+       "n": 16,
        "q05": -0.0236,
        "q01": -0.0236,
        "min": -0.0236
@@ -15087,52 +15272,52 @@
        "min": -0.01033
       },
       "AXTI": {
-       "n": 15,
+       "n": 18,
        "q05": -0.03278,
        "q01": -0.03278,
        "min": -0.03278
       },
       "BE": {
-       "n": 12,
+       "n": 13,
        "q05": -0.03908,
        "q01": -0.03908,
        "min": -0.03908
       },
       "COIN": {
-       "n": 10,
+       "n": 12,
        "q05": -0.02138,
        "q01": -0.02138,
        "min": -0.02138
       },
       "CRWV": {
-       "n": 12,
+       "n": 14,
        "q05": -0.03416,
        "q01": -0.03416,
        "min": -0.03416
       },
       "HOOD": {
-       "n": 19,
-       "q05": -0.01992,
+       "n": 20,
+       "q05": -0.01944,
        "q01": -0.01992,
        "min": -0.01992
       },
       "IONQ": {
-       "n": 13,
+       "n": 14,
        "q05": -0.0286,
        "q01": -0.0286,
        "min": -0.0286
       },
       "IREN": {
-       "n": 11,
+       "n": 12,
        "q05": -0.03441,
        "q01": -0.03441,
        "min": -0.03441
       },
       "IWM": {
-       "n": 16,
-       "q05": -0.00582,
-       "q01": -0.00582,
-       "min": -0.00582
+       "n": 17,
+       "q05": -0.00899,
+       "q01": -0.00899,
+       "min": -0.00899
       },
       "MSTR": {
        "n": 13,
@@ -15141,28 +15326,34 @@
        "min": -0.03359
       },
       "MU": {
-       "n": 12,
-       "q05": -0.02155,
-       "q01": -0.02155,
-       "min": -0.02155
+       "n": 14,
+       "q05": -0.02157,
+       "q01": -0.02157,
+       "min": -0.02157
       },
       "NBIS": {
-       "n": 13,
+       "n": 14,
        "q05": -0.02901,
        "q01": -0.02901,
        "min": -0.02901
       },
       "NVDA": {
        "n": 15,
-       "q05": -0.01576,
-       "q01": -0.01576,
-       "min": -0.01576
+       "q05": -0.01583,
+       "q01": -0.01583,
+       "min": -0.01583
       },
       "OKLO": {
-       "n": 11,
+       "n": 12,
        "q05": -0.01326,
        "q01": -0.01326,
        "min": -0.01326
+      },
+      "PLTR": {
+       "n": 12,
+       "q05": -0.01701,
+       "q01": -0.01701,
+       "min": -0.01701
       },
       "QQQ": {
        "n": 14,
@@ -15183,7 +15374,7 @@
        "min": -0.02094
       },
       "SPY": {
-       "n": 15,
+       "n": 16,
        "q05": -0.00722,
        "q01": -0.00722,
        "min": -0.00722
@@ -15202,11 +15393,11 @@
       }
      },
      "cutByClose": {
-      "n": 8,
-      "m": -0.00599,
-      "nRest": 308,
-      "mRest": 0.00048,
-      "nDays": 5,
+      "n": 10,
+      "m": -0.00029,
+      "nRest": 327,
+      "mRest": 0.00026,
+      "nDays": 6,
       "days": {
        "2026-12-02": {
         "n": 2,
@@ -15227,42 +15418,46 @@
        "2026-12-21": {
         "n": 1,
         "m": 0.00107
+       },
+       "2026-12-22": {
+        "n": 2,
+        "m": 0.02251
        }
       }
      },
      "mktSplit": {
-      "n": 316,
-      "ret": 0.00032,
-      "own": -0.00283,
-      "entry": 0.00315,
-      "nMkt": 316,
-      "mkt": -0.00012,
-      "rel": 0.00044,
-      "relOlder": 0.00043,
-      "relRecent": 0.00045,
-      "relDayZ": 0.87,
-      "nDays": 15,
-      "relDayUp": 9,
-      "nB": 316,
-      "beta": 2.29479,
-      "mktB": -0.00036,
-      "relB": 0.00068,
-      "relBOlder": -0.00009,
-      "relBRecent": 0.00146,
-      "relBDayZ": 1.03,
-      "relBDayUp": 9,
+      "n": 337,
+      "ret": 0.00024,
+      "own": -0.00286,
+      "entry": 0.0031,
+      "nMkt": 337,
+      "mkt": -0.00022,
+      "rel": 0.00046,
+      "relOlder": 0.00004,
+      "relRecent": 0.00087,
+      "relDayZ": 0.91,
+      "nDays": 16,
+      "relDayUp": 10,
+      "nB": 337,
+      "beta": 2.30727,
+      "mktB": -0.00058,
+      "relB": 0.00082,
+      "relBOlder": -0.00043,
+      "relBRecent": 0.00208,
+      "relBDayZ": 1.24,
+      "relBDayUp": 10,
       "daysB": {
        "2026-12-01": {
         "n": 6,
         "relB": 0.00134
        },
        "2026-12-02": {
-        "n": 27,
-        "relB": 0.00231
+        "n": 26,
+        "relB": 0.00207
        },
        "2026-12-03": {
-        "n": 22,
-        "relB": 0.00237
+        "n": 23,
+        "relB": 0.00221
        },
        "2026-12-04": {
         "n": 24,
@@ -15278,23 +15473,23 @@
        },
        "2026-12-09": {
         "n": 17,
-        "relB": -0.00039
+        "relB": -0.00083
        },
        "2026-12-10": {
         "n": 23,
-        "relB": -0.00378
+        "relB": -0.00371
        },
        "2026-12-11": {
         "n": 37,
-        "relB": 0.00349
+        "relB": 0.0035
        },
        "2026-12-14": {
         "n": 18,
-        "relB": 0.00028
+        "relB": 0.00026
        },
        "2026-12-15": {
         "n": 25,
-        "relB": -0.00032
+        "relB": -0.00033
        },
        "2026-12-16": {
         "n": 17,
@@ -15306,11 +15501,15 @@
        },
        "2026-12-18": {
         "n": 26,
-        "relB": 0.00022
+        "relB": 0.00021
        },
        "2026-12-21": {
-        "n": 12,
-        "relB": 0.00586
+        "n": 13,
+        "relB": 0.00531
+       },
+       "2026-12-22": {
+        "n": 20,
+        "relB": 0.00395
        }
       },
       "days": {
@@ -15321,16 +15520,16 @@
         "rel": 0.00301
        },
        "2026-12-02": {
-        "n": 27,
-        "ret": 0.00132,
-        "mkt": -0.00034,
-        "rel": 0.00166
+        "n": 26,
+        "ret": 0.00111,
+        "mkt": -0.00033,
+        "rel": 0.00145
        },
        "2026-12-03": {
-        "n": 22,
-        "ret": 0.00283,
+        "n": 23,
+        "ret": 0.00265,
         "mkt": 0.00023,
-        "rel": 0.0026
+        "rel": 0.00242
        },
        "2026-12-04": {
         "n": 24,
@@ -15342,29 +15541,29 @@
         "n": 25,
         "ret": 0.00056,
         "mkt": 0.00085,
-        "rel": -0.00029
+        "rel": -0.0003
        },
        "2026-12-08": {
         "n": 25,
-        "ret": 0.00427,
-        "mkt": 0.00058,
-        "rel": 0.00369
+        "ret": 0.00419,
+        "mkt": 0.00055,
+        "rel": 0.00364
        },
        "2026-12-09": {
         "n": 17,
-        "ret": -0.00052,
-        "mkt": 0.00048,
-        "rel": -0.001
+        "ret": -0.00122,
+        "mkt": 0.00016,
+        "rel": -0.00138
        },
        "2026-12-10": {
         "n": 23,
-        "ret": 0.00114,
-        "mkt": 0.00251,
-        "rel": -0.00137
+        "ret": 0.00162,
+        "mkt": 0.00268,
+        "rel": -0.00106
        },
        "2026-12-11": {
         "n": 37,
-        "ret": -0.00182,
+        "ret": -0.00183,
         "mkt": -0.00229,
         "rel": 0.00047
        },
@@ -15376,7 +15575,7 @@
        },
        "2026-12-15": {
         "n": 25,
-        "ret": 0.00001,
+        "ret": 0,
         "mkt": 0.00017,
         "rel": -0.00017
        },
@@ -15384,7 +15583,7 @@
         "n": 17,
         "ret": 0.00223,
         "mkt": -0.00109,
-        "rel": 0.00331
+        "rel": 0.00332
        },
        "2026-12-17": {
         "n": 12,
@@ -15399,87 +15598,93 @@
         "rel": 0.00222
        },
        "2026-12-21": {
-        "n": 12,
-        "ret": 0.00501,
-        "mkt": -0.00022,
-        "rel": 0.00523
+        "n": 13,
+        "ret": 0.00454,
+        "mkt": -0.0002,
+        "rel": 0.00474
+       },
+       "2026-12-22": {
+        "n": 20,
+        "ret": -0.00039,
+        "mkt": -0.00163,
+        "rel": 0.00124
        }
       }
      },
      "frozen": {
-      "n": 690,
-      "ev": 0.000333,
-      "days": 33,
-      "z": 0.59,
-      "older": -0.000001,
-      "recent": 0.000952,
+      "n": 703,
+      "ev": 0.000411,
+      "days": 34,
+      "z": 0.75,
+      "older": 0.000221,
+      "recent": 0.000997,
       "from": "2026-11-03",
-      "to": "2026-12-18",
-      "drift": 2
+      "to": "2026-12-21",
+      "drift": 1
      },
      "frozenTod": {
       "open": {
-       "n": 192,
-       "ev": -0.000444,
-       "days": 32,
-       "z": 1.22,
+       "n": 197,
+       "ev": -0.000217,
+       "days": 33,
+       "z": 1.36,
        "older": 0.00154,
-       "recent": 0.002798,
+       "recent": 0.003134,
        "from": "2026-11-03",
-       "to": "2026-12-18",
+       "to": "2026-12-21",
        "drift": 0
       },
       "mid": {
-       "n": 498,
-       "ev": 0.000633,
-       "days": 33,
-       "z": 0.67,
-       "older": 0.000535,
-       "recent": 0.000278,
+       "n": 506,
+       "ev": 0.000655,
+       "days": 34,
+       "z": 0.77,
+       "older": 0.000738,
+       "recent": 0.000164,
        "from": "2026-11-03",
-       "to": "2026-12-18",
-       "drift": 3
+       "to": "2026-12-21",
+       "drift": 1
       }
      },
      "prev": "cut",
-     "changed": false
+     "changed": true
     },
     {
      "id": "plan.nostop.minus.stop",
      "desc": "Fund page trade plan: no stop minus the stop, per filled plan on the same fill (> 0 = no stop is better)",
      "unit": "ret",
-     "n": 422,
-     "ev": 0.00030096756480132124,
-     "z": 1.496602514486207,
-     "hit": 0.07345971563981042,
-     "older": 0.0008126154851985333,
-     "recent": -0.00021068035559589093,
+     "n": 445,
+     "ev": 0.00031181488790181847,
+     "z": 1.8836236365978554,
+     "hit": 0.0853932584269663,
+     "older": 0.0007088724339146321,
+     "recent": -0.00008346213099883031,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be cut)",
      "ruling": "cut",
-     "dayZ": 1.49,
-     "dayUp": 8,
-     "nDays": 15,
-     "dayUpNz": 8,
+     "dayZ": 1.76,
+     "dayUp": 10,
+     "nDays": 16,
+     "dayUpNz": 10,
      "dayDownNz": 5,
-     "dayZero": 2,
+     "dayZero": 1,
      "days": {
       "2026-12-01": {
        "n": 6,
        "m": 0.00168
       },
       "2026-12-02": {
-       "n": 33,
-       "m": 0.00033
+       "n": 32,
+       "m": 0.00041
       },
       "2026-12-03": {
-       "n": 34,
-       "m": 0.00227
+       "n": 35,
+       "m": 0.00089
       },
       "2026-12-04": {
        "n": 27,
-       "m": -0.00022
+       "m": -0.00007
       },
       "2026-12-07": {
        "n": 32,
@@ -15487,15 +15692,15 @@
       },
       "2026-12-08": {
        "n": 30,
-       "m": -0.00011
+       "m": 0.00024
       },
       "2026-12-09": {
        "n": 22,
-       "m": 0.00235
+       "m": 0.0031
       },
       "2026-12-10": {
-       "n": 30,
-       "m": 0.00071
+       "n": 29,
+       "m": 0.00073
       },
       "2026-12-11": {
        "n": 44,
@@ -15503,15 +15708,15 @@
       },
       "2026-12-14": {
        "n": 35,
-       "m": -0.00124
+       "m": -0.0011
       },
       "2026-12-15": {
        "n": 33,
-       "m": 0.00013
+       "m": 0.00048
       },
       "2026-12-16": {
        "n": 25,
-       "m": -0.00074
+       "m": -0.00033
       },
       "2026-12-17": {
        "n": 19,
@@ -15522,20 +15727,24 @@
        "m": 0.00059
       },
       "2026-12-21": {
-       "n": 15,
-       "m": 0
+       "n": 16,
+       "m": 0.00002
+      },
+      "2026-12-22": {
+       "n": 23,
+       "m": -0.00012
       }
      },
      "frozen": {
-      "n": 920,
-      "ev": 0.000598,
-      "days": 33,
-      "z": 3.12,
-      "older": 0.001058,
-      "recent": 0.000342,
+      "n": 936,
+      "ev": 0.000588,
+      "days": 34,
+      "z": 3.11,
+      "older": 0.001021,
+      "recent": 0.000318,
       "from": "2026-11-03",
-      "to": "2026-12-18",
-      "drift": 3
+      "to": "2026-12-21",
+      "drift": 1
      },
      "prev": "watch",
      "changed": false
@@ -15544,30 +15753,30 @@
      "id": "plan.nostop.minus.stop.full",
      "desc": "Fund page trade plan, only LONG / SHORT SETUP: no stop minus the stop, per filled plan (> 0 = no stop is better)",
      "unit": "ret",
-     "n": 106,
-     "ev": 0.0004690846751261769,
-     "z": 1.0464551091775798,
-     "hit": 0.07547169811320754,
-     "older": 0.0014569990974261948,
-     "recent": -0.0005188297471738408,
+     "n": 108,
+     "ev": 0.0005207221727525762,
+     "z": 1.1503402464376156,
+     "hit": 0.07407407407407407,
+     "older": 0.0010173192754308674,
+     "recent": 0.000024125070074285032,
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be cut)",
-     "ruling": "cut",
-     "dayZ": 1.35,
+     "why": "record only (would be watch)",
+     "ruling": "watch",
+     "dayZ": 1.13,
      "dayUp": 5,
-     "nDays": 14,
+     "nDays": 15,
      "dayUpNz": 5,
      "dayDownNz": 3,
-     "dayZero": 6,
+     "dayZero": 7,
      "days": {
       "2026-12-02": {
        "n": 6,
-       "m": 0.00062
+       "m": 0
       },
       "2026-12-03": {
        "n": 12,
-       "m": 0.00271
+       "m": 0.00276
       },
       "2026-12-04": {
        "n": 3,
@@ -15586,8 +15795,8 @@
        "m": 0.00238
       },
       "2026-12-10": {
-       "n": 7,
-       "m": 0.00476
+       "n": 6,
+       "m": 0.00556
       },
       "2026-12-11": {
        "n": 7,
@@ -15595,15 +15804,15 @@
       },
       "2026-12-14": {
        "n": 17,
-       "m": -0.00158
+       "m": -0.00133
       },
       "2026-12-15": {
        "n": 8,
-       "m": 0.00029
+       "m": 0.00024
       },
       "2026-12-16": {
        "n": 8,
-       "m": -0.00036
+       "m": 0.00112
       },
       "2026-12-17": {
        "n": 7,
@@ -15616,18 +15825,22 @@
       "2026-12-21": {
        "n": 3,
        "m": 0
+      },
+      "2026-12-22": {
+       "n": 3,
+       "m": -0.00204
       }
      },
      "frozen": {
-      "n": 230,
-      "ev": 0.000606,
-      "days": 32,
+      "n": 233,
+      "ev": 0.000598,
+      "days": 33,
       "z": 2.17,
       "older": 0.001106,
-      "recent": 0.000675,
+      "recent": 0.000635,
       "from": "2026-11-03",
-      "to": "2026-12-18",
-      "drift": 3
+      "to": "2026-12-21",
+      "drift": 0
      },
      "prev": "watch",
      "changed": false
@@ -15636,38 +15849,38 @@
      "id": "plan.nostop.minus.stop.lean",
      "desc": "Fund page trade plan, only LEAN LONG / LEAN SHORT: no stop minus the stop, per filled plan (> 0 = no stop is better)",
      "unit": "ret",
-     "n": 316,
-     "ev": 0.0002445738505784266,
-     "z": 1.0973598566052745,
-     "hit": 0.07278481012658228,
-     "older": 0.0007187170169252315,
-     "recent": -0.0002295693157683784,
+     "n": 337,
+     "ev": 0.0002448653722819909,
+     "z": 1.4943715759789422,
+     "hit": 0.08902077151335312,
+     "older": 0.0005053872480513787,
+     "recent": -0.00001411495392663129,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be cut)",
      "ruling": "cut",
      "dayZ": 1.24,
-     "dayUp": 7,
-     "nDays": 15,
-     "dayUpNz": 7,
+     "dayUp": 9,
+     "nDays": 16,
+     "dayUpNz": 9,
      "dayDownNz": 6,
-     "dayZero": 2,
+     "dayZero": 1,
      "days": {
       "2026-12-01": {
        "n": 6,
        "m": 0.00168
       },
       "2026-12-02": {
-       "n": 27,
-       "m": 0.00026
+       "n": 26,
+       "m": 0.00051
       },
       "2026-12-03": {
-       "n": 22,
-       "m": 0.00203
+       "n": 23,
+       "m": -0.00008
       },
       "2026-12-04": {
        "n": 24,
-       "m": -0.00024
+       "m": -0.00008
       },
       "2026-12-07": {
        "n": 25,
@@ -15675,11 +15888,11 @@
       },
       "2026-12-08": {
        "n": 25,
-       "m": -0.00013
+       "m": 0.00029
       },
       "2026-12-09": {
        "n": 17,
-       "m": 0.00234
+       "m": 0.00331
       },
       "2026-12-10": {
        "n": 23,
@@ -15691,15 +15904,15 @@
       },
       "2026-12-14": {
        "n": 18,
-       "m": -0.00092
+       "m": -0.00088
       },
       "2026-12-15": {
        "n": 25,
-       "m": 0.00009
+       "m": 0.00056
       },
       "2026-12-16": {
        "n": 17,
-       "m": -0.00092
+       "m": -0.00101
       },
       "2026-12-17": {
        "n": 12,
@@ -15710,20 +15923,24 @@
        "m": 0.00085
       },
       "2026-12-21": {
-       "n": 12,
-       "m": 0
+       "n": 13,
+       "m": 0.00002
+      },
+      "2026-12-22": {
+       "n": 20,
+       "m": 0.00016
       }
      },
      "frozen": {
-      "n": 690,
-      "ev": 0.000595,
-      "days": 33,
-      "z": 2.61,
-      "older": 0.001082,
-      "recent": 0.000223,
+      "n": 703,
+      "ev": 0.000585,
+      "days": 34,
+      "z": 2.6,
+      "older": 0.001031,
+      "recent": 0.000211,
       "from": "2026-11-03",
-      "to": "2026-12-18",
-      "drift": 3
+      "to": "2026-12-21",
+      "drift": 1
      },
      "prev": "watch",
      "changed": false
@@ -15732,32 +15949,32 @@
      "id": "plan.setup.60m.crowd3",
      "desc": "Fund page trade plan (as plan.setup.60m), only when 3+ underlyings gave a plan on the same side at the same signal time",
      "unit": "ret",
-     "n": 381,
-     "ev": 0.0004844393758839462,
-     "z": 0.8714133307166826,
-     "hit": 0.49081364829396323,
-     "older": 0.0011147839091013058,
-     "recent": -0.00014260492417520878,
+     "n": 400,
+     "ev": 0.00042770738240383027,
+     "z": 0.7686734055186742,
+     "hit": 0.4825,
+     "older": 0.0008053612715283748,
+     "recent": 0.00005005349327928574,
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be cut)",
-     "ruling": "cut",
+     "why": "record only (would be watch)",
+     "ruling": "watch",
      "days": {
       "2026-12-01": {
        "n": 6,
        "m": 0.00256
       },
       "2026-12-02": {
-       "n": 30,
-       "m": 0.00132
+       "n": 29,
+       "m": 0.00105
       },
       "2026-12-03": {
-       "n": 29,
-       "m": 0.00335
+       "n": 30,
+       "m": 0.00411
       },
       "2026-12-04": {
        "n": 24,
-       "m": -0.00768
+       "m": -0.00761
       },
       "2026-12-07": {
        "n": 31,
@@ -15765,31 +15982,31 @@
       },
       "2026-12-08": {
        "n": 24,
-       "m": 0.00922
+       "m": 0.00908
       },
       "2026-12-09": {
-       "n": 19,
-       "m": -0.0034
+       "n": 20,
+       "m": -0.00422
       },
       "2026-12-10": {
-       "n": 28,
-       "m": 0.00213
+       "n": 27,
+       "m": 0.00262
       },
       "2026-12-11": {
        "n": 40,
-       "m": -0.00208
+       "m": -0.00209
       },
       "2026-12-14": {
        "n": 33,
-       "m": -0.00527
+       "m": -0.00542
       },
       "2026-12-15": {
        "n": 31,
-       "m": -0.00007
+       "m": -0.00044
       },
       "2026-12-16": {
        "n": 22,
-       "m": 0.00262
+       "m": 0.00215
       },
       "2026-12-17": {
        "n": 18,
@@ -15801,21 +16018,25 @@
       },
       "2026-12-21": {
        "n": 10,
-       "m": 0.00189
+       "m": 0.00185
+      },
+      "2026-12-22": {
+       "n": 19,
+       "m": 0.00038
       }
      },
      "byExit": {
       "tgt": {
        "n": 12,
-       "m": 0.00752
+       "m": 0.00818
       },
       "stop": {
-       "n": 49,
-       "m": -0.0091
+       "n": 52,
+       "m": -0.00946
       },
       "time": {
-       "n": 320,
-       "m": 0.00169
+       "n": 336,
+       "m": 0.00168
       }
      },
      "prev": "watch",
@@ -15825,16 +16046,16 @@
      "id": "plan.setup.60m.crowd12",
      "desc": "Fund page trade plan (as plan.setup.60m), only when 1-2 underlyings gave a plan on the same side at the same signal time",
      "unit": "ret",
-     "n": 41,
-     "ev": -0.0008658046983557677,
-     "z": -0.5587823647045171,
-     "hit": 0.5609756097560976,
-     "older": -0.0018357414093645064,
-     "recent": 0.00005794455022398444,
+     "n": 45,
+     "ev": -0.0018903053462932945,
+     "z": -1.2430119407080042,
+     "hit": 0.4888888888888889,
+     "older": -0.0019129333087260043,
+     "recent": -0.0018686612083141808,
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be watch)",
-     "ruling": "watch",
+     "why": "record only (would be cut)",
+     "ruling": "cut",
      "days": {
       "2026-12-02": {
        "n": 3,
@@ -15842,11 +16063,11 @@
       },
       "2026-12-03": {
        "n": 5,
-       "m": -0.00117
+       "m": 0.00247
       },
       "2026-12-04": {
        "n": 3,
-       "m": -0.01134
+       "m": -0.01325
       },
       "2026-12-07": {
        "n": 1,
@@ -15854,15 +16075,15 @@
       },
       "2026-12-08": {
        "n": 6,
-       "m": 0.00101
+       "m": -0.00052
       },
       "2026-12-09": {
-       "n": 3,
-       "m": 0.00679
+       "n": 2,
+       "m": 0.00602
       },
       "2026-12-10": {
        "n": 2,
-       "m": -0.00513
+       "m": -0.00403
       },
       "2026-12-11": {
        "n": 4,
@@ -15889,22 +16110,26 @@
        "m": 0.01009
       },
       "2026-12-21": {
-       "n": 5,
-       "m": 0.00495
+       "n": 6,
+       "m": 0.00394
+      },
+      "2026-12-22": {
+       "n": 4,
+       "m": -0.0114
       }
      },
      "byExit": {
       "tgt": {
        "n": 3,
-       "m": 0.00762
+       "m": 0.0091
       },
       "stop": {
-       "n": 5,
-       "m": -0.01139
+       "n": 7,
+       "m": -0.01291
       },
       "time": {
-       "n": 33,
-       "m": -0.00004
+       "n": 35,
+       "m": -0.00063
       }
      },
      "prev": "watch",
@@ -15914,12 +16139,12 @@
      "id": "plan.setup.60m.crowd3.full",
      "desc": "Fund page trade plan (as plan.setup.60m), only LONG / SHORT SETUP, when 3+ underlyings gave a plan on the same side at the same signal time",
      "unit": "ret",
-     "n": 102,
-     "ev": 0.0013023335408533358,
-     "z": 1.058970440061415,
-     "hit": 0.4803921568627451,
-     "older": 0.0029318689125737533,
-     "recent": -0.00032720183086708103,
+     "n": 103,
+     "ev": 0.001144020384098253,
+     "z": 0.928753693184933,
+     "hit": 0.49514563106796117,
+     "older": 0.002781293223919516,
+     "recent": -0.00046176643957260006,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be cut)",
@@ -15927,11 +16152,11 @@
      "days": {
       "2026-12-02": {
        "n": 6,
-       "m": 0.0004
+       "m": 0.00102
       },
       "2026-12-03": {
        "n": 12,
-       "m": 0.00614
+       "m": 0.00609
       },
       "2026-12-04": {
        "n": 2,
@@ -15950,8 +16175,8 @@
        "m": -0.00146
       },
       "2026-12-10": {
-       "n": 7,
-       "m": 0.00159
+       "n": 6,
+       "m": 0.00223
       },
       "2026-12-11": {
        "n": 6,
@@ -15959,15 +16184,15 @@
       },
       "2026-12-14": {
        "n": 17,
-       "m": -0.00496
+       "m": -0.00521
       },
       "2026-12-15": {
        "n": 8,
-       "m": 0.00043
+       "m": 0.00047
       },
       "2026-12-16": {
        "n": 8,
-       "m": -0.00061
+       "m": -0.00208
       },
       "2026-12-17": {
        "n": 7,
@@ -15979,7 +16204,11 @@
       },
       "2026-12-21": {
        "n": 3,
-       "m": -0.00548
+       "m": -0.0055
+      },
+      "2026-12-22": {
+       "n": 2,
+       "m": -0.00227
       }
      },
      "byExit": {
@@ -15988,12 +16217,12 @@
        "m": 0.0037
       },
       "stop": {
-       "n": 14,
-       "m": -0.00927
+       "n": 13,
+       "m": -0.01114
       },
       "time": {
-       "n": 87,
-       "m": 0.00298
+       "n": 89,
+       "m": 0.00291
       }
      },
      "prev": "watch",
@@ -16003,12 +16232,12 @@
      "id": "plan.setup.60m.crowd12.full",
      "desc": "Fund page trade plan (as plan.setup.60m), only LONG / SHORT SETUP, when 1-2 underlyings gave a plan on the same side at the same signal time",
      "unit": "ret",
-     "n": 4,
-     "ev": -0.001929483279894414,
-     "z": -0.19563117182479905,
-     "hit": 0.75,
+     "n": 5,
+     "ev": -0.006085895599552728,
+     "z": -0.6990215049514777,
+     "hit": 0.6,
      "older": -0.012246268649147048,
-     "recent": 0.00838730208935822,
+     "recent": -0.0019789802331565145,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be watch)",
@@ -16024,11 +16253,15 @@
       },
       "2026-12-09": {
        "n": 1,
-       "m": 0.01034
+       "m": 0.01039
       },
       "2026-12-11": {
        "n": 1,
        "m": 0.00643
+      },
+      "2026-12-22": {
+       "n": 1,
+       "m": -0.02276
       }
      },
      "byExit": {
@@ -16037,12 +16270,12 @@
        "m": null
       },
       "stop": {
-       "n": 0,
-       "m": null
+       "n": 1,
+       "m": -0.02276
       },
       "time": {
        "n": 4,
-       "m": -0.00193
+       "m": -0.00192
       }
      },
      "prev": "watch",
@@ -16052,12 +16285,12 @@
      "id": "plan.setup.60m.crowd3.lean",
      "desc": "Fund page trade plan (as plan.setup.60m), only LEAN, when 3+ underlyings gave a plan on the same side at the same signal time",
      "unit": "ret",
-     "n": 279,
-     "ev": 0.00018542430481986827,
-     "z": 0.3028778514233063,
-     "hit": 0.4946236559139785,
-     "older": 0.00016376253032155866,
-     "recent": 0.00020693135235747524,
+     "n": 297,
+     "ev": 0.00017928906868488898,
+     "z": 0.29086766288898713,
+     "hit": 0.4781144781144781,
+     "older": 0.00014564526052224255,
+     "recent": 0.00021270707947731616,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be watch)",
@@ -16068,32 +16301,32 @@
        "m": 0.00256
       },
       "2026-12-02": {
-       "n": 24,
-       "m": 0.00155
+       "n": 23,
+       "m": 0.00106
       },
       "2026-12-03": {
-       "n": 17,
-       "m": 0.00138
+       "n": 18,
+       "m": 0.0028
       },
       "2026-12-04": {
        "n": 22,
-       "m": -0.00728
+       "m": -0.0072
       },
       "2026-12-07": {
        "n": 24,
-       "m": 0.00029
+       "m": 0.00028
       },
       "2026-12-08": {
        "n": 20,
-       "m": 0.00554
+       "m": 0.00538
       },
       "2026-12-09": {
-       "n": 15,
-       "m": -0.00391
+       "n": 16,
+       "m": -0.00491
       },
       "2026-12-10": {
        "n": 21,
-       "m": 0.00231
+       "m": 0.00273
       },
       "2026-12-11": {
        "n": 34,
@@ -16101,15 +16334,15 @@
       },
       "2026-12-14": {
        "n": 16,
-       "m": -0.00561
+       "m": -0.00565
       },
       "2026-12-15": {
        "n": 23,
-       "m": -0.00024
+       "m": -0.00075
       },
       "2026-12-16": {
        "n": 14,
-       "m": 0.00447
+       "m": 0.00457
       },
       "2026-12-17": {
        "n": 11,
@@ -16121,21 +16354,25 @@
       },
       "2026-12-21": {
        "n": 7,
-       "m": 0.00505
+       "m": 0.00501
+      },
+      "2026-12-22": {
+       "n": 17,
+       "m": 0.00069
       }
      },
      "byExit": {
       "tgt": {
        "n": 11,
-       "m": 0.00787
+       "m": 0.00859
       },
       "stop": {
-       "n": 35,
-       "m": -0.00902
+       "n": 39,
+       "m": -0.0089
       },
       "time": {
-       "n": 233,
-       "m": 0.00121
+       "n": 247,
+       "m": 0.00124
       }
      },
      "prev": "watch",
@@ -16145,12 +16382,12 @@
      "id": "plan.setup.60m.crowd12.lean",
      "desc": "Fund page trade plan (as plan.setup.60m), only LEAN, when 1-2 underlyings gave a plan on the same side at the same signal time",
      "unit": "ret",
-     "n": 37,
-     "ev": -0.0007508124192705083,
-     "z": -0.5211206342254422,
-     "hit": 0.5405405405405406,
-     "older": -0.0008239005740475172,
-     "recent": -0.0006815710094817636,
+     "n": 40,
+     "ev": -0.0013658565646358658,
+     "z": -0.9908846781991357,
+     "hit": 0.475,
+     "older": -0.0013516250742378415,
+     "recent": -0.0013800880550338883,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be watch)",
@@ -16162,11 +16399,11 @@
       },
       "2026-12-03": {
        "n": 5,
-       "m": -0.00117
+       "m": 0.00247
       },
       "2026-12-04": {
        "n": 2,
-       "m": -0.00131
+       "m": -0.00417
       },
       "2026-12-07": {
        "n": 1,
@@ -16174,15 +16411,15 @@
       },
       "2026-12-08": {
        "n": 5,
-       "m": -0.00018
+       "m": -0.00201
       },
       "2026-12-09": {
-       "n": 2,
-       "m": 0.00502
+       "n": 1,
+       "m": 0.00166
       },
       "2026-12-10": {
        "n": 2,
-       "m": -0.00513
+       "m": -0.00403
       },
       "2026-12-11": {
        "n": 3,
@@ -16209,22 +16446,26 @@
        "m": 0.01009
       },
       "2026-12-21": {
-       "n": 5,
-       "m": 0.00495
+       "n": 6,
+       "m": 0.00394
+      },
+      "2026-12-22": {
+       "n": 3,
+       "m": -0.00761
       }
      },
      "byExit": {
       "tgt": {
        "n": 3,
-       "m": 0.00762
+       "m": 0.0091
       },
       "stop": {
-       "n": 5,
-       "m": -0.01139
+       "n": 6,
+       "m": -0.01127
       },
       "time": {
-       "n": 29,
-       "m": 0.00022
+       "n": 31,
+       "m": -0.00046
       }
      },
      "prev": "watch",
@@ -16242,20 +16483,22 @@
    "summary": {
     "n": 30,
     "mute": 0,
-    "cut": 9,
+    "cut": 11,
     "back": 0,
-    "changed": 2
+    "changed": 6
    },
    "rules": {
     "rev.hard.15m": 0.5,
+    "fast.5m.15m": 0.5,
+    "fade.rev.15m": 0.5,
+    "fade.fast1m.15m": 0.5,
+    "fade.rev.15m.tgate": 0.5,
     "fast.15m.15m": 0.5,
     "fade.15m.15m": 0.5,
     "plan.setup.60m": 0.5,
     "plan.setup.full.60m": 0.5,
-    "plan.setup.lean.60m": 0.5,
     "plan.setup.60m.nostop": 0.5,
-    "plan.setup.full.60m.nostop": 0.5,
-    "plan.setup.lean.60m.nostop": 0.5
+    "plan.setup.full.60m.nostop": 0.5
    }
   }
  }
