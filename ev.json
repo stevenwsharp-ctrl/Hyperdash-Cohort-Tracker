@@ -1,5 +1,5 @@
 {
- "t": "2026-12-28T23:02:39.968Z",
+ "t": "2026-12-29T03:46:30.687Z",
  "note": "factor 0 = mute, 0.5 = cut, 1.25 = back; a factor acts only where a page or bot reads that item id (SOXX bots: idea.* only; bot.*, half.*, live.*, skip.*, pick.*, twin.* and fast.* are shown, not gates); agents read this file every market day",
  "trackers": {
   "soxx": {
@@ -10353,30 +10353,30 @@
      "id": "outlook.live.smart.24h",
      "desc": "Live Outlook \"smart\" 24 h, FROZEN daily picks (limit entry, filled on a touch in 6 h, exit at 24 h), minus the same limit order on every market; one value per day (mean of the sides)",
      "unit": "ret",
-     "n": 26,
-     "ev": 0.0022051923076923077,
-     "z": 0.36635019580885825,
-     "hit": 0.5,
+     "n": 27,
+     "ev": 0.0023575925925925926,
+     "z": 0.4068930911978806,
+     "hit": 0.5185185185185185,
      "older": 0.0069603846153846165,
-     "recent": -0.0025500000000000006,
+     "recent": -0.001916428571428572,
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be cut; 26 days)",
+     "why": "record only (would be cut; 27 days)",
      "ruling": "cut",
-     "nDays": 26,
-     "exMed": -0.00084,
+     "nDays": 27,
+     "exMed": -0.00051,
      "bySide": {
       "L": {
-       "days": 24,
-       "ex": 0.00571,
-       "picks": 129,
-       "fill": 0.419
+       "days": 25,
+       "ex": 0.00574,
+       "picks": 134,
+       "fill": 0.418
       },
       "S": {
        "days": 21,
        "ex": -0.00197,
-       "picks": 135,
-       "fill": 0.444
+       "picks": 140,
+       "fill": 0.429
       }
      },
      "perDay": {
@@ -10562,6 +10562,13 @@
        "nL": 1,
        "nS": 0
       },
+      "2026-12-28": {
+       "ex": 0.00632,
+       "L": 0.00632,
+       "S": null,
+       "nL": 2,
+       "nS": 0
+      },
       "2026-12-01": {
        "overlap": true
       }
@@ -10573,30 +10580,30 @@
      "id": "outlook.live.web.24h",
      "desc": "Live Outlook \"web\" 24 h, FROZEN daily picks (limit entry, filled on a touch in 6 h, exit at 24 h), minus the same limit order on every market; one value per day (mean of the sides)",
      "unit": "ret",
-     "n": 26,
-     "ev": 0.00684,
-     "z": 0.7513988745157789,
-     "hit": 0.6153846153846154,
+     "n": 27,
+     "ev": 0.005470925925925925,
+     "z": 0.6170867321471706,
+     "hit": 0.5925925925925926,
      "older": 0.021960384615384618,
-     "recent": -0.008280384615384615,
+     "recent": -0.009840714285714286,
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be cut; 26 days)",
+     "why": "record only (would be cut; 27 days)",
      "ruling": "cut",
-     "nDays": 26,
-     "exMed": 0.0029,
+     "nDays": 27,
+     "exMed": 0.00142,
      "bySide": {
       "L": {
-       "days": 23,
-       "ex": -0.00031,
-       "picks": 130,
-       "fill": 0.423
+       "days": 24,
+       "ex": -0.00201,
+       "picks": 135,
+       "fill": 0.422
       },
       "S": {
-       "days": 24,
-       "ex": 0.01428,
-       "picks": 135,
-       "fill": 0.467
+       "days": 25,
+       "ex": 0.01294,
+       "picks": 140,
+       "fill": 0.457
       }
      },
      "perDay": {
@@ -10782,6 +10789,13 @@
        "nL": 1,
        "nS": 0
       },
+      "2026-12-28": {
+       "ex": -0.03012,
+       "L": -0.04112,
+       "S": -0.01913,
+       "nL": 2,
+       "nS": 1
+      },
       "2026-12-01": {
        "overlap": true
       }
@@ -10793,30 +10807,30 @@
      "id": "outlook.live.mom.24h",
      "desc": "Live Outlook \"mom\" 24 h, FROZEN daily picks (limit entry, filled on a touch in 6 h, exit at 24 h), minus the same limit order on every market; one value per day (mean of the sides)",
      "unit": "ret",
-     "n": 26,
-     "ev": 0.00031961538461538466,
-     "z": 0.038126153532532576,
-     "hit": 0.46153846153846156,
+     "n": 27,
+     "ev": 0.0004070370370370371,
+     "z": 0.05045632556151594,
+     "hit": 0.48148148148148145,
      "older": -0.0007942307692307691,
-     "recent": 0.0014334615384615375,
+     "recent": 0.0015224999999999991,
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be watch; 26 days)",
+     "why": "record only (would be watch; 27 days)",
      "ruling": "watch",
-     "nDays": 26,
-     "exMed": -0.00204,
+     "nDays": 27,
+     "exMed": -0.0018,
      "bySide": {
       "L": {
-       "days": 23,
-       "ex": 0.00244,
-       "picks": 135,
-       "fill": 0.481
+       "days": 24,
+       "ex": 0.00245,
+       "picks": 140,
+       "fill": 0.493
       },
       "S": {
        "days": 21,
        "ex": -0.00719,
-       "picks": 134,
-       "fill": 0.381
+       "picks": 139,
+       "fill": 0.367
       }
      },
      "perDay": {
@@ -11002,6 +11016,13 @@
        "nL": 3,
        "nS": 0
       },
+      "2026-12-28": {
+       "ex": 0.00268,
+       "L": 0.00268,
+       "S": null,
+       "nL": 4,
+       "nS": 0
+      },
       "2026-12-01": {
        "overlap": true
       }
@@ -11013,30 +11034,30 @@
      "id": "outlook.live.pos.24h",
      "desc": "Live Outlook \"pos\" 24 h, FROZEN daily picks (limit entry, filled on a touch in 6 h, exit at 24 h), minus the same limit order on every market; one value per day (mean of the sides)",
      "unit": "ret",
-     "n": 27,
-     "ev": 0.0019905555555555557,
-     "z": 0.41787307906907073,
-     "hit": 0.6296296296296297,
-     "older": 0.003310384615384617,
-     "recent": 0.0007650000000000003,
+     "n": 28,
+     "ev": 0.0017176785714285716,
+     "z": 0.37354101785307103,
+     "hit": 0.6071428571428571,
+     "older": 0.004547857142857144,
+     "recent": -0.0011125000000000002,
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be watch; 27 days)",
-     "ruling": "watch",
-     "nDays": 27,
-     "exMed": -0.00017,
+     "why": "record only (would be cut; 28 days)",
+     "ruling": "cut",
+     "nDays": 28,
+     "exMed": -0.00062,
      "bySide": {
       "L": {
-       "days": 22,
-       "ex": 0.00472,
-       "picks": 135,
-       "fill": 0.489
+       "days": 23,
+       "ex": 0.00486,
+       "picks": 140,
+       "fill": 0.507
       },
       "S": {
-       "days": 20,
-       "ex": -0.00401,
-       "picks": 135,
-       "fill": 0.415
+       "days": 21,
+       "ex": -0.00473,
+       "picks": 140,
+       "fill": 0.407
       }
      },
      "perDay": {
@@ -11229,6 +11250,13 @@
        "nL": 3,
        "nS": 0
       },
+      "2026-12-28": {
+       "ex": -0.00565,
+       "L": 0.00783,
+       "S": -0.01913,
+       "nL": 5,
+       "nS": 1
+      },
       "2026-12-01": {
        "overlap": true
       }
@@ -11240,24 +11268,24 @@
      "id": "outlook.live.rev.24h",
      "desc": "Live Outlook \"rev\" 24 h, FROZEN daily picks (limit entry, filled on a touch in 6 h, exit at 24 h), minus the same limit order on every market; one value per day (mean of the sides)",
      "unit": "ret",
-     "n": 25,
-     "ev": 0.011107600000000002,
-     "z": 1.2413518252577347,
-     "hit": 0.64,
-     "older": 0.019627083333333337,
-     "recent": 0.0032434615384615392,
+     "n": 26,
+     "ev": 0.009054230769230771,
+     "z": 1.0243768988645883,
+     "hit": 0.6153846153846154,
+     "older": 0.022596538461538467,
+     "recent": -0.004488076923076922,
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be watch; 25 days)",
-     "ruling": "watch",
-     "nDays": 25,
-     "exMed": 0.00728,
+     "why": "record only (would be cut; 26 days)",
+     "ruling": "cut",
+     "nDays": 26,
+     "exMed": 0.00544,
      "bySide": {
       "L": {
-       "days": 17,
-       "ex": -0.01317,
-       "picks": 92,
-       "fill": 0.5
+       "days": 18,
+       "ex": -0.01478,
+       "picks": 97,
+       "fill": 0.505
       },
       "S": {
        "days": 19,
@@ -11442,6 +11470,13 @@
        "nL": 0,
        "nS": 1
       },
+      "2026-12-28": {
+       "ex": -0.04228,
+       "L": -0.04228,
+       "S": null,
+       "nL": 3,
+       "nS": 0
+      },
       "2026-12-01": {
        "overlap": true
       }
@@ -11453,30 +11488,30 @@
      "id": "outlook.live.flow.24h",
      "desc": "Live Outlook \"flow\" 24 h, FROZEN daily picks (limit entry, filled on a touch in 6 h, exit at 24 h), minus the same limit order on every market; one value per day (mean of the sides)",
      "unit": "ret",
-     "n": 25,
-     "ev": -0.0065128,
-     "z": -1.253673157847429,
-     "hit": 0.36,
-     "older": -0.015903749999999998,
-     "recent": 0.00215576923076923,
+     "n": 26,
+     "ev": -0.006591923076923077,
+     "z": -1.320551084393749,
+     "hit": 0.34615384615384615,
+     "older": -0.014841538461538462,
+     "recent": 0.001657692307692307,
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be cut; 25 days)",
+     "why": "record only (would be cut; 26 days)",
      "ruling": "cut",
-     "nDays": 25,
-     "exMed": -0.00782,
+     "nDays": 26,
+     "exMed": -0.00812,
      "bySide": {
       "L": {
-       "days": 21,
-       "ex": -0.00238,
-       "picks": 135,
-       "fill": 0.385
+       "days": 22,
+       "ex": -0.00115,
+       "picks": 140,
+       "fill": 0.407
       },
       "S": {
-       "days": 20,
-       "ex": -0.01145,
-       "picks": 135,
-       "fill": 0.378
+       "days": 21,
+       "ex": -0.01289,
+       "picks": 140,
+       "fill": 0.379
       }
      },
      "perDay": {
@@ -11655,6 +11690,13 @@
        "nL": 4,
        "nS": 1
       },
+      "2026-12-28": {
+       "ex": -0.00857,
+       "L": 0.02465,
+       "S": -0.04179,
+       "nL": 5,
+       "nS": 2
+      },
       "2026-12-01": {
        "overlap": true
       }
@@ -11666,30 +11708,30 @@
      "id": "outlook.live.cons.24h",
      "desc": "Live Outlook \"cons\" 24 h, FROZEN daily picks (limit entry, filled on a touch in 6 h, exit at 24 h), minus the same limit order on every market; one value per day (mean of the sides)",
      "unit": "ret",
-     "n": 27,
-     "ev": 0.0036337037037037032,
-     "z": 0.6744202748044698,
-     "hit": 0.4444444444444444,
-     "older": -0.00006076923076923176,
-     "recent": 0.007064285714285715,
+     "n": 28,
+     "ev": 0.003267142857142857,
+     "z": 0.6277140470774023,
+     "hit": 0.42857142857142855,
+     "older": 0.00007785714285714195,
+     "recent": 0.006456428571428572,
      "status": "watch",
      "factor": 1,
-     "why": "record only (would be watch; 27 days)",
+     "why": "record only (would be watch; 28 days)",
      "ruling": "watch",
-     "nDays": 27,
-     "exMed": 0.00065,
+     "nDays": 28,
+     "exMed": 0.00013,
      "bySide": {
       "L": {
-       "days": 20,
-       "ex": 0.01414,
-       "picks": 130,
-       "fill": 0.362
+       "days": 21,
+       "ex": 0.01375,
+       "picks": 135,
+       "fill": 0.378
       },
       "S": {
-       "days": 24,
-       "ex": -0.00339,
-       "picks": 135,
-       "fill": 0.422
+       "days": 25,
+       "ex": -0.00402,
+       "picks": 140,
+       "fill": 0.414
       }
      },
      "perDay": {
@@ -11882,6 +11924,13 @@
        "nL": 2,
        "nS": 0
       },
+      "2026-12-28": {
+       "ex": -0.00663,
+       "L": 0.00587,
+       "S": -0.01913,
+       "nL": 4,
+       "nS": 1
+      },
       "2026-12-01": {
        "overlap": true
       }
@@ -11929,7 +11978,7 @@
    }
   },
   "letf": {
-   "at": "2026-12-28T23:02:39.533Z",
+   "at": "2026-12-29T03:46:30.101Z",
    "items": [
     {
      "id": "rev.all.15m",
@@ -12049,8 +12098,8 @@
      "ev": 0.0021550776534408718,
      "z": 1.7385001800771207,
      "hit": 0.5882352941176471,
-     "older": 0.000208443140296799,
-     "recent": 0.004101712166584943,
+     "older": 0.00011779996936208259,
+     "recent": 0.004192355337519661,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -12821,7 +12870,7 @@
      "ev": 0.00033974595526522263,
      "z": 0.6870651992158823,
      "hit": 0.5,
-     "older": -0.00025619075714514535,
+     "older": -0.00025619075714514524,
      "recent": 0.00093568266767559,
      "status": "watch",
      "factor": 1,
@@ -13864,7 +13913,7 @@
      "z": 0.6857295116520723,
      "hit": 0.5148514851485149,
      "older": 0.0011422369624829692,
-     "recent": 0.00036030397933043627,
+     "recent": 0.000360303979330436,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -14264,8 +14313,8 @@
      "desc": "Fund page trade plan, only LEAN LONG / LEAN SHORT (2 of 3 filters): as plan.setup.60m",
      "unit": "ret",
      "n": 305,
-     "ev": 0.00020475248120550624,
-     "z": 0.371366222207994,
+     "ev": 0.00020475248120550618,
+     "z": 0.3713662222079939,
      "hit": 0.49508196721311476,
      "older": -0.0007705226701184261,
      "recent": 0.0011736532851351642,
@@ -15147,7 +15196,7 @@
      "z": 0.8548936572047625,
      "hit": 0.5445544554455446,
      "older": 0.0015488933772582203,
-     "recent": 0.00041574736857586964,
+     "recent": 0.00041574736857586937,
      "status": "watch",
      "factor": 1,
      "why": "positive, not proven",
@@ -15487,8 +15536,8 @@
      "desc": "Fund page trade plan, only LEAN LONG / LEAN SHORT, with NO stop order (as plan.setup.lean.60m, exit at the target or 60 min after the fill)",
      "unit": "ret",
      "n": 305,
-     "ev": 0.00037681592201298307,
-     "z": 0.66728817989144,
+     "ev": 0.00037681592201298285,
+     "z": 0.6672881798914396,
      "hit": 0.5245901639344263,
      "older": -0.00045717347935274457,
      "recent": 0.0012053544122586721,
@@ -16266,10 +16315,10 @@
      "desc": "Fund page trade plan (as plan.setup.60m), only when 3+ underlyings gave a plan on the same side at the same signal time",
      "unit": "ret",
      "n": 367,
-     "ev": 0.0006014766961924641,
-     "z": 1.1491630122698642,
+     "ev": 0.0006014766961924644,
+     "z": 1.1491630122698648,
      "hit": 0.5040871934604905,
-     "older": -0.00001463594639961015,
+     "older": -0.000014635946399609705,
      "recent": 0.0012142409005095815,
      "status": "watch",
      "factor": 1,
@@ -16452,7 +16501,7 @@
      "z": 0.6984399944740117,
      "hit": 0.5104166666666666,
      "older": 0.0006486122217870295,
-     "recent": 0.0009050278113128379,
+     "recent": 0.0009050278113128376,
      "status": "watch",
      "factor": 1,
      "why": "record only (would be watch)",
